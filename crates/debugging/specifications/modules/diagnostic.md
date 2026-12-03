@@ -1,6 +1,6 @@
 # Qualified diagnosis input
 
-**ZIP-DEBUGGING-DIAGNOSTIC-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-DIAGNOSTIC-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/diagnostic.rs`
 
@@ -17,6 +17,12 @@ Reduce through an authorized redaction boundary before human, model or audit dis
 Bind the observation to candidate tree, attempt, enrolled tool and decoder edition, verified failure class, and qualified source location when available. Derive a versioned FailureSignature from the stable allowed fields declared by the decoder. Keep candidate and attempt bindings in the evidence envelope. Exclude free-form messages, timestamps, host paths, credentials and per-run identifiers from signature inputs. Unknown required components produce an incomplete signature that cannot qualify a claimed reproduction match.
 
 Validate source locations against the pinned candidate and preserve unknown, unmapped and malformed states. Apply the redaction policy to structured fields and fallback text before any normalized report, evidence reference exposed to consumers or model input. If the policy is unavailable, return a typed blocked observation and expose only allowed status metadata. Bounded decoding preserves earlier redacted records and marks incomplete streams. [Reproduction](reproduction.md) consumes the qualified signature and comparison evidence. This module performs no dispatch.
+
+## Canonical signature inputs and disclosure checks
+
+Pin a signature schema per qualified decoder edition. The signature uses typed stable fields in schema order with explicit missing or present states and a versioned canonical representation. Required missing or unmapped fields prevent a qualifying match. Candidate, attempt, authorized scope and origin digest stay in the evidence envelope, where consumers check them separately from signature equality. Cross-edition comparison requires a reviewed compatibility rule that names the exact preserved fields.
+
+Only approved nonsecret stable fields may enter signature construction. Redact free text, provider fields and fallback fragments before publishing projections. If the redaction authority is unavailable or a field cannot be classified, withhold the affected derived observation and expose only allowed status. A retained signature or digest reference conveys neither disclosure permission nor execution authority.
 
 ## Review evidence pending
 

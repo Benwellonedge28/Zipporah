@@ -1,6 +1,6 @@
 # Artifact integrity and scope
 
-**ZIP-COMPILATION-ARTIFACTS-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ARTIFACTS-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/artifacts.rs`
 
@@ -19,6 +19,12 @@ Each artifact entry carries an approved root-relative output path, exact byte le
 Open only regular files through qualified scoped handles. File names and stage timestamps establish no provenance. Compare observed identity and length across the admitted read, verify bytes using the qualified digest adapter, and obtain the immutable object receipt before referencing it. Record rejected or missing entries as scoped observations. Stage residue from another attempt cannot qualify even when it matches the expected name.
 
 Only the owning build can seal a verified manifest, after every mandatory output matches its rule and the corresponding successful, settled stage. Uncertain durability retains the previous authoritative manifest. Never clean an unresolved or still referenced object on the basis of a failed promotion.
+
+## Manifest sealing and qualified reads
+
+A manifest has a versioned header binding the build plan digest, attempt, candidate tree, toolchain and target, exact output rule edition and canonical entry list. Each entry binds the immutable object receipt to the stage that produced it. Bind stage identity to the original intent through [build](build.md). If a name changes to a different file identity during collection, invalidate the affected input and keep the previously verified manifest reference if one exists.
+
+Distinguish an unobserved required entry, a verified rule violation and an unavailable object receipt. An observed digest or type mismatch is a rule violation. The visibility of a staged file establishes neither its producer nor its durability. Consumers verify the manifest header against their expected plan and use qualified immutable object references under current scope. [Verification](verification.md) evaluates the mandatory gate and [cache](cache.md) owns promotion.
 
 ## Acceptance
 

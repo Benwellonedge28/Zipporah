@@ -1,6 +1,6 @@
 # Observed debugging evidence
 
-**ZIP-DEBUGGING-REPORTING-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-REPORTING-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/reporting.rs`
 
@@ -25,6 +25,12 @@ Generate a versioned projection from an immutable session revision and record it
 | Owning receipt verifies failure or timeout | Record actual terminal disposition and any qualified comparison outcome |
 
 Surface partial results and outstanding obligations with their owning module, original attempt reference and current recovery disposition. Keep unverified repairs labeled proposed and accept validation only from [validation](validation.md) for the exact candidate. Apply the resolved output budget with an explicit partial marker and verified continuation reference when available. Redaction failure blocks disclosure. The report performs no retry or reconciliation.
+
+## Stable disclosure across report pages
+
+Bind each view and continuation to the session revision, attempt scope, comparison plan, evidence cutoff, policy edition and canonical output position. Revalidate disclosure authority on continuation. A different view must start a fresh projection. Redaction failure withholds affected content, with a bounded allowed status where policy permits. If the output budget stops a page before the next record, preserve the cursor at the last emitted record and mark the projection partial.
+
+Publish verified reproduction, failure, cause, repair and settlement fields with distinct evidence references. A qualified reproduction can coexist with a pending cleanup obligation. A proposed patch and an assessment of its resolution must carry their own exact candidate references. New cleanup or validation observations yield a newer view linked to the earlier evidence snapshot.
 
 ## Review evidence pending
 

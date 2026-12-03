@@ -1,6 +1,6 @@
 # Evidence-bound cause assessment
 
-**ZIP-DEBUGGING-ROOT-CAUSE-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ROOT-CAUSE-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/root_cause.rs`
 
@@ -23,6 +23,12 @@ Evaluate one sealed snapshot containing candidate, failure signature, pinned hyp
 | Qualified baseline reproduces the signature and a comparable controlled observation demonstrates the predicted mechanism, with required alternatives resolved | Demonstrated mechanism in the recorded scope |
 
 Record evidence references, the mechanism claim and its exact scope, remaining uncertainty and the review owner. A patch outcome enters [validation](validation.md) with independent regression and verification checks. The cause assessor never dispatches runs or writes source. Budget exhaustion preserves a partial assessment as insufficient evidence and routes it through the owning session.
+
+## Alternatives, contradictions and evidence cutoff
+
+Pin the current hypothesis revision set, required discriminating observations and evidence cutoff. A required observation must match the declared comparison and qualified trace interval. Association across incomparable inputs or an unqualified trace interval cannot support a mechanism. A required contradiction stays visible and blocks the mechanism until independently reconciled or resolved by the pinned discriminating rule.
+
+Mark an alternative as contradicted only using its scoped falsifying observation. Record plan-based exclusions with their reviewed rule. An unresolved plausible alternative limits the claim to correlation or insufficient evidence, according to the qualified support present. Preserve the exact input references, reasons and scope in the assessment. A later hypothesis edit, controlled result or repair observation needs a separate scoped assessment.
 
 ## Review evidence pending
 

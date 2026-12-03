@@ -1,6 +1,6 @@
 # Rebuild qualification
 
-**ZIP-COMPILATION-REPRODUCIBILITY-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-REPRODUCIBILITY-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/reproducibility.rs`
 
@@ -26,6 +26,12 @@ Compare manifests only after [qualification](verification.md) and validate disti
 | Comparable manifests match in the selected mode | Exact match or normalized match, according to the pinned mode |
 
 The comparison records evidence references and mode without changing either immutable manifest. Charge manifest traversal and optional normalization to the admitted comparison budget. Cancellation or exhaustion before completion produces insufficient evidence with a partial comparison reference.
+
+## Comparison record and normalization provenance
+
+Use canonical logical artifact identities from the pinned rule set. Compare the complete set, including retained optional entries when the rule explicitly includes them. Record additions, omissions, type differences and changed content in canonical identity order. An incomplete comparison may report observed differences as provisional. Only a fully evaluated qualified comparison supports a match or a definitive difference.
+
+Record both supervised dispatch identities, both qualified manifests, the comparison plan digest, mode and rule edition. Each normalized entry records original digest, transformation identity and derived digest. The transformation consumes admitted immutable bytes and cannot overwrite either manifest. Failure, incompatible output or unknown transformation provenance makes the normalized comparison insufficient. A fresh exact comparison uses an explicitly selected mode and its own evidence snapshot.
 
 ## Review evidence pending
 

@@ -1,6 +1,6 @@
 # Bounded normalized diagnostics
 
-**ZIP-COMPILATION-DIAGNOSTICS-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-DIAGNOSTICS-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/diagnostics.rs`
 
@@ -17,6 +17,12 @@ Normalize output deterministically without inventing source locations. Redaction
 The adapter identifies its format edition and framing rule. Each decoded record carries the build attempt and stage, source tree, stream, record ordinal, severity and code when supplied, and a bounded redacted message. Keep the original record byte range as provenance metadata without retaining sensitive bytes in the normalized report. A source span is present only when the referenced path belongs to the pinned source snapshot and the adapter's coordinate scheme can be validated. Preserve unknown location separately from a verified location of zero length.
 
 Process arbitrary chunk boundaries under admitted byte and record budgets. Emit a record only after its framing validates. A bounded trailing fragment waits for more data while the stream is open. A fragment at finalization is incomplete unless the enrolled format explicitly permits that ending. Record unsupported format, malformed input and budget exhaustion independently. Determine completeness only after finalization and preserve all earlier qualified records. Apply the redaction boundary to fallback fragments and structured fields before storing or emitting them. Cancelled decode retains the safe prefix and its incomplete status. The [build attempt](build.md) retains stage and Terminal receipt ownership.
+
+## Chunk ordering and source intervals
+
+Bind each input stream to the build attempt, stage, adapter format edition and the owning supervisor stream identity. The collector supplies the original byte interval for each chunk. Accept exact replay of the same interval and bytes without re-emitting records. A gap, overlapping inconsistent bytes or stream identity mismatch blocks completeness. With no qualified ordering and replay evidence, decoded records can only be retained as partial observations.
+
+Frame complete records before decoding text and validate spans in the coordinate scheme declared by the exact adapter edition. Convert to repository-relative byte intervals only when the pinned source can be resolved and the start and end are within its bounds. Record an unknown location if conversion is ambiguous. Persist only authorized redacted fields and bounded provenance metadata. Finalization after a malformed frame or gap preserves already qualified prefix records without establishing a complete stage report.
 
 ## Review evidence pending
 

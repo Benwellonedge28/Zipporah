@@ -1,6 +1,6 @@
 # Coverage measurement boundary
 
-**ZIP-TESTING-COVERAGE-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-COVERAGE-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/coverage.rs`
 
@@ -18,6 +18,12 @@ Pin the instrumenter and mapping editions, metric unit kind, exact tree and bina
 
 Report covered and total counts with the named unit, coverage status and missing shard identifiers. An absent denominator or zero eligible units yields an unavailable ratio. A partial measurement may retain provisional counts with explicit scope. Apply any reviewed threshold only to complete comparable measurements. Preserve the correctness gate independently in [results](results.md).
 
+## Completeness and threshold evaluation
+
+Require each expected shard to bind to the same candidate, binary, mapping edition, unit kind and suite revision. Compare observed shard identity against the pinned required set. Merge qualified covered units only when they exist in the exact canonical unit universe. Report conflicting and missing shard IDs and unmapped units explicitly. Exact repeated shards and duplicate hits contribute once.
+
+Keep each metric's covered count and denominator as integer units. A ratio is only qualified with a known nonzero denominator and all required evidence. Use the approved policy's exact ratio comparison at the threshold before display rounding. A partial measurement can show qualified provisional counts and named omissions. It cannot supply a threshold pass. An absent unit mapping must never be converted into zero covered units.
+
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for instrumenter mapping and merge conformance across supported target profiles and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
@@ -26,4 +32,4 @@ Before D5, the owning maintainers need implementation fixtures for instrumenter 
 
 **ZIP-TESTING-COVERAGE-T01.** Report a run with a missing shard and duplicated unit in the visible shard. Verify observed units are counted once and completeness remains partial.
 
-**ZIP-TESTING-COVERAGE-T02.** Supply duplicate hits spanning two shards, then repeat with an incompatible mapping edition or empty eligible universe. Verify union counts for the first input and no qualifying ratio in the latter cases.
+**ZIP-TESTING-COVERAGE-T02.** Supply duplicate hits spanning two shards, then repeat with an incompatible mapping edition or empty eligible universe. Verify union counts for the first input and no qualifying ratio in the latter cases. Evaluate a nonzero complete denominator at a threshold where display rounding would change the verdict.
