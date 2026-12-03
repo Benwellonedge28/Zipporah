@@ -1,6 +1,6 @@
 # Comparable regression tests
 
-**ZIP-TESTING-REGRESSION-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-REGRESSION-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/regression.rs`
 
@@ -12,6 +12,25 @@ Pin baseline and candidate inputs, equivalent runner/toolchain, exact fixtures a
 
 A fixed verdict requires an observed baseline failure and accepted candidate evidence under a qualified comparison. Preserve failed and partial attempts. Environmental differences or unsupported adapters prevent unqualified claims. Require current mandatory regressions separately from the targeted test.
 
+## Comparison identity and verdict
+
+Pair a baseline and candidate by stable case ID and an exact semantic fixture and case binding. Pin the runner and parser editions, toolchain, target, seed, environment and isolation. A reviewed compatibility rule may permit an explicitly named difference and must be pinned before comparison. Candidate and baseline tree identities remain distinct. The allowed change and acceptance policy are part of the comparison record.
+
+| Qualified baseline | Qualified candidate | Verdict |
+| --- | --- | --- |
+| Pass | Fail | Regression |
+| Fail | Pass | Resolved failure |
+| Fail | Fail | Failure persists, with signatures recorded separately |
+| Pass | Pass | Consistent pass |
+
+An absent baseline, unqualified outcome or incompatible pair yields a typed unavailable comparison with its reason. Skip, timeout and malformed results remain individually traceable and do not supply pass or assertion-failure evidence to this table. Store both original result references and the rule digest. Replays produce the same comparison without overwriting either record. A resolved failure in one case leaves unrelated mandatory regressions to their own gates.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for runner compatibility rules and comparable baseline fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-TESTING-REGRESSION-T01.** Change the toolchain between baseline and candidate with no compatibility rule. Verify the comparison reports unavailable, even with different pass indicators.
+
+**ZIP-TESTING-REGRESSION-T02.** Compare qualified fail-to-pass and pass-to-fail observations under identical fixture bindings. Verify Resolved failure and Regression respectively. Substitute a timeout and verify the comparison becomes unavailable.
