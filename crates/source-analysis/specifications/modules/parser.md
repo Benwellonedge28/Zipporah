@@ -1,15 +1,17 @@
 # Bounded parse port
 
-**ZIP-SOURCE-ANALYSIS-PARSER-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-PARSER-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/parser.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Accept immutable blob, language, qualified grammar version and admitted byte/deadline limits. Return valid, partial or rejected tree with diagnostics.
+Parse a verified immutable Repository blob under the exact language, grammar digest, adapter edition and normalized analysis options. Bound total input with source_analysis.max_source_bytes. Use the earliest monotonic deadline from source_analysis.max_parse_ms, the admitted lease and the request, with equality expired. Require admitted tree memory and diagnostic budgets.
+
+## Behavior and failure handling
+
+Validate the input as UTF-8 for a UTF-8 adapter without replacing bytes or silently rewriting line endings. Invalid encoding can feed only a separately permitted byte-oriented fallback with raw byte offsets. Complete, Partial and Rejected observations carry the same snapshot binding. Timeout, cancellation and resource exhaustion cannot mark a partial tree complete. Structural observations are usable only after tree validation.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-PARSER-T01.** Invalid UTF-8 never silently alters original spans.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-PARSER-T01.** Use a UTF-8 fixture with a multibyte character and a second fixture with invalid encoding. Validate original offsets on the first. On the second return explicit rejection or text-only coverage without a structural span. At the effective deadline assert no complete observation.

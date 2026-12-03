@@ -1,6 +1,6 @@
 # Source analysis crate design
 
-**Contract version** 1.0. Master design §31. Planned implementation.
+**Contract version** 1.1 candidate. Master design §31. Planned implementation.
 
 ## Responsibility and dependencies
 
@@ -31,6 +31,8 @@ The following contract uses Rust-shaped signatures. Names such as `Result<T>` re
 - `Symbol { key, kind, source_ref, byte_span, confidence }`
 
 - `parse(snapshot: SnapshotRef, path: ScopedPath, limits: ParseLimits) -> Result<ParseObservation>`
+
+[Parser](specifications/modules/parser.md) and [syntax tree](specifications/modules/syntax_tree.md) own original-byte spans and completeness. [Semantic composition](specifications/modules/semantic.md) binds projections to one snapshot. [Indexing](specifications/modules/indexing.md) publishes verified generations. [Incremental analysis](specifications/modules/incremental.md) invalidates dependent projections and preserves the previous generation on interruption. Only Foundation and Repository are first-party dependencies.
 
 ## Failure, safety and resource limits
 
@@ -92,7 +94,7 @@ Test invalid UTF-8, parser fallback and deterministic changed-file reindexing.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. The core parsing and index slice is a design candidate. Adapter, graph and other contracts retain their recorded maturity. Exact Rust types, codecs and native adapter qualification still require independent review.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

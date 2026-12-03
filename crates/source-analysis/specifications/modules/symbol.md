@@ -1,15 +1,17 @@
 # Symbol identity
 
-**ZIP-SOURCE-ANALYSIS-SYMBOL-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-SYMBOL-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/symbol.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Identify symbol by language, qualified path, defining range, revision and stable kind. Separate declared identity from inferred link.
+Use a structured key containing repository and snapshot, canonical definition path, language, qualified enclosing scope, kind and original defining span. Keep display name independent of identity. Source definition keys are pinned to a revision; cross-revision correspondence is a separate qualified observation.
+
+## Behavior and failure handling
+
+Create source declarations only from validated structural evidence in the same snapshot. Record synthesized or inferred symbols separately with provenance and coverage. Qualify canonical equality before index insertion. Conflicting records under the same key are not silently overwritten.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-SYMBOL-T01.** Two same-named functions in separate scopes remain distinct.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-SYMBOL-T01.** Index two same-named functions in distinct scopes and an overloaded pair with distinct spans. All remain separate and a changed snapshot cannot reuse their definition keys as current.
