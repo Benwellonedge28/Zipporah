@@ -28,6 +28,15 @@ Only approved nonsecret stable fields may enter signature construction. Redact f
 
 Before D5, the owning maintainers need implementation fixtures for signature field definitions and redaction fixtures for each decoder edition and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-DIAGNOSTIC-T01` | Feed a valid synthetic diagnostic carrying `SYNTHETIC_CANARY` in free text and no valid source span. | Safe normalized output omits the canary and explicitly records the location as unknown. |
+| `ZIP-DEBUGGING-DIAGNOSTIC-T02` | Change only the observation timestamp, omit a required signature component in another record, then make redaction unavailable. | Timestamp preserves signature identity, the missing component blocks a signature match, and unavailable redaction exposes only permitted status. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-DIAGNOSTIC-T01.** Insert a synthetic canary in raw diagnostic text and remove a qualified span. Verify the canary is absent from normalized evidence and the missing span remains explicit.

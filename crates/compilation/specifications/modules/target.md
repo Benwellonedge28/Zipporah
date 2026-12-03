@@ -28,6 +28,15 @@ A changed request, host profile or capability scope requires new admission evide
 
 Before D5, the owning maintainers need implementation fixtures for canonical target rules and observed artifact metadata for supported targets and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-TARGET-T01` | Change only the target of an accepted synthetic plan, then request an unsupported ABI. | Recalculate admission and derive a different cache identity. The unsupported request has zero launches. |
+| `ZIP-COMPILATION-TARGET-T02` | Use a qualified cross-target plan and provide a staged artifact with host ABI metadata. | Preserve qualified capability to launch, while rejecting actual output qualification. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-TARGET-T01.** Change the target in a previously accepted plan. Verify recalculated admission and a different cache identity. Submit unsupported ABI and confirm no launch.

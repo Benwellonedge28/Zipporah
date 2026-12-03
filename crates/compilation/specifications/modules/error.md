@@ -1,6 +1,6 @@
 # Build failure taxonomy
 
-**ZIP-COMPILATION-ERROR-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ERROR-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/error.rs`
 
@@ -19,6 +19,15 @@ Preserve the immutable attempt, stage, failure class and redacted evidence refer
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for failure ordering and owner-led reconciliation after restart and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ERROR-T01` | Inject nonzero exit, verified timeout and zero exit with a missing required artifact in separate attempts. | Preserve the three typed causes and generate zero accepted cache results. |
+| `ZIP-COMPILATION-ERROR-T02` | Deliver a verified failed exit along with output exhaustion and pending cleanup. | Keep failure visible with both qualifications, and deny a repeat launch while settlement is pending. |
 
 ## Acceptance
 

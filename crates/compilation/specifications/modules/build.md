@@ -45,6 +45,14 @@ Use the stage intent identity for the entire dispatch and reconciliation cycle. 
 
 When Terminal proves a mandatory failure before cleanup settles, record that failure immediately and retain cleanup separately. Reconcile in declared stage order from the highest contiguous verified checkpoint. If final qualification is pending and all stages already ran, recover the manifest and verification handoff without redispatching the compiler. See the [recovery](../../../../RECOVERY_STANDARD.md) and [cancellation](../../../../CANCELLATION_STANDARD.md) standards.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-BUILD-T01` | Seed the owned root with the planned output, fail mandatory stage 1 and count dispatches for stage 2. Separately complete both stages and suppress the cache publication reply. | The failed run has zero stage 2 launches. The successful run resolves the original publication intent with one build execution. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-BUILD-T01.** Fail a mandatory compile stage while an expected artifact exists in stage. Verify no accepted result. Lose a publication reply after a complete build and resolve the original intent without a duplicate execution.

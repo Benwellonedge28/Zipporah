@@ -34,6 +34,15 @@ Reduce the qualified snapshot in this order. First identify verified mandatory f
 
 Before D5, the owning maintainers need implementation fixtures for stage receipt and manifest qualification across supported adapters and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-VERIFICATION-T01` | Offer separately an altered artifact with a correct name, a stale attempt receipt, and the exact verified bundle for the current settled build. | Only the exact bundle receives Accepted. Preserve the mismatch and stale reasons with case identities. |
+| `ZIP-COMPILATION-VERIFICATION-T02` | Combine a verified current stage failure, foreign success and missing cleanup. Repeat without the current failure. | The first verdict is Failed with open cleanup. The second is Blocked. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-VERIFICATION-T01.** Supply a correctly named but altered artifact, a stale attempt receipt and an exact accepted bundle. Only the last passes the qualified output gate.

@@ -28,6 +28,15 @@ A cached selection is eligible only if current policy still permits every requir
 
 Before D5, the owning maintainers need implementation fixtures for component integrity, ABI capability evidence and revalidation across enrolled toolchains and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-TOOLCHAIN-T01` | Replace the compiler object while keeping its display version, then remove a mandatory component in a separate run. | The old seal admits neither dispatch nor cache reuse, and the missing component causes zero installs. |
+| `ZIP-COMPILATION-TOOLCHAIN-T02` | Replace only the linker bytes, preserving the visible version and compiler. | The earlier component-set proof cannot qualify the replacement toolchain. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-TOOLCHAIN-T01.** Replace compiler bytes while keeping the visible version unchanged. Verify the old plan cannot dispatch or reuse cache. Remove one required component and verify no implicit install.

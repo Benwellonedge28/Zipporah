@@ -26,6 +26,14 @@ A manifest has a versioned header binding the build plan digest, attempt, candid
 
 Distinguish an unobserved required entry, a verified rule violation and an unavailable object receipt. An observed digest or type mismatch is a rule violation. The visibility of a staged file establishes neither its producer nor its durability. Consumers verify the manifest header against their expected plan and use qualified immutable object references under current scope. [Verification](verification.md) evaluates the mandatory gate and [cache](cache.md) owns promotion.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ARTIFACTS-T01` | Expect `a.bin` and `b.bin` from attempt A. In separate variants omit `b.bin`, change its expected bytes, and attach an exact-name receipt from prior attempt B. Then supply the exact verified pair for A. | Only the control pair seals a manifest. Its entries name the actual immutable bytes and current stage receipts. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-ARTIFACTS-T01.** Produce expected file names with one missing member, altered content or stale prior-run data. Verify none supplies a complete accepted manifest. A qualified receipt names exact immutable bytes.

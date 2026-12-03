@@ -1,6 +1,6 @@
 # Debug failure vocabulary
 
-**ZIP-DEBUGGING-ERROR-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ERROR-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/error.rs`
 
@@ -19,6 +19,15 @@ Represent preparation errors, runtime disposition, evidence qualification and as
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for typed classification, redaction and relevant recovery receipts and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-ERROR-T01` | Suppress a valid synthetic completion receipt, then compare a complete comparable no-match result and a missing adapter on separate attempts. | Record unresolved, NotReproduced and Inconclusive respectively. None supplies verified repair. |
+| `ZIP-DEBUGGING-ERROR-T02` | Cancel with one outstanding capture receipt. Separately return a verified unavailable dependency before a comparable observation exists. | Keep the first reconciliation obligation open and classify the second as inconclusive. |
 
 ## Acceptance
 

@@ -28,6 +28,15 @@ Compatibility requires every mandatory capability and supported evidence edition
 
 Before D5, the owning maintainers need implementation fixtures for registry matching, adapter schema and typed handoff fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-MOD-T01` | Query an unknown family and then two eligible adapters A and B. Select A explicitly and permute enumeration. | The unknown and ambiguous requests carry no launch specification. The explicit selection produces identical bindings under both orders. |
+| `ZIP-COMPILATION-ADAPTERS-MOD-T02` | Select A and withdraw its exact target proof while B remains eligible. | Report missing proof without substituting B or starting a stage. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-ADAPTERS-MOD-T01.** Give the resolver an unknown manifest and an ambiguous pair of allowed adapters. It emits no command. An explicitly selected qualified adapter returns the same plan under permuted discovery.

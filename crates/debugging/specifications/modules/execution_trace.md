@@ -28,6 +28,15 @@ An event replay with identical identity and content is idempotent. A conflicting
 
 Before D5, the owning maintainers need implementation fixtures for sequence protocols, bounded capture and redacted replay fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-EXECUTION-TRACE-T01` | Capture sequence 1 and 3 under one domain, then exhaust the admitted capture budget. | Mark the interval and stream incomplete. Evidence cannot prove ordered absence from the gap. |
+| `ZIP-DEBUGGING-EXECUTION-TRACE-T02` | Interleave two domain streams, replay one exact event and then supply a conflicting event for its identity. | Count the replay once, record conflict, and retain independent order for each domain. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-EXECUTION-TRACE-T01.** Remove one event and exhaust the capture budget. Verify the trace is incomplete and cannot prove ordered absence or complete execution.

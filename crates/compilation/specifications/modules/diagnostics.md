@@ -28,6 +28,15 @@ Frame complete records before decoding text and validate spans in the coordinate
 
 Before D5, the owning maintainers need implementation fixtures for framing and source-coordinate fixtures for each enrolled adapter and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-DIAGNOSTICS-T01` | Supply one complete framed record followed by a truncated record and no terminal receipt. | Retain the first normalized record, report incomplete or malformed decoding, and withhold stage success. |
+| `ZIP-COMPILATION-DIAGNOSTICS-T02` | Use two benign records, including `café`, and replay at every byte split. Then admit only the first record's byte range. | Every full stream produces the same records and verified spans. The bounded run reports an incomplete safe prefix. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-DIAGNOSTICS-T01.** Cut off a synthetic structured compiler report midway. Verify partial or invalid diagnostic status, preserved safe evidence and no inferred success from remaining records.
