@@ -1,6 +1,6 @@
 # Qualified test sandbox
 
-**ZIP-TESTING-ISOLATION-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-ISOLATION-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/isolation.rs`
 
@@ -17,6 +17,12 @@ Treat absent mandatory control as blocked and do not launch. Temporary paths sta
 Carry the attempt ID, authority epoch, allocated root identity, approved profile edition and resource envelope in the request to Terminal. Compare the observed control proof to every mandatory profile requirement before launch. Explicitly record unsupported target controls, mismatch and missing evidence. Any of these blocks admission for the affected profile.
 
 Terminal owns launch, group exit and installed-control observations. The sandbox and resource owners establish teardown and release receipts through their assigned boundaries. On cancellation after possible launch retain the original owner and reconcile descendant exit, staged objects and required cleanup before [execution](execution.md) can treat the attempt as settled. A supported alternative profile needs a separately reviewed plan and its own proof.
+
+## Bound installed proof and teardown
+
+A qualified proof names the exact attempt intent, authority epoch, platform, allocated root, sandbox profile revision, explicit environment and admitted limits. Compare observed controls to every mandatory entry in the approved profile. Proof from another root, stale epoch or weaker profile is ineligible. When verified control evidence is unavailable, keep the attempt blocked or unresolved according to whether dispatch is already possible.
+
+Recheck installation immediately before the owning supervisor permits execution. Resource release is separate from receipt delivery. A stop acceptance alone cannot establish that the process group exited or that scoped resources were reclaimed. Keep every outstanding obligation under its original owner and require the current teardown proofs before root or resource reuse.
 
 ## Review evidence pending
 

@@ -1,6 +1,6 @@
 # Redacted scoped inspection
 
-**ZIP-DEBUGGING-VARIABLE-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-VARIABLE-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/variable.rs`
 
@@ -17,6 +17,12 @@ Apply redaction before serialization or modeling and avoid side-effectful evalua
 Require the exact owned application session, stopped-event revision, frame identity, approved data class and current read scope before obtaining a value. Use the enrolled typed snapshot interface with read-only field selection. Reject evaluation, implicit calls and continuation after the snapshot changes. A front end receives an opaque observation reference that binds the original event and confers no read authority.
 
 Project authorized fields under resolved depth, item and byte budgets. Apply redaction before exposing either values or storage references. Distinguish Observed, Withheld, Unavailable and Truncated, including explicit empty containers when observed. If an event resumes or access is revoked during the observation, discard unpublished values and return the applicable typed state. [Stack trace](stack_trace.md) supplies the frame binding.
+
+## Observation budgets and publication fence
+
+Charge the read against resolved depth, item and byte budgets before requesting typed snapshot fields. Treat a verified empty value, an omitted subtree and an unavailable value as distinct observations. Apply the approved data classification to each emitted field. Aggregate truncation can report authorized counts when the policy permits them, without inferring unread values.
+
+Bind every live view and continuation to the exact stopped-event revision and authorized frame. Recheck that binding and disclosure authority before publication. Resume or revocation fences unpublished live values and leaves a typed stale or withheld result. A previously redacted historical view remains subject to fresh disclosure authority. It provides no continuation into a new stopped snapshot.
 
 ## Review evidence pending
 

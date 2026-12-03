@@ -1,6 +1,6 @@
 # Debugger capability negotiation
 
-**ZIP-DEBUGGING-ADAPTERS-MOD-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ADAPTERS-MOD-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/mod.rs`
 
@@ -17,6 +17,12 @@ Reject missing required qualification or ambiguous selection before setup. No fa
 Resolve adapter identity, edition, verified platform and exact supported operation set against the current session plan. Record the candidate binary and owned target identity alongside the selected capability evidence. Discovery emits qualified metadata without starting a debugger.
 
 Before setup recheck authority, requested capabilities and the selected binding. Return unsupported or ambiguous without implicit substitution. [Session](../session.md) owns permission, attempt budget and cleanup for any effectful setup.
+
+## Admission result and proof expiry
+
+Pin the enrolled adapter identity, qualified binary and target profile, owned session and observation kind. The selection record describes allowed typed operations and evidence edition. A capability recorded for a different adapter generation, scope or target remains historical evidence. Selection can return qualified, ambiguous, unsupported or unavailable proof before any setup.
+
+At the owning session boundary, recheck the current selection against the requested operation, live authority and attempt budget. A separately allowed read-only historical projection cannot confer live target control. A stale or revoked binding blocks new setup. Existing obligations remain owned by [session](../session.md) and its assigned supervisor.
 
 ## Review evidence pending
 

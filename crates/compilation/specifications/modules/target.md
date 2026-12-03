@@ -1,6 +1,6 @@
 # Target capability validation
 
-**ZIP-COMPILATION-TARGET-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-TARGET-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/target.rs`
 
@@ -17,6 +17,12 @@ Changing target invalidates prior plan, resource estimate, evidence applicabilit
 Normalize the declared target, ABI, required feature set and output kinds using the pinned adapter rules. Sort set-valued features canonically and reject unknown features, incompatible combinations and ambiguous aliases. Preserve host identity separately. Compare requested capabilities against the observed [toolchain](toolchain.md) component set and distinguish supported native, supported cross-target, unsupported and unavailable evidence. Unavailable evidence blocks dispatch pending qualified observations.
 
 Carry the normalized identity and rule edition into [build](build.md) planning and cache identity. Pass the required output profile to [artifacts](artifacts.md). Qualification uses adapter-defined observed artifact metadata or a qualified build receipt as required by the output rule. The host and filename extension alone cannot establish the target of the produced artifact.
+
+## Host, target and output proofs
+
+Bind the target selection to normalized target and ABI, enabled feature set, output class, rule edition, exact toolchain and the qualified host execution profile. Qualification compares the requested feature and ABI combination as a whole. Support for each feature separately does not establish support for their combination. A cross-target proof must match both the supported host/toolchain combination and intended output target.
+
+A changed request, host profile or capability scope requires new admission evidence before dispatch. A build plan's target proof establishes capability to produce the requested kind, while artifact qualification reads metadata or other review-approved evidence for the actual output. Missing output metadata or an observed target mismatch stays visible as separate evidence.
 
 ## Review evidence pending
 

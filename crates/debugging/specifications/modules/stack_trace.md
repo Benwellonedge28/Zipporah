@@ -1,6 +1,6 @@
 # Bounded stack observations
 
-**ZIP-DEBUGGING-STACK-TRACE-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-STACK-TRACE-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/stack_trace.rs`
 
@@ -17,6 +17,12 @@ Report unresolved, truncated and unavailable frames explicitly. Do not infer a s
 Represent each frame by the owned event, thread identity, frame order, binary digest and adapter and symbol editions. Only map to a qualified repository-relative position after verifying both symbol-to-binary and source-to-candidate evidence. Preserve known raw frame identity through safe opaque references when a mapping is unavailable. Mark symbol mismatch separately from a frame omitted by the depth budget.
 
 Emit frames in verified stack order with separate frame completeness and display truncation markers. Capture and resolve within admitted limits. Preserve the redacted qualified prefix after cancellation or an adapter error and mark the observation incomplete. [Execution trace](execution_trace.md) provides the owning event and [variable inspection](variable.md) requires the matching frame and current scope.
+
+## Frame observation and display projection
+
+A captured frame binds exact stopped event, binary, thread, frame ordinal, adapter edition and selected symbol evidence. Reject a frame falsely associated with another stopped event. Mark unresolved name or source mapping independently from captured order. A comparison of display strings cannot supply qualified symbol-to-binary or source-to-candidate evidence.
+
+Project only authorized observed frames in verified order. A capture budget can omit frames from the underlying evidence. A smaller display budget changes only the projection and carries its own truncation state. Any follow-up inspection uses the currently qualified frame and event under [variable inspection](variable.md). An older display reference does not reopen live access.
 
 ## Review evidence pending
 

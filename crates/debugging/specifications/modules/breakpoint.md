@@ -1,6 +1,6 @@
 # Scoped breakpoint requests
 
-**ZIP-DEBUGGING-BREAKPOINT-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-BREAKPOINT-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/breakpoint.rs`
 
@@ -17,6 +17,12 @@ Record accepted breakpoint identity and scoped observation separately from the r
 Represent a breakpoint by the qualified source mapping, exact binary and owned session generation. Resolve a requested location within the pinned application snapshot. A verified removal names only the breakpoint previously acquired by this session.
 
 Keep requested, applied, removed, rejected and unresolved outcomes explicit. Carry verified current ownership and the original intent through cancellation or loss of contact. A new session generation invalidates prior location qualification.
+
+## Versioned requests and recorded removal
+
+Each request binds the exact owned application session, candidate binary, source mapping revision and normalized location evidence. Applying or removing a breakpoint uses the session's original operation intent. A removal references the applied receipt in that session. A display label or matching textual location cannot identify a breakpoint in another generation.
+
+On repeated delivery of the same request, return its recorded outcome. If the adapter cannot prove whether application or removal occurred, retain the pending obligation and reconcile only through the owning session. A generation change fences new control actions under the stale binding. Cleanup of already applied breakpoints remains with their original owner.
 
 ## Review evidence pending
 

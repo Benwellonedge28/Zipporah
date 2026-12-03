@@ -1,6 +1,6 @@
 # Supervised compiler dispatch
 
-**ZIP-COMPILATION-COMPILER-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-COMPILER-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/compiler.rs`
 
@@ -17,6 +17,12 @@ Capture actual stage receipt, diagnostics, artifact evidence and group cleanup i
 Match the plan's stage, candidate, snapshot, toolchain and target to the prepared inputs before reserving a dispatch. [Build](build.md) owns intent and stage ordering. The launch request binds the intent ID, exact enrolled executable, ordered argument vector, admitted working root and [environment](environment.md) reference. Terminal verifies these bindings and current authority at launch and owns the process receipt. An adapter or executable alias cannot override them.
 
 Before launch, return a typed blocked result for missing executable evidence, changed inputs, revocation or unsupported containment. After possible launch, only the original intent can be reconciled. On cancellation request Terminal stop and retain pending cleanup until notified by the owner. Transfer the exit receipt, [diagnostic](diagnostics.md) status and verified [artifact](artifacts.md) references independently to build qualification. Replay returns the authoritative observation under the original intent.
+
+## Final admission and outcome attribution
+
+Submit one structured stage request bound to the immutable plan, stage intent, enrolled executable, selected toolchain and target proof, environment, working root and admitted resource envelope. Terminal supplies the final proof for the executable and the installed controls at launch. A resolution from preparation can be used only while its selected identities still match the effect. A rejected or expired proof is a prelaunch block when Terminal confirms no dispatch. If effect is uncertain, leave the stage unresolved.
+
+Keep admission, dispatch, exit, diagnostic decoding, output qualification and cleanup as separate observations. An adapter can describe an output and return diagnostic records. Only the owning process receipt can establish exit, and artifact verification establishes output qualification. Forward scoped results through the original stage intent. The dispatcher may reuse an exact receipt without another resource charge or launch.
 
 ## Review evidence pending
 

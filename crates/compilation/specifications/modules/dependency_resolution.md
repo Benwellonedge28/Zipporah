@@ -1,6 +1,6 @@
 # Approved dependency materialization
 
-**ZIP-COMPILATION-DEPENDENCY-RESOLUTION-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-DEPENDENCY-RESOLUTION-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/dependency_resolution.rs`
 
@@ -17,6 +17,12 @@ Offline leaves missing entries unresolved without egress. A separately authorize
 Read the pinned lock into a canonical set of required entries keyed by source identity, package identity and exact locked version. An entry qualifies when approved artifact bytes match the expected digest and the artifact record binds the exact source. Distinguish available, missing, integrity conflict and unsupported metadata. A partial resolution cannot be passed as a complete dependency graph to [build planning](build.md).
 
 For an independently authorized fetch, persist the exact lock entry and destination intent before invoking the approved provider. Recheck authority and remaining resources at acquisition. Verify bytes under the declared digest and publish only the verified object through its owning storage boundary. Keep incomplete data in its owned staging scope. A lost acknowledgement requires intent reconciliation. No implicit replacement or lock rewrite occurs.
+
+## Locked-set completeness and stage identity
+
+Validate the lock format before acquisition and canonicalize entries by approved source, package and version. An exact duplicate may coalesce only when all required metadata matches. Conflicting declarations block the lock. A complete result binds the lock digest, resolved artifact identities and exact required set. A local reference with a matching digest but different recorded source cannot satisfy the plan.
+
+For a separately admitted acquisition, bind intent to one lock entry, approved source, expected digest, owned destination and policy edition. Use the original identity to retrieve any owning publication receipt after a lost response. Retry only after authoritative absence, current grant and unchanged preconditions. Until reconciliation succeeds, retain the owned stage and do not mark the lock entry available based on provisional data. Verified local-only resolution performs no provider fetch.
 
 ## Review evidence pending
 
