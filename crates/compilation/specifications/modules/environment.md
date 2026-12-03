@@ -1,6 +1,6 @@
 # Hermetic build environment
 
-**ZIP-COMPILATION-ENVIRONMENT-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ENVIRONMENT-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/environment.rs`
 
@@ -17,6 +17,12 @@ Do not inherit host credentials, proxy settings or ambient executable search sta
 Construct the launch environment from an empty map. Resolve only declared keys from their pinned source precedence and edition. Reject conflicting declarations, unsupported values, and a required missing value before emitting a launch binding. Canonicalize nonsecret output-affecting entries in key order with length-delimited fields. Reference sensitive values by grant-scoped opaque handles and allow Terminal to materialize them only for the exact authorized launch. Snapshot logs contain key classifications and allowed provenance.
 
 Where a sensitive value can affect output, require an approved nonsecret semantic identity for reuse. Without one, mark the attempt ineligible for cache lookup and promotion. [Compiler dispatch](compiler.md) must recheck scoped value availability at launch. A value resolved under an obsolete grant or rule revision does not qualify a newly dispatched stage.
+
+## Platform key identity and semantic projection
+
+Resolve each declared environment key under the intended launch platform's qualified key comparison rules. Reject colliding aliases within a source before applying declared precedence between sources. Distinguish an absent optional value from a present empty value. Preserve that distinction in the versioned digest of output-affecting nonsecret values. An ambiguous platform encoding blocks the affected launch binding.
+
+The launch projection contains only approved declarations. Its semantic digest references the exact mapping edition and includes approved nonsecret semantic identities for sensitive output-affecting declarations. Opaque handles stay scoped to their authorized provider and attempt. A change of handle alone conveys no evidence of equivalent output behavior. If the stable semantic identity is unavailable, record explicit reuse ineligibility and withhold it from [cache](cache.md).
 
 ## Review evidence pending
 

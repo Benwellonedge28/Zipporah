@@ -1,6 +1,6 @@
 # Actual test evidence report
 
-**ZIP-TESTING-REPORTING-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-REPORTING-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/reporting.rs`
 
@@ -20,6 +20,12 @@ Emit both case and attempt totals. A case qualifies only under its approved case
 
 Bind continuation to the candidate, report generation, filter and last returned canonical key. A stale or foreign continuation fails before disclosure. Report generation does not alter attempt records. Record projections using redacted evidence references. If data changes during an unpinned read, require a fresh view rather than mixing revisions.
 
+## Snapshot pagination and acceptance summary
+
+Pin the plan digest, candidate, policy and one authorized view of current qualified attempt snapshots. A late result or cleanup receipt creates a new view. A continuation tied to the prior view may resume that exact projection if it remains accessible, or return a typed stale view. It cannot continue against the new view. Recheck current disclosure scope before returning any page. Bind the continuation to the canonical ordering and filter so it cannot change which rows are traversed.
+
+Reduce mandatory results from the full pinned view before page projection. A verified current mandatory failure remains a failure while missing mandatory cases also stay visible. With no verified failure, unavailable or incomplete mandatory evidence blocks the aggregate. Returning fewer rows due to a page size or output budget does not alter the aggregate, and a partial view without an established full aggregate cannot compute a pass. Count each attempt once from its qualified snapshot and preserve historical snapshots as references.
+
 ## Acceptance
 
-**ZIP-TESTING-REPORTING-T01.** Build a report with a missing runner, one flaky case and one passed test. Verify each state remains visible and none turns absent evidence into a pass.
+**ZIP-TESTING-REPORTING-T01.** Build a report with a missing runner, one flaky case and one passed test. Verify each state remains visible and none turns absent evidence into a pass. Change the evidence view between pages and verify the original continuation cannot mix revisions.

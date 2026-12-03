@@ -1,6 +1,6 @@
 # Comparable regression tests
 
-**ZIP-TESTING-REGRESSION-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-REGRESSION-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/regression.rs`
 
@@ -24,6 +24,12 @@ Pair a baseline and candidate by stable case ID and an exact semantic fixture an
 | Pass | Pass | Consistent pass |
 
 An absent baseline, unqualified outcome or incompatible pair yields a typed unavailable comparison with its reason. Skip, timeout and malformed results remain individually traceable and do not supply pass or assertion-failure evidence to this table. Store both original result references and the rule digest. Replays produce the same comparison without overwriting either record. A resolved failure in one case leaves unrelated mandatory regressions to their own gates.
+
+## Compatibility decisions and observation selection
+
+Pin both result snapshot references and the exact compatibility rule before producing a comparison. Verify each result's candidate, case revision, attempt identity and settled disposition against [Results](results.md). Compare every declared environment and case field. An approved rule names the specific permitted difference, its preconditions and scope. It cannot qualify an unrelated change or replace a missing candidate or baseline result.
+
+An otherwise matching case ID with an incompatible definition receives a typed incomparable reason. A result with a failed mandatory assertion can participate only if its observation qualifies under the same comparison bindings. Keep infrastructure failure, timeout, skip and unavailable report separate. If a later result snapshot changes the basis for comparison, generate a separate verdict with both new input references and retain the earlier comparison.
 
 ## Review evidence pending
 
