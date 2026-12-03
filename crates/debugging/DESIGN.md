@@ -1,6 +1,6 @@
 # Debugging crate design
 
-**Contract version** 1.0. Master design §36. Planned implementation.
+**Contract version** 1.1 candidate. Master design §36. Planned implementation.
 
 ## Responsibility and dependencies
 
@@ -29,6 +29,8 @@ The following contract uses Rust-shaped signatures. Names such as `Result<T>` re
 - `Hypothesis { evidence_refs, falsification_check }`
 
 - `reproduce(spec: Reproduction, cancel: Cancellation) -> Result<ReproductionResult>`
+
+The [reproduction contract](specifications/modules/reproduction.md) binds permitted local synthetic fixtures and consumes the resolved attempt and deadline budget. [Hypotheses](specifications/modules/hypothesis.md) retain disconfirming observations. [Repair validation](specifications/modules/validation.md) qualifies exact candidates using actual evidence.
 
 ## Failure, safety and resource limits
 
@@ -76,7 +78,7 @@ Test nonreproducible failure, dependency outage and redaction.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+Every planned source file has a candidate contract with stable acceptance mapping in the [requirements map](../../contracts/requirements/modules/debugging.json). Debugger adapters, compiled ports, native observation and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

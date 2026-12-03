@@ -1,15 +1,17 @@
 # CMake build adapter
 
-**ZIP-COMPILATION-ADAPTERS-CMAKE-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ADAPTERS-CMAKE-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/cmake.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Stage isolated build directory and pin generator/toolchain/configure arguments. Capture configure and build results separately.
+Bind source snapshot, generator, compiler and linker identities, configure arguments, target and approved build parent. Prepare a private build directory and keep configure and build attempts distinct under one plan. Pin build inputs and generated metadata referenced by later stages.
+
+## Behavior and failure handling
+
+Only an accepted configure observation for the exact inputs can enable the build stage. Stale generated metadata requires fresh configuration. Never reuse a failed stage directory as a qualified cache output. Both phases require admitted rooted paths and controlled environment.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ADAPTERS-CMAKE-T01.** Failed configure prevents build and cache promotion.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ADAPTERS-CMAKE-T01.** Fail configuration after partial files are written. Verify build and cache promotion never run. Change the generator after a successful configure and require a new staged configuration.

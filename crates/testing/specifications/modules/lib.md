@@ -1,15 +1,17 @@
 # Testing service boundary
 
-**ZIP-TESTING-LIB-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-LIB-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/lib.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Expose test plan, execution and observed results through injected runner. Linking invokes no fixture or app.
+Declare the [Testing modules](../../DESIGN.md) and forbid unsafe first-party code. Expose typed plans, discovery, bounded execution observations and evidence-based result classifiers. Keep unchecked runner and report constructors private.
+
+## Behavior and failure handling
+
+Use Foundation, Terminal, Compilation and Verification as approved first-party dependencies. Wire runtime and fixture services through qualified ports without new reverse edges. Linking or constructing a plan does not open a sandbox or run any test.
 
 ## Acceptance
 
-**ZIP-TESTING-LIB-T01.** A test plan can be instantiated without sandbox startup.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-LIB-T01.** Compile a synthetic downstream plan constructor without starting services. Verify callers cannot create a trusted passing observation from unstructured output.

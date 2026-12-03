@@ -1,15 +1,17 @@
 # Actual test evidence report
 
-**ZIP-TESTING-REPORTING-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-REPORTING-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/reporting.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Summarize durable results for exact candidate and qualify unsupported/partial observations. Include evidence refs and measured scope.
+Project authorized durable outcomes by exact candidate and approved suite. Include actual executed case counts, immutable report references, incomplete coverage, skipped cases and each confirmed failure. Label unsupported, unknown and unavailable observations explicitly. Bound pagination and visible detail.
+
+## Behavior and failure handling
+
+Aggregate mandatory gates only from current qualifying case results. No output at all, an unreadable report or a missing case remains blocked. Render summaries without raw secrets and retain comparability and environment provenance. A report cannot create new test outcomes.
 
 ## Acceptance
 
-**ZIP-TESTING-REPORTING-T01.** A missing runner result never becomes pass in summary.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-REPORTING-T01.** Build a report with a missing runner, one flaky case and one passed test. Verify each state remains visible and none turns absent evidence into a pass.

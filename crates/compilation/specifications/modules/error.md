@@ -1,15 +1,17 @@
 # Build failure taxonomy
 
-**ZIP-COMPILATION-ERROR-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ERROR-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/error.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Distinguish missing toolchain, unsupported target, policy denial, nonzero exit, timeout, output exhaustion and incomplete artifacts.
+Represent missing toolchain, unsupported target, denied policy, failed exit, timeout, output exhaustion, incomplete artifact and ambiguous outcome as distinct typed observations. Include only scoped safe references. Do not normalize different terminal states into a generic success or retry.
+
+## Behavior and failure handling
+
+A definite prelaunch failure emits no accepted build. An ambiguous dispatch or promotion requires original-intent reconciliation. An observed failure may retain verified diagnostic evidence but cannot qualify cache reuse. Redact adapter errors and preserve cleanup obligations independently from build outcome.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ERROR-T01.** Compiler exit failure is never reported as cache success.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ERROR-T01.** Inject a nonzero compiler exit, timed-out build and missing required artifact under zero exit. Verify distinct statuses and no accepted cache result for any.

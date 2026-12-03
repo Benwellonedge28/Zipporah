@@ -1,15 +1,17 @@
 # Target capability validation
 
-**ZIP-COMPILATION-TARGET-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-TARGET-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/target.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Resolve triple, ABI, features and backend support. Unknown target or unqualified ABI denies before spawn.
+Represent normalized target identity, ABI, enabled features and required output kinds. Match target support against exact qualified toolchain and backend editions. Keep host and intended target distinct. Unknown ABI or incompatible feature requirements deny before dispatch.
+
+## Behavior and failure handling
+
+Changing target invalidates prior plan, resource estimate, evidence applicability and cache key. Do not silently substitute the host platform or drop features. Require a qualified cross-target stage or explicit unsupported result. Record what was actually built rather than inferring target from file names.
 
 ## Acceptance
 
-**ZIP-COMPILATION-TARGET-T01.** Target change recomputes admission and cache identity.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-TARGET-T01.** Change the target in a previously accepted plan. Verify recalculated admission and a different cache identity. Submit unsupported ABI and confirm no launch.

@@ -1,15 +1,17 @@
 # Compilation boundary
 
-**ZIP-COMPILATION-LIB-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-LIB-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/lib.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Expose compiler, build requests and verified artifacts; inject toolchain and sandbox. Import starts no build.
+Declare the [Compilation modules](../../DESIGN.md) and forbid unsafe first-party code. Expose typed plans, stage receipts and scoped artifact references. Keep direct launcher access, raw cache mutation and unqualified compiler constructors private.
+
+## Behavior and failure handling
+
+Use Foundation, Terminal, Resources and Repository as the approved edges. Enroll qualified adapter and storage ports via composition. Linking and constructing a plan perform no filesystem mutation, compilation or network work. A build begins only through the verified owning service.
 
 ## Acceptance
 
-**ZIP-COMPILATION-LIB-T01.** Library-only consumer performs no process or network effects.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-LIB-T01.** Compile a synthetic downstream plan reader with no services initialized. Verify construction performs no effects and callers cannot construct a verified artifact receipt from a path string.

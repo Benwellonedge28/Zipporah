@@ -1,15 +1,17 @@
 # Qualified component integration tests
 
-**ZIP-TESTING-INTEGRATION-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-INTEGRATION-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/integration.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Exercise exact component versions and simulated dependencies under scope; validate boundary requests and expected partial failures.
+Bind exact component editions, expected protocol shape, fixtures, target scope, isolation and simulated or live dependency class. Plan successful and partial-failure observations for the authorized interface. Validate each request against the pinned schema and effect scope.
+
+## Behavior and failure handling
+
+Capture actual boundary observations and cleanup outcomes. A simulated dependency result qualifies only the simulated path. Live runs need separate authorization and matching current evidence. An unobserved or incompatible integration stays unqualified.
 
 ## Acceptance
 
-**ZIP-TESTING-INTEGRATION-T01.** Passing mocked dependency does not certify live integration.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-INTEGRATION-T01.** Run a passing mock dependency and then an unavailable live dependency. Report mock-only qualification and separate live unavailability, preserving the actual scopes.

@@ -1,15 +1,17 @@
 # npm build adapter
 
-**ZIP-COMPILATION-ADAPTERS-NPM-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ADAPTERS-NPM-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/npm.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Pin Node/npm and lockfile, authorize script execution separately as part of scoped build containment, and avoid default network fetch.
+Pin Node and package tool identities, approved workspace, immutable lock evidence, selected tasks and expected outputs. Separate dependency resolution, approved script activity and build-stage observations. Treat project scripts as untrusted workload code.
+
+## Behavior and failure handling
+
+Execute approved scripts only under qualified containment and exact scope. There is no implicit network fetch, host secrets inheritance or permission to write outside staging. Verify the resolved graph and outputs before promotion. A skipped mandatory stage cannot count as passing.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ADAPTERS-NPM-T01.** A script cannot read secrets or modify unapproved paths.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ADAPTERS-NPM-T01.** Run a synthetic script attempting a read of a private canary and an unapproved path operation. Verify they are denied and no raw canary is disclosed in output or diagnostics.

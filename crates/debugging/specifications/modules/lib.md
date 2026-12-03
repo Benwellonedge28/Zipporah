@@ -1,15 +1,17 @@
 # Debugging service boundary
 
-**ZIP-DEBUGGING-LIB-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-LIB-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/lib.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Expose session, observations and qualified adapter ports. Repository edits and process attachment are separately authorized.
+Declare the [Debugging modules](../../DESIGN.md) and forbid unsafe first-party code. Expose typed observations, scoped sessions and qualified diagnosis ports. Keep direct debugger command transport, raw process handles and mutation constructors internal.
+
+## Behavior and failure handling
+
+Use Foundation, Terminal, Source Analysis and Verification as approved first-party dependencies. Compose effect authority and process ownership through enrolled interfaces. Read-only evidence analysis runs without launch, attachment or write permission. Import and DTO construction invoke no debugger.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-LIB-T01.** Read-only diagnosis can run without mutation or attach capability.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-LIB-T01.** Compile a synthetic evidence reader without adapters initialized. Verify it can inspect authorized diagnostics but cannot access raw launch or attach constructors.

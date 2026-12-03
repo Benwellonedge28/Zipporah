@@ -1,15 +1,17 @@
 # Hermetic build environment
 
-**ZIP-COMPILATION-ENVIRONMENT-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ENVIRONMENT-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/environment.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Use allowlisted variables and pinned inputs only. No inherited credential or network permission. Record digests of relevant values without secrets.
+Use an enrolled immutable allowlist and versioned value declarations to construct the build environment. Bind output-affecting inputs to the reviewed build identity. Keep credential references opaque and exclude secret material from cached digests, diagnostics and application state.
+
+## Behavior and failure handling
+
+Do not inherit host credentials, proxy settings or ambient executable search state. If an authorized build depends on secret-derived behavior without an approved stable nonsecret identity, disable reuse for that build. A missing required scoped value blocks preparation. Keep actual effects under qualified containment.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ENVIRONMENT-T01.** Parent canary absent from child environment and logs.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ENVIRONMENT-T01.** Insert a synthetic canary in parent state and verify it is absent from the contained fixture, logs and cache key. Change an allowed build-relevant value and verify key invalidation.

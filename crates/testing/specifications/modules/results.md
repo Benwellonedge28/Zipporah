@@ -1,15 +1,17 @@
 # Observed result model
 
-**ZIP-TESTING-RESULTS-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-RESULTS-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/results.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Keep Passed, Failed, TimedOut, Skipped, Blocked and Unresolved distinct with attempt/evidence IDs. Preserve every prior failure.
+Store an immutable attempt record with candidate digest, stable case ID, attempt ID, runner edition, exact status, normalized report reference and evidence scope. Distinguish Passed, Failed, TimedOut, Skipped, Blocked and Unresolved. Bind parsed results to actual observed runner receipt.
+
+## Behavior and failure handling
+
+Check candidate and attempt ownership before accepting. An exact receipt replay reuses the existing result. Different outcomes under the same identity conflict. A later attempt keeps its own record, and derived status cannot erase evidence of an earlier failure. Unknown external effects remain independent from assertion status.
 
 ## Acceptance
 
-**ZIP-TESTING-RESULTS-T01.** Later retry pass cannot erase earlier failure.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-RESULTS-T01.** Record a failed attempt then a passing authorized retry. Both remain readable with separate identities. Replay the second receipt and ensure it is counted once.

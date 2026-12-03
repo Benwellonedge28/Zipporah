@@ -1,6 +1,6 @@
 # Compilation crate design
 
-**Contract version** 1.0. Master design §34. Planned implementation.
+**Contract version** 1.1 candidate. Master design §34. Planned implementation.
 
 ## Responsibility and dependencies
 
@@ -29,6 +29,8 @@ The following contract uses Rust-shaped signatures. Names such as `Result<T>` re
 - `BuildObservation { status, diagnostic_ref, artifacts, toolchain_version }`
 
 - `build(plan: BuildPlan, cancel: Cancellation) -> Result<BuildObservation>`
+
+The [build plan](specifications/modules/build.md) pins inputs and stage expectations. [Build verification](specifications/modules/verification.md) establishes the observed stage and artifact result before a [cache entry](specifications/modules/cache.md) can be promoted. Approved local dependency evidence is the default.
 
 ## Failure, safety and resource limits
 
@@ -82,7 +84,7 @@ Change target or compiler and verify cache miss. Failed compiler exit cannot pro
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+Every planned source file has a candidate contract with stable acceptance mapping in the [requirements map](../../contracts/requirements/modules/compilation.json). Concrete toolchain adapters, compiled record codecs, observed reproducibility and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

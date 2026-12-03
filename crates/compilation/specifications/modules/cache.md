@@ -1,15 +1,17 @@
 # Content-addressed build caching
 
-**ZIP-COMPILATION-CACHE-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-CACHE-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/cache.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Key exact tree, toolchain, target, features, dependencies and relevant environment. Promote only verified complete record and check scope on reuse.
+Key result metadata by canonical cache format, source tree, adapter and toolchain digests, target/ABI, normalized features and arguments, exact locked dependencies and approved output-affecting environment. Treat cache namespace and reader authority separately from the key. Revocation or a scope mismatch can deny a hit.
+
+## Behavior and failure handling
+
+Publish only complete verified artifact manifests and accepted successful build evidence. Verify references, identity, readability and current policy at reuse. A stale, partial or rejected result is a miss or explicit integrity error. Guard promotion under expected revision and reconcile lost receipt rather than overwriting.
 
 ## Acceptance
 
-**ZIP-COMPILATION-CACHE-T01.** Failed, partial or stale artifact cannot be returned as hit.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-CACHE-T01.** Change exactly one target, compiler, feature or environment input and verify a miss each time. Reject a failed build and a damaged artifact even with matching key metadata.

@@ -1,15 +1,17 @@
 # Gradle build adapter
 
-**ZIP-COMPILATION-ADAPTERS-GRADLE-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ADAPTERS-GRADLE-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/gradle.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Pin JVM, wrapper distribution identity and lock inputs; run bounded task without implicit download or daemon reuse outside policy.
+Bind approved distribution and wrapper identity, JVM, immutable dependency inputs, requested tasks, target and relevant build settings. A wrapper file found in the repository is input data. Obtain a qualified invocation from the enrolled adapter instead of inheriting execution authority.
+
+## Behavior and failure handling
+
+Disallow implicit downloads. Permit a reused worker only when the adapter proves workload isolation, exact environment compatibility, ownership and cleanup under policy. Treat project task code as contained workload. Publish only verified outputs from the current stage.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ADAPTERS-GRADLE-T01.** Missing approved wrapper cannot fetch automatically.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ADAPTERS-GRADLE-T01.** Provide a missing pinned distribution and observe a typed dependency failure with zero network calls. Offer a worker with a mismatched environment and confirm it is not reused.

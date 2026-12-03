@@ -1,15 +1,17 @@
 # Actual build checks
 
-**ZIP-COMPILATION-VERIFICATION-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-VERIFICATION-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/verification.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Bind qualified tool output, exit and verified artifact manifest to exact input and compare required checks. Record unsupported platform separately.
+Combine exact build attempt, supported toolchain and target, actual stage receipts, required checks and immutable artifact manifest. Verify artifact scope, declared types and digests before final qualification. Keep inspection, completeness, exit and cleanup evidence separate.
+
+## Behavior and failure handling
+
+Return accepted, failed or blocked with scoped evidence. An unsupported platform or missing artifact keeps the corresponding gate blocked. A manifest name alone or successful build report for another revision never qualifies current output. Qualification does not publish a release.
 
 ## Acceptance
 
-**ZIP-COMPILATION-VERIFICATION-T01.** Filename alone never constitutes a verified build output.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-VERIFICATION-T01.** Supply a correctly named but altered artifact, a stale attempt receipt and an exact accepted bundle. Only the last passes the qualified output gate.

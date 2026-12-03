@@ -1,15 +1,17 @@
 # Pinned end-to-end scenario
 
-**ZIP-TESTING-END-TO-END-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-END-TO-END-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/end_to_end.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Follow approved workflows with exact fixtures and effects under independent authorization; audit verified outputs, restart and failure gates.
+Pin an approved workflow, candidate, fixtures, versioned runner, required steps and expected receipts. Use a disposable scoped environment. Each protected external action still requires a separate exact approved effect scope. Mark simulated, local and live observations explicitly.
+
+## Behavior and failure handling
+
+Verify ordering and visible settlement through the owning journals. On interruption retain the original step identity and reconcile before resuming dependent work. A simulated run cannot validate unobserved live behavior. Stop at any unknown mandatory result without turning it into a pass.
 
 ## Acceptance
 
-**ZIP-TESTING-END-TO-END-T01.** Lost remote reply reconciles without duplicate effect.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-END-TO-END-T01.** Lose a synthetic provider reply after its confirmed effect. Resume from the durable checkpoint and observe one effect and one matching receipt, with no repeated dispatch.

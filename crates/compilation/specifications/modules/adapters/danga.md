@@ -1,15 +1,17 @@
 # Danga build adapter
 
-**ZIP-COMPILATION-ADAPTERS-DANGA-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ADAPTERS-DANGA-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/danga.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Negotiate exact Danga and Zamani toolchain capabilities and lockfile policy. Do not infer build support from executable presence.
+Accept a pinned, enrolled Danga adapter and a qualified Zamani toolchain negotiation result. Match the supported adapter edition, target and lock policy explicitly. Record identity and protocol observations without assuming supported behavior from a program name or version text.
+
+## Behavior and failure handling
+
+If any required capability is unqualified, return unavailable before spawn. Use only structured arguments in the approved build environment. Preserve actual output manifest, toolchain provenance and verified completion. No version fallback or implicit installation is allowed.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ADAPTERS-DANGA-T01.** Unsupported toolchain revision remains unavailable.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ADAPTERS-DANGA-T01.** Provide a discovered executable with no qualifying toolchain capability and verify zero starts. Select a qualified synthetic adapter and verify its exact version enters the build identity.

@@ -1,15 +1,17 @@
 # Pinned case discovery
 
-**ZIP-TESTING-DISCOVERY-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-DISCOVERY-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/discovery.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Enumerate qualified test cases from exact repository snapshot and target/features, preserve unsupported and partial discovery.
+Inspect the exact pinned snapshot, selected toolchain, target and feature scope using qualified enumeration. Use a bounded deterministic traversal and expose stable case IDs or explicitly unavailable discovery. Treat repository strings and generated plan descriptions as untrusted input.
+
+## Behavior and failure handling
+
+Validate every discovered case binding and detect duplicate IDs or inconsistent scope. Bound pages and scopes independently. A limited scan reports a partial result and cannot satisfy a mandatory complete test inventory. No effectful test begins during discovery.
 
 ## Acceptance
 
-**ZIP-TESTING-DISCOVERY-T01.** Limited scan does not claim complete coverage.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-DISCOVERY-T01.** Exhaust a discovery page mid-snapshot and confirm coverage stays partial. Resume from an approved unchanged cursor and verify stable IDs without launching tests.

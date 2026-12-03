@@ -1,15 +1,17 @@
 # Immutable suite composition
 
-**ZIP-TESTING-TEST-SUITE-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-TEST-SUITE-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/test_suite.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Pin selected cases, prerequisite graph and required execution profile. Reject missing dependencies and cycles.
+Build a bounded test suite from exact case and fixture bindings, approved prerequisites and selected target profile. Validate unique IDs, dependency references, resource requirements and required versus optional suites. Canonicalize topological scheduling with stable tie-breaks.
+
+## Behavior and failure handling
+
+Reject cycles and unsupported mandatory inputs before admission. A downstream case cannot run while its required fixture or prerequisite is unresolved. Keep denied, skipped and unavailable cases visible under the original suite identity and never accept them as passes.
 
 ## Acceptance
 
-**ZIP-TESTING-TEST-SUITE-T01.** Unresolved fixture blocks suite admission.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-TEST-SUITE-T01.** Provide a case with an unresolved required fixture and one independent case. Deny eligibility for the affected suite gate, and preserve independent eligibility only under its reviewed plan.

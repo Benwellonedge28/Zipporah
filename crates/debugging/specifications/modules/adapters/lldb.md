@@ -1,15 +1,17 @@
 # Qualified LLDB adapter
 
-**ZIP-DEBUGGING-ADAPTERS-LLDB-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-ADAPTERS-LLDB-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/lldb.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Confirm approved executable/target ABI, negotiate supported data and cancellation. Reject unsupported or unscoped sessions.
+Match the enrolled debugger identity and edition, selected target profile and ABI, exact candidate build and qualified symbols. Use a declared capability map for permitted observations and suspension/stop behavior. Bind adapter choice and evidence to one approved local debug session.
+
+## Behavior and failure handling
+
+Do not substitute stale binaries or symbols for a new target. Unavailable required capabilities block before execution. Preserve bounded trace evidence separately from verified session outcome. Request cancellation through the qualified supervision path.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-ADAPTERS-LLDB-T01.** Wrong target profile cannot use stale symbol/evaluation capability.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-ADAPTERS-LLDB-T01.** Provide an otherwise compatible adapter with symbols from the wrong target profile. Verify it cannot resolve those frames or use the older capability binding.
