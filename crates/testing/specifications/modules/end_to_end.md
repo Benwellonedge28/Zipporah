@@ -1,6 +1,6 @@
 # Pinned end-to-end scenario
 
-**ZIP-TESTING-END-TO-END-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-END-TO-END-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/end_to_end.rs`
 
@@ -21,6 +21,15 @@ On restart project completed steps from qualified receipts. Reconcile an uncerta
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for workflow order, receipt scope and reconciliation fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-END-TO-END-T01` | Run two ordered synthetic steps. Commit the first step once in its owning in-memory test journal and suppress its reply. | Restart and reconcile by the original step identity. First-step effect count stays one, and the dependent step proceeds only after settlement. |
+| `ZIP-TESTING-END-TO-END-T02` | Offer a successful simulated receipt to a step requiring local execution with the same candidate and operation labels. | Reject scope mismatch and keep required downstream evidence blocked. |
 
 ## Acceptance
 

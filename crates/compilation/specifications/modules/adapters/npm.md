@@ -1,6 +1,6 @@
 # npm build adapter
 
-**ZIP-COMPILATION-ADAPTERS-NPM-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-NPM-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/npm.rs`
 
@@ -21,6 +21,15 @@ Validate required task outputs against declared workspace-relative identities be
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for workspace attribution, lifecycle policy and report fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-NPM-T01` | Use a contained synthetic script and mock boundaries that reject access to a dummy private value and a dummy unauthorized destination. | Both effects are denied by the owning test boundaries. Retained diagnostics omit the synthetic canary. No rejected output becomes qualified. |
+| `ZIP-COMPILATION-ADAPTERS-NPM-T02` | Select workspace `W1` and task `bundle`. Return a successful `bundle` receipt for `W2`. | Keep `W1` blocked and preserve the original workspace identity on the foreign receipt. |
 
 ## Acceptance
 

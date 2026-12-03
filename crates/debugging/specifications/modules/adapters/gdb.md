@@ -1,6 +1,6 @@
 # Qualified GDB adapter
 
-**ZIP-DEBUGGING-ADAPTERS-GDB-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ADAPTERS-GDB-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/gdb.rs`
 
@@ -21,6 +21,15 @@ Normalize bounded observations under the pinned adapter edition. Verify session 
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for typed request conformance and stopped-snapshot attribution and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-ADAPTERS-GDB-T01` | Use an enrolled mock local debugger with two requests, one naming an unenrolled dummy target and one outside the declared operation set. | Both preflight checks block. Record zero debugger starts and zero attachments. |
+| `ZIP-DEBUGGING-ADAPTERS-GDB-T02` | Return an authorized synthetic frame observation for stop event `S1`, then deliver it after the owning fixture advances to `S2`. | Record the obsolete generation as unavailable for `S2` and withhold unpublished data from the new view. |
 
 ## Acceptance
 

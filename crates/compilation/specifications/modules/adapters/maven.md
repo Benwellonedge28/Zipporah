@@ -1,6 +1,6 @@
 # Maven build adapter
 
-**ZIP-COMPILATION-ADAPTERS-MAVEN-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-MAVEN-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/maven.rs`
 
@@ -21,6 +21,15 @@ Bind the local store to its qualifying approved source and keep workspace stagin
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for profile and plugin provenance and scoped store fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-MAVEN-T01` | Pin one required synthetic library artifact. Remove it from the scoped local dependency store under offline policy. | Record the exact missing entry, zero remote repository calls and zero artifact promotions. |
+| `ZIP-COMPILATION-ADAPTERS-MAVEN-T02` | Restore all ordinary dependencies and remove only one reviewed plugin artifact from the scoped store. | Record plugin unavailable and zero launches for the affected stage. Ordinary dependency completeness stays visible. |
 
 ## Acceptance
 

@@ -1,6 +1,6 @@
 # Make build adapter
 
-**ZIP-COMPILATION-ADAPTERS-MAKE-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-MAKE-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/make.rs`
 
@@ -21,6 +21,15 @@ Recheck included input revisions before dispatch. Partial outputs after recipe f
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for included-input tracking and recipe outcome attribution and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-MAKE-T01` | Use a local synthetic recipe with an enrolled mock filesystem that rejects a dummy read outside the approved root. | Capture the actual containment decision and failed stage outcome, with no accepted artifact or cache promotion. |
+| `ZIP-COMPILATION-ADAPTERS-MAKE-T02` | Pin a main makefile and one included input, then change only the included input before launch. | Block the stale plan and record zero launches under the original included-input binding. |
 
 ## Acceptance
 

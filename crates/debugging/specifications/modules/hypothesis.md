@@ -1,6 +1,6 @@
 # Typed hypothesis record
 
-**ZIP-DEBUGGING-HYPOTHESIS-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-HYPOTHESIS-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/hypothesis.rs`
 
@@ -29,6 +29,15 @@ Retain alternatives and prior observations in deterministic order by hypothesis 
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for evidence conflict handling and revision-checked session updates and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-HYPOTHESIS-T01` | Pin a prediction about the count of tokens for an approved synthetic parser input. Attach a qualified observation that falsifies it and leave a second prediction unexecuted. | The first is Contradicted and preserves its evidence. The second remains Untested. |
+| `ZIP-DEBUGGING-HYPOTHESIS-T02` | Attach qualified supporting and contradicting observations for the same prediction revision, then make a further runner unavailable. | Keep both observations and block cause qualification. The unavailable runner adds no new support or contradiction. |
 
 ## Acceptance
 

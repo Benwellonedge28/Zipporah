@@ -1,6 +1,6 @@
 # DAP bridge
 
-**ZIP-DEBUGGING-ADAPTERS-DAP-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ADAPTERS-DAP-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/dap.rs`
 
@@ -21,6 +21,15 @@ Report unsupported capability, malformed response, stale generation and unavaila
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for protocol correlations, bounded decode and safe evidence fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-ADAPTERS-DAP-T01` | Feed a mock DAP transport one event for a foreign target and one for the enrolled synthetic target in the current generation. | The first is out of scope. Retain exactly one owned observation and zero additional attach effects. |
+| `ZIP-DEBUGGING-ADAPTERS-DAP-T02` | Replay the same response twice, then feed a response from a prior session generation under a reused presentation label. | Retain one qualified observation and one stale disposition, without exposing foreign payload text. |
 
 ## Acceptance
 

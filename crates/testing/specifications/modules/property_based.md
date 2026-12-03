@@ -1,6 +1,6 @@
 # Bounded deterministic properties
 
-**ZIP-TESTING-PROPERTY-BASED-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-PROPERTY-BASED-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/property_based.rs`
 
@@ -21,6 +21,15 @@ Treat an observed counterexample, a complete qualified bounded run and incomplet
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for stable generators, qualified shrink observations and replay fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-PROPERTY-BASED-T01` | Use a pinned deterministic seed and a synthetic formatting property. Repeat the sequence and retain the same counterexample. Exhaust the declared shrink budget. | Report matching counterexample provenance, preserve original bytes by digest, and mark shrinking incomplete. |
+| `ZIP-TESTING-PROPERTY-BASED-T02` | Offer a smaller input whose qualified runner observation fails a different benign assertion. | Reject it as a reduction of the original failure. Preserve both observations under their own identities. |
 
 ## Acceptance
 

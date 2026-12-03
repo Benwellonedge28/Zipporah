@@ -1,6 +1,6 @@
 # Defensive bounded fuzz fixtures
 
-**ZIP-TESTING-FUZZING-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-FUZZING-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/fuzzing.rs`
 
@@ -21,6 +21,15 @@ Retain a qualified failing example and preserve the seed and actual fixture prov
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for bounded generation, result attribution and cancellation fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-FUZZING-T01` | Use a deterministic queue of two harmless text-formatting cases. The first returns a qualified assertion failure. Admit one execution so the second remains unrun. | Preserve the observed failure and exact input identity, and report incomplete exploration with one executed example. |
+| `ZIP-TESTING-FUZZING-T02` | Use a three-case ordinary text-formatting fixture. Cancel after two qualified observations. | Retain two attributed outcomes and no third launch. Mark the unfinished exploration incomplete. |
 
 ## Acceptance
 

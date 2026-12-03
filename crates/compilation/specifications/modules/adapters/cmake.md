@@ -1,6 +1,6 @@
 # CMake build adapter
 
-**ZIP-COMPILATION-ADAPTERS-CMAKE-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-CMAKE-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/cmake.rs`
 
@@ -21,6 +21,15 @@ Recheck that the root and metadata still match the configure receipt before disp
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for generator identity, staged metadata integrity and interrupted configure fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-CMAKE-T01` | Run configure with root `R1` and generator `G1`. Stop with a verified failure after producing one provisional metadata object. In a successful control run, change the generator to `G2` before build. | The failed path has zero build and promotion effects. The changed-generator path needs a new configure binding and retains the earlier stage for cleanup. |
+| `ZIP-COMPILATION-ADAPTERS-CMAKE-T02` | Supply a successful configure receipt for `R1` and metadata from a separate successful receipt for `R2` under the same target. | Block build before dispatch. Preserve both owning stage references for cleanup. |
 
 ## Acceptance
 
