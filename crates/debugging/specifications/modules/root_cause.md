@@ -1,6 +1,6 @@
 # Evidence-bound cause assessment
 
-**ZIP-DEBUGGING-ROOT-CAUSE-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ROOT-CAUSE-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/root_cause.rs`
 
@@ -12,6 +12,24 @@ Compare bounded candidate explanations using verified signatures, exact inputs, 
 
 A proposed or apparently effective patch cannot prove the asserted cause on its own. Qualify a cause only when comparable controlled observations support it and contradicting required evidence is resolved. Keep uncertainty visible and route unresolved claims to the owning reviewer.
 
+## Mechanism qualification
+
+Evaluate one sealed snapshot containing candidate, failure signature, pinned hypothesis revisions, comparable observation references and remaining alternatives. Validate the ownership, qualification and scope of each reference. Use the discriminating rule committed with the [hypothesis](hypothesis.md), recording each alternative as contradicted, out of scope under the pinned plan, or still plausible. Preserve an ordered record of supporting and conflicting observations.
+
+| Evidence state | Assessment |
+| --- | --- |
+| Incomplete, incomparable or unresolved conflicting mandatory evidence | Insufficient evidence |
+| Association observed while the discriminating check is missing or an alternative remains plausible | Correlation |
+| Qualified baseline reproduces the signature and a comparable controlled observation demonstrates the predicted mechanism, with required alternatives resolved | Demonstrated mechanism in the recorded scope |
+
+Record evidence references, the mechanism claim and its exact scope, remaining uncertainty and the review owner. A patch outcome enters [validation](validation.md) with independent regression and verification checks. The cause assessor never dispatches runs or writes source. Budget exhaustion preserves a partial assessment as insufficient evidence and routes it through the owning session.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for the discriminating fixture and assessment scope against qualified observations and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-DEBUGGING-ROOT-CAUSE-T01.** Supply a passing candidate repair and two plausible competing hypotheses with no discriminating evidence. Verify no single cause is certified.
+
+**ZIP-DEBUGGING-ROOT-CAUSE-T02.** Use an approved synthetic configuration fixture to demonstrate a predicted parsing failure by varying one factor. Verify a scoped mechanism only when the baseline and discriminating observation qualify and the required alternatives are resolved.
