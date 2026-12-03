@@ -1,6 +1,6 @@
 # Controlled reproduction
 
-**ZIP-DEBUGGING-REPRODUCTION-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-REPRODUCTION-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/reproduction.rs`
 
@@ -19,6 +19,12 @@ Pin exact approved ordinary application fixture, baseline tree, trusted runner a
 Resolve the tighter approved attempt cap and deadline, with the deadline expressed using the composed live monotonic clock. Check equality as exhausted. Record the slot charge and intent through [session](session.md) before dispatch, then recheck authority and deadline at the launch gate. Issue zero new launches when either bound is reached. Cancellation signals the owning supervisor and never clears uncertain settlement.
 
 Return Reproduced only for a trusted matching failure under the declared comparison. A completed comparable run without that failure is NotReproduced. Missing dependencies, incomplete evidence or incompatible inputs are Inconclusive. A transport timeout is an independent execution observation and cannot stand in for a verified failure signature.
+
+## Source comparison and settled attempt handoff
+
+Use the exact session attempt and [qualified diagnosis](diagnostic.md) when submitting comparison evidence. Classify a completed comparable observation with a different or absent signature as NotReproduced. A missing signature field, failed collection, timeout before the comparison completes or unavailable dependency yields Inconclusive. Record the terminal outcome independently from the reproduction classification. A qualifying observed match can be retained while cleanup is pending, with that obligation visible and no later dispatch admitted before settlement.
+
+Recheck effective cap and deadline at both the journal claim and supervisor launch. The session owner makes a charged intent replay idempotent. If authority or time expires after the claim and before dispatch, fence the attempt through that owner and record whether dispatch occurred. An uncertain observation never releases a charge or grants another attempt.
 
 ## Acceptance
 

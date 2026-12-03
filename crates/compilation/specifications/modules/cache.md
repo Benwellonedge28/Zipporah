@@ -1,6 +1,6 @@
 # Content-addressed build caching
 
-**ZIP-COMPILATION-CACHE-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-CACHE-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/cache.rs`
 
@@ -28,6 +28,12 @@ Change a single field at a time in a synthetic plan. Check that it changes the d
 
 Use tagged digests with 64 repetitions of the respective digit 1 through 7 for tree, adapter, toolchain, profile, dependencies, environment and artifact rules. Use target `target-a`, ABI `abi-a`, features `[z, a]` before normalization, and argv `[build, fixture]`. Expected key `sha256:94109be7ad567ae594af35f2a1a2327c72483479ffcb7771739b9fbc1cb3ec96`. This vector checks framing and hashing with placeholder inputs. It supplies no build qualification.
 
+## Publication, quarantine and lookup races
+
+Bind publication identity to namespace, canonical key, accepted build receipt and complete manifest digest. Persist intent before commit. The cache owner serializes the visible entry transition by expected revision. Identical promotion shares the committed entry. A different manifest under the same authorized key moves the entry to quarantined and records both qualified observations. Readers must recheck entry revision and current authority at the point of returning a reuse reference. A quarantine committed before that recheck blocks reuse.
+
+After a lost publication response, reconcile the original intent against the authoritative entry and commit receipt. If absence is established, the owner may retry only with the same payload, current authority and the original preconditions still valid. A changed entry requires re-evaluation, with a different payload receiving a new intent only after prior settlement. Hold any owned stage until its publish or cleanup obligation settles. Neither read nor repair of a quarantined entry grants promotion authority. The canonical key and framing vector above retain the same edition.
+
 ## Acceptance
 
-**ZIP-COMPILATION-CACHE-T01.** Change exactly one target, compiler, feature or environment input and verify a miss each time. Reject a failed build and a damaged artifact even with matching key metadata.
+**ZIP-COMPILATION-CACHE-T01.** Change exactly one target, compiler, feature or environment input and verify a miss each time. Reject a failed build and a damaged artifact even with matching key metadata. Commit a conflicting qualified manifest while a reader holds the earlier revision. Verify the entry is quarantined and the reader cannot return the earlier entry at its final recheck.

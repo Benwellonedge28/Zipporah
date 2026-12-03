@@ -1,6 +1,6 @@
 # Bounded debug session
 
-**ZIP-DEBUGGING-SESSION-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-SESSION-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/session.rs`
 
@@ -20,6 +20,12 @@ Authorize and consume one attempt slot by the same expected-revision transaction
 
 Expiry, revocation or cancellation fences new claims and requests scoped cleanup for any active attempt. A successful stop notification does not verify termination. Same-domain monotonic timestamps may determine live eligibility only; after restart require fresh authorized time evidence and never reset remaining budget. Retained history supplies neither authority nor resource credit.
 
+## Restart checkpoint and supervisor settlement
+
+Represent the session as Open, Fenced or Closed, independently of attempt disposition. The composed owner transitions Open to Fenced on expiry, cancellation or revocation and commits the fence before admitting any new request. A Fenced session can record redacted observations and reconcile already issued intents through the owning supervisor. It transitions to Closed only after all outstanding effects and owned resource obligations settle. Duplicate closure returns the recorded closure receipt.
+
+After restart, reopen the durable journal at its highest verified checkpoint and validate scope and revision before accepting writes. Fence prior workers before applying fresh authority or time evidence. A missing acknowledgement is recovered under the original attempt identity and committed charge. Recovery cannot restore a Fenced session to Open. Continue ordinary local reproduction only through a current eligible session. See [reproduction](reproduction.md) and the [recovery standard](../../../../RECOVERY_STANDARD.md).
+
 ## Acceptance
 
-**ZIP-DEBUGGING-SESSION-T01.** Expire a session between attempts with a predecessor still active. Verify no new attempt begins and resources are retained until trusted containment and usage evidence settle.
+**ZIP-DEBUGGING-SESSION-T01.** Expire a session between attempts with a predecessor still active. Restart with the original acknowledgement unavailable. Verify no new attempt begins, the original charge remains, and resources are retained until trusted containment and usage evidence settle.
