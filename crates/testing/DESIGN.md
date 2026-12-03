@@ -9,6 +9,8 @@ Select test adapter, run pinned tests with explicit seed/environment, classify e
 First-party dependencies: [foundation](../foundation/DESIGN.md), [terminal](../terminal/DESIGN.md), [compilation](../compilation/DESIGN.md), [verification](../verification/DESIGN.md)
 
 - [Testing](../../specifications/1900-testing/testing.md)
+- [Implementation interfaces](specifications/implementation-interfaces.md)
+- [Cross-module conformance](specifications/cross-module-conformance.md)
 
 ## API and data
 
