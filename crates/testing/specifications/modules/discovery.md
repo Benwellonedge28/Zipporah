@@ -1,6 +1,6 @@
 # Pinned case discovery
 
-**ZIP-TESTING-DISCOVERY-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-DISCOVERY-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/discovery.rs`
 
@@ -12,6 +12,18 @@ Inspect the exact pinned snapshot, selected toolchain, target and feature scope 
 
 Validate every discovered case binding and detect duplicate IDs or inconsistent scope. Bound pages and scopes independently. A limited scan reports a partial result and cannot satisfy a mandatory complete test inventory. No effectful test begins during discovery.
 
+## Inventory and continuation
+
+Bind each page to snapshot, discovery adapter edition, target, features, query and declared order. Emit qualified [case definitions](test_case.md) in stable identity order. A duplicate identity with identical content may be coalesced, while different content under one identity blocks complete inventory. Keep invalid entries as bounded diagnostics tied to their observation.
+
+A continuation binds the same query and snapshot plus the next position under the same order. Resume only when all bindings still match. Cancellation, budget exhaustion or an unavailable provider leaves a partial inventory and a continuation only when the traversal owner can verify one. [Suite composition](test_suite.md) uses complete inventories for mandatory selections and may record partial observations without promoting them into a complete result.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for stable enumeration and continuation conformance for enrolled discovery adapters and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-TESTING-DISCOVERY-T01.** Exhaust a discovery page mid-snapshot and confirm coverage stays partial. Resume from an approved unchanged cursor and verify stable IDs without launching tests.
+
+**ZIP-TESTING-DISCOVERY-T02.** Resume after a snapshot change and expect stale continuation. Supply two records using the same identity with different fixture bindings and verify a blocked inventory.
