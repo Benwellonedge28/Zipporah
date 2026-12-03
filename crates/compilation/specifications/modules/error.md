@@ -1,6 +1,6 @@
 # Build failure taxonomy
 
-**ZIP-COMPILATION-ERROR-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ERROR-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/error.rs`
 
@@ -12,6 +12,16 @@ Represent missing toolchain, unsupported target, denied policy, failed exit, tim
 
 A definite prelaunch failure emits no accepted build. An ambiguous dispatch or promotion requires original-intent reconciliation. An observed failure may retain verified diagnostic evidence but cannot qualify cache reuse. Redact adapter errors and preserve cleanup obligations independently from build outcome.
 
+## Failure classification and recovery
+
+Preserve the immutable attempt, stage, failure class and redacted evidence references. Report a verified failed exit even when diagnostics or cleanup are incomplete. Before any permitted retry, reconcile unknown dispatch, cleanup or publication through the original owning intent in [build](build.md) or [cache](cache.md). Unsupported capability or verified integrity failure requires a corrected reviewed plan. A recoverable missing dependency requires current verified materialization in the same locked scope.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for failure ordering and owner-led reconciliation after restart and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-COMPILATION-ERROR-T01.** Inject a nonzero compiler exit, timed-out build and missing required artifact under zero exit. Verify distinct statuses and no accepted cache result for any.
+
+**ZIP-COMPILATION-ERROR-T02.** Combine a verified failed exit with output exhaustion and unresolved cleanup. Verify the failed outcome remains visible with both evidence qualifications and that dispatch cannot be repeated while cleanup is pending.
