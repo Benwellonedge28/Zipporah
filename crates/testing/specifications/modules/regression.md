@@ -35,6 +35,15 @@ An otherwise matching case ID with an incompatible definition receives a typed i
 
 Before D5, the owning maintainers need implementation fixtures for runner compatibility rules and comparable baseline fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-REGRESSION-T01` | Compare a baseline and candidate with opposite pass indicators and different toolchains, without a compatibility rule. | Report incomparable evidence without a regression verdict. |
+| `ZIP-TESTING-REGRESSION-T02` | Under identical approved bindings, test fail-to-pass, pass-to-fail and pass-to-timeout results. | Return Resolved failure, Regression and unavailable respectively. |
+
 ## Acceptance
 
 **ZIP-TESTING-REGRESSION-T01.** Change the toolchain between baseline and candidate with no compatibility rule. Verify the comparison reports unavailable, even with different pass indicators.

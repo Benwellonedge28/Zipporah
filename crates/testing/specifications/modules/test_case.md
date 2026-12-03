@@ -26,6 +26,14 @@ Resolve case identity within the suite and scope declared by the plan. Compute t
 
 A report maps to a case only when the attempt owner attests the exact plan and case revision. A same-name case from another suite or a prior expectation revision stays a separate observation. Reject a mandatory observation if its case binding is unavailable. [Reporting](reporting.md) reads the qualified identity and [regression](regression.md) applies its independently reviewed comparison rules.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-TEST-CASE-T01` | Register three fixture case IDs and enumerate all six orders. Insert a second definition for one ID with a changed expected value. | Permutations preserve IDs and revisions. The conflicting candidate is rejected before any run. |
+
 ## Acceptance
 
 **ZIP-TESTING-TEST-CASE-T01.** Permute three fixtures and confirm IDs remain stable. Insert a conflicting duplicate and reject the entire suite candidate before any run.

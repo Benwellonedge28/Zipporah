@@ -28,6 +28,15 @@ For classification consume one current qualified snapshot per attempt identity f
 
 Before D5, the owning maintainers need implementation fixtures for atomic retry admission and policy-specific stability rules and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-FLAKY-DETECTION-T01` | Observe a failed attempt and a qualified pass under one authorized same-input retry. | Preserve both identities and classify mixed outcomes as flaky. |
+| `ZIP-TESTING-FLAKY-DETECTION-T02` | Replay the passing receipt, race two final-slot intents, then append an incompatible seed run and a timeout. | Count the pass once and admit exactly one final-slot intent. Neither extra observation makes the mixed pair stable. |
+
 ## Acceptance
 
 **ZIP-TESTING-FLAKY-DETECTION-T01.** Record one failed attempt and one passing retry. Verify both remain visible and the case is classified as flaky rather than a clean pass.

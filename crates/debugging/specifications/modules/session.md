@@ -26,6 +26,14 @@ Represent the session as Open, Fenced or Closed, independently of attempt dispos
 
 After restart, reopen the durable journal at its highest verified checkpoint and validate scope and revision before accepting writes. Fence prior workers before applying fresh authority or time evidence. A missing acknowledgement is recovered under the original attempt identity and committed charge. Recovery cannot restore a Fenced session to Open. Continue ordinary local reproduction only through a current eligible session. See [reproduction](reproduction.md) and the [recovery standard](../../../../RECOVERY_STANDARD.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-SESSION-T01` | Charge the first attempt against a synthetic session's resolved cap. Hold its cleanup open, expire the session and restart with the launch acknowledgement missing. | The durable fence prevents a second launch. The original charge and owned obligations remain until trusted containment and usage receipts settle. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-SESSION-T01.** Expire a session between attempts with a predecessor still active. Restart with the original acknowledgement unavailable. Verify no new attempt begins, the original charge remains, and resources are retained until trusted containment and usage evidence settle.

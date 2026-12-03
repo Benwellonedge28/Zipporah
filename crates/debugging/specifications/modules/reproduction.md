@@ -26,6 +26,14 @@ Use the exact session attempt and [qualified diagnosis](diagnostic.md) when subm
 
 Recheck effective cap and deadline at both the journal claim and supervisor launch. The session owner makes a charged intent replay idempotent. If authority or time expires after the claim and before dispatch, fence the attempt through that owner and record whether dispatch occurred. An uncertain observation never releases a charge or grants another attempt.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-REPRODUCTION-T01` | Use one approved local parsing fixture with a baseline signature. Return a matching observation, a complete comparable absence, and a dependency outage in separate runs. Exhaust the resolved attempt bound. | Observe Reproduced, NotReproduced and Inconclusive respectively. The exhausted session admits zero additional launches. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-REPRODUCTION-T01.** Run a previously observed benign failure under equivalent inputs and then a nonreproducing or unavailable runner. Verify the latter retains uncertainty. Exhaust the bound and confirm zero additional launches.

@@ -31,6 +31,14 @@ Seal the baseline and candidate comparison plan with exact tree and patch bindin
 
 With no verified failure, missing required candidate evidence blocks qualification. If required candidate and regression evidence qualifies but the baseline was never reproduced under the pinned comparison, record Limited evidence. Support resolution only when the same pinned failure was reproduced on the baseline and the qualified current candidate clears it, with all required regressions accepted. Record the evidence snapshot and verdict together so a candidate edit or a changed policy cannot inherit the prior verdict.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-VALIDATION-T01` | Supply qualified candidate success with no reproduced baseline, then attach independently qualified failure for a mandatory regression. | Record Limited evidence first and Failed after the required regression failure. Neither snapshot qualifies a repair. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-VALIDATION-T01.** Use a candidate that passes only when the baseline was never reproduced. Report a qualification limit, then provide contradictory observed regression evidence and verify no accepted repair.

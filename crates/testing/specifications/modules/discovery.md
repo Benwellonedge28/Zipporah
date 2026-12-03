@@ -28,6 +28,15 @@ Close the inventory only after authoritative exhaustion under the original query
 
 Before D5, the owning maintainers need implementation fixtures for stable enumeration and continuation conformance for enrolled discovery adapters and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-DISCOVERY-T01` | Enumerate three named synthetic cases with a two-item page budget and unchanged candidate. Resume with the original cursor. | First view is partial and final view has the same three stable IDs. Discovery launches no tests. |
+| `ZIP-TESTING-DISCOVERY-T02` | Change candidate before resuming. Separately feed two case records sharing one identity but with different fixture bindings. | Reject the stale cursor and block completeness on conflicting identities. |
+
 ## Acceptance
 
 **ZIP-TESTING-DISCOVERY-T01.** Exhaust a discovery page mid-snapshot and confirm coverage stays partial. Resume from an approved unchanged cursor and verify stable IDs without launching tests.

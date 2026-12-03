@@ -26,6 +26,14 @@ Pin the plan digest, candidate, policy and one authorized view of current qualif
 
 Reduce mandatory results from the full pinned view before page projection. A verified current mandatory failure remains a failure while missing mandatory cases also stay visible. With no verified failure, unavailable or incomplete mandatory evidence blocks the aggregate. Returning fewer rows due to a page size or output budget does not alter the aggregate, and a partial view without an established full aggregate cannot compute a pass. Count each attempt once from its qualified snapshot and preserve historical snapshots as references.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-REPORTING-T01` | Create a report view with one absent runner, one flaky case and one passed case. Change the evidence revision after returning page one. | Keep all dispositions distinct. The old cursor returns the authorized pinned view or rejects as stale. It never mixes revisions. |
+
 ## Acceptance
 
 **ZIP-TESTING-REPORTING-T01.** Build a report with a missing runner, one flaky case and one passed test. Verify each state remains visible and none turns absent evidence into a pass. Change the evidence view between pages and verify the original continuation cannot mix revisions.

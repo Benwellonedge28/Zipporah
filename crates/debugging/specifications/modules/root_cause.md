@@ -34,6 +34,15 @@ Mark an alternative as contradicted only using its scoped falsifying observation
 
 Before D5, the owning maintainers need implementation fixtures for the discriminating fixture and assessment scope against qualified observations and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-ROOT-CAUSE-T01` | Offer a qualified candidate pass and two plausible explanations with no discriminating observation. | Record at most scoped association or insufficient evidence. No single mechanism is demonstrated. |
+| `ZIP-DEBUGGING-ROOT-CAUSE-T02` | Use a benign configuration fixture and vary one reviewed field to test a pinned parsing prediction. Repeat with an unresolved required alternative. | Support the mechanism only when baseline, discriminating observation and required alternatives qualify. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-ROOT-CAUSE-T01.** Supply a passing candidate repair and two plausible competing hypotheses with no discriminating evidence. Verify no single cause is certified.

@@ -1,6 +1,6 @@
 # Testing service boundary
 
-**ZIP-TESTING-LIB-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-LIB-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/lib.rs`
 
@@ -19,6 +19,15 @@ Expose plan input and result projection types without runner initialization. Dis
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for downstream interface visibility and runner report ownership and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-LIB-T01` | Compile a planned downstream Rust plan constructor with no services, plus a negative probe attempting to forge a passed result from raw text. | Constructor has zero runner effects. The negative probe cannot construct trusted result evidence. |
+| `ZIP-TESTING-LIB-T02` | Deserialize a well-formed plan for candidate B when current authority covers only candidate A. | Report scope mismatch and record zero launches. |
 
 ## Acceptance
 
