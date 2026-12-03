@@ -33,6 +33,14 @@ Keep admitted attempt identity and evidence snapshots distinct. A later owning c
 
 For a current projection, record verified terminal outcome, report qualification, assertion verdict and settlement as separate fields. Prefer a verified timeout over a generic failure caused solely by that timeout. Preserve a separately verified assertion failure if both are present. An explicit skip needs an attributable skip observation. It never derives from missing output. Pass requires qualified success and settled cleanup. Expose the snapshot identity with the projection so stable and regression consumers can distinguish historical results from qualified current evidence.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-RESULTS-T01` | Record failed attempt A with pending cleanup, then attach qualified cleanup to A in a new snapshot. Record passing retry B and replay its receipt. | Both A snapshots retain failure, B is counted once and the settled retry remains a separate attempt. |
+
 ## Acceptance
 
 **ZIP-TESTING-RESULTS-T01.** Record a failed attempt then a passing authorized retry. Both remain readable with separate identities. Replay the second receipt and ensure it is counted once. Attach qualified cleanup to a partial snapshot of the first attempt and verify the original failure and both immutable snapshots remain readable.

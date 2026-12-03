@@ -28,6 +28,15 @@ Recheck installation immediately before the owning supervisor permits execution.
 
 Before D5, the owning maintainers need implementation fixtures for installed proof equivalence, descendant exit and release behavior per supported host and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-ISOLATION-T01` | Omit one mandatory installed-control receipt. Separately use a complete proof and retain a synthetic descendant after the owning fixture exits. | First run does not launch. The second retains teardown and root obligations pending settlement. |
+| `ZIP-TESTING-ISOLATION-T02` | Replay proof from another root, then propose retry in a root with unsettled ownership. | Deny each launch and keep the root bound to the original obligation. |
+
 ## Acceptance
 
 **ZIP-TESTING-ISOLATION-T01.** Remove a required supported sandbox observation and confirm zero launch. Execute a benign synthetic fixture under the complete profile and verify teardown stays pending when descendants remain.

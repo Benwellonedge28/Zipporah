@@ -28,6 +28,15 @@ The launch projection contains only approved declarations. Its semantic digest r
 
 Before D5, the owning maintainers need implementation fixtures for provider delivery, field canonicalization and redaction at the launch boundary and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ENVIRONMENT-T01` | Place `SYNTHETIC_CANARY` in undeclared parent state. Launch a synthetic fixture with only declared values, then change one allowed output-affecting setting. | The canary appears in neither launch evidence nor the cache key. The changed declared setting invalidates the previous identity. |
+| `ZIP-COMPILATION-ENVIRONMENT-T02` | Permute two allowed nonsecret declarations. Separately omit a stable semantic identity for a required sensitive input. | Permutation preserves the digest. The sensitive binding remains ineligible for lookup and promotion. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-ENVIRONMENT-T01.** Insert a synthetic canary in parent state and verify it is absent from the contained fixture, logs and cache key. Change an allowed build-relevant value and verify key invalidation.

@@ -1,6 +1,6 @@
 # Test failure vocabulary
 
-**ZIP-TESTING-ERROR-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-ERROR-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/error.rs`
 
@@ -19,6 +19,15 @@ Return a typed preflight error before any observed run when plan or authority va
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for outcome projection and supervised settlement conformance and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-ERROR-T01` | Submit zero-exit with no report, zero-exit with a malformed report, qualified failed assertion and verified timeout as separate observations. | Keep the four causes distinct. None qualifies a pass. |
+| `ZIP-TESTING-ERROR-T02` | Return verified timeout with a truncated report and unsettled cleanup. | Record timeout, report partial and deny retry until original cleanup settles. |
 
 ## Acceptance
 

@@ -37,6 +37,15 @@ Record both supervised dispatch identities, both qualified manifests, the compar
 
 Before D5, the owning maintainers need implementation fixtures for independent dispatch evidence and each nominated normalization rule and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-REPRODUCIBILITY-T01` | Compare independently dispatched runs with identical inputs and required output digests. Then vary SDK or target while preserving byte equality. | The control pair can qualify an exact match. Each changed input produces an incomparable scope. |
+| `ZIP-COMPILATION-REPRODUCIBILITY-T02` | Pass one dispatch under two receipt aliases, then compare two distinct qualified dispatches using a reviewed normalization rule. | The aliases are insufficient evidence. The normalized comparison records only a normalized match and retains the original digests. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-REPRODUCIBILITY-T01.** Compare two controlled builds with identical bindings, then change SDK or target. The changed input is a different scope even if file names or digests happen to match.

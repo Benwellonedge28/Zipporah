@@ -28,6 +28,15 @@ Bind every live view and continuation to the exact stopped-event revision and au
 
 Before D5, the owning maintainers need implementation fixtures for snapshot fencing, read-only adapter conformance and redaction before serialization and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-VARIABLE-T01` | Offer a permitted empty value, a field containing a synthetic sensitive value, and a frame outside the current granted scope. | Show the permitted empty value and withhold the other two. No sensitive value appears in serialized output. |
+| `ZIP-DEBUGGING-VARIABLE-T02` | Advance the owned fixture from stop S1 to S2 before publishing the S1 value. In S2 compare an observed empty container with a budget-omitted subtree. | Deny the stale observation and preserve empty and omitted as distinct states. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-VARIABLE-T01.** Provide a synthetic sensitive value and an inaccessible frame. Confirm both remain withheld in output and a permitted ordinary value is shown only within the authorized scope.

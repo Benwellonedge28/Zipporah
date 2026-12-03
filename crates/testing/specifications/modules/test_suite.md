@@ -28,6 +28,15 @@ Snapshot the verified predecessor observations before handing a ready case to [e
 
 Before D5, the owning maintainers need implementation fixtures for graph validation, readiness and gate propagation against the suite fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-TEST-SUITE-T01` | Plan one case with an unavailable required fixture and one independent eligible case. | Keep the affected mandatory gate blocked and allow the independent case under its own approved scope. |
+| `ZIP-TESTING-TEST-SUITE-T02` | Permute two ready nodes, then add a prerequisite cycle and test a separate graph with an optional case on a required dependency edge. | Ready order is deterministic, the cycle prevents a plan, and the required edge still needs the optional case's verified pass. |
+
 ## Acceptance
 
 **ZIP-TESTING-TEST-SUITE-T01.** Provide a case with an unresolved required fixture and one independent case. Deny eligibility for the affected suite gate, and preserve independent eligibility only under its reviewed plan.

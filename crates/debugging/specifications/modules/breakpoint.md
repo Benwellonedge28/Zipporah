@@ -28,6 +28,15 @@ On repeated delivery of the same request, return its recorded outcome. If the ad
 
 Before D5, the owning maintainers need implementation fixtures for location qualification and original-intent receipt fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-BREAKPOINT-T01` | Resolve a breakpoint for approved synthetic binary B1, then submit its request against B2 and against an unrelated target. | Neither request produces a control effect. Retain original binding identity. |
+| `ZIP-DEBUGGING-BREAKPOINT-T02` | Keep source line text and display name while replacing only the qualified source mapping. | The earlier location is stale and is never applied. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-BREAKPOINT-T01.** Change the synthetic build after resolving a location. Verify the old breakpoint request cannot affect the new build or an unrelated target.

@@ -1,6 +1,6 @@
 # Debugging service boundary
 
-**ZIP-DEBUGGING-LIB-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-LIB-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/lib.rs`
 
@@ -19,6 +19,15 @@ Expose read-only diagnostic and report projections separately from the composed 
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for downstream observation APIs and live authority checks and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-LIB-T01` | Compile a planned downstream Rust evidence reader with no adapter and a negative probe of private raw launch and attach constructors. | Authorized historical diagnostics remain readable with zero effects. Private constructors remain inaccessible. |
+| `ZIP-DEBUGGING-LIB-T02` | Read an authorized closed-session report and use its reference to request a fresh variable read. | The live request is denied under the old session reference. |
 
 ## Acceptance
 

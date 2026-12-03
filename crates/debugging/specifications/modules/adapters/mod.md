@@ -28,6 +28,15 @@ At the owning session boundary, recheck the current selection against the reques
 
 Before D5, the owning maintainers need implementation fixtures for selection, generation and ownership fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-ADAPTERS-MOD-T01` | Offer an unenrolled adapter alongside a running but unrelated synthetic process. | Report unavailable and record zero launches or attachments. |
+| `ZIP-DEBUGGING-ADAPTERS-MOD-T02` | Offer two qualified adapters without a selection. Explicitly select one, then change the target binding. | Reject ambiguity before setup. The selected adapter needs a fresh target proof after the change. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-ADAPTERS-MOD-T01.** Provide an unqualified adapter and a running unrelated synthetic target. Verify the session reports unavailable and makes no process or attach calls.

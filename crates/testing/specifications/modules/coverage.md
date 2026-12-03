@@ -28,6 +28,15 @@ Keep each metric's covered count and denominator as integer units. A ratio is on
 
 Before D5, the owning maintainers need implementation fixtures for instrumenter mapping and merge conformance across supported target profiles and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-COVERAGE-T01` | Pin two required shards and a three-unit universe. Supply one shard repeating the first unit, with the second shard absent. | Count one covered unit and mark the aggregate partial. No threshold verdict qualifies. |
+| `ZIP-TESTING-COVERAGE-T02` | Merge two compatible shards with an overlapping hit, then try an incompatible mapping and a zero-unit universe. Finally evaluate 199 covered out of 200 at an exact threshold of 100 percent. | Count overlapping units once, withhold ratios for the invalid cases, and fail the threshold even if the display rounds to 100 percent. |
+
 ## Acceptance
 
 **ZIP-TESTING-COVERAGE-T01.** Report a run with a missing shard and duplicated unit in the visible shard. Verify observed units are counted once and completeness remains partial.

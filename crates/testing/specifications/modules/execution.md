@@ -42,6 +42,15 @@ Keep report attachment separate from process disposition. Bind each parsed repor
 
 Before D5, the owning maintainers need implementation fixtures for Terminal acknowledgement recovery and runner report conformance and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-EXECUTION-T01` | Run one synthetic case that returns an attributable assertion failure and one with verified timeout. | Persist different terminal outcomes and cleanup references. Neither qualifies as passed. |
+| `ZIP-TESTING-EXECUTION-T02` | Suppress the Terminal launch reply, repeat the same intent, then reconcile the original with a successful exit and empty required report. | Record one launch, recovered original intent and a blocked result. |
+
 ## Acceptance
 
 **ZIP-TESTING-EXECUTION-T01.** Compare a fixture that exits with an assertion failure with one that times out. Persist distinct receipts, and verify each retains cleanup state and neither is reported as passed.

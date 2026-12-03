@@ -36,6 +36,15 @@ Publish verified reproduction, failure, cause, repair and settlement fields with
 
 Before D5, the owning maintainers need implementation fixtures for redaction, bounded output and original-attempt recovery attribution and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-REPORTING-T01` | Render a planned reproduction before it starts and after an admitted attempt receives a verified dependency outage. | First view is Not run. The second names unavailable evidence without a cause claim. |
+| `ZIP-DEBUGGING-REPORTING-T02` | Render a bounded view containing an earlier unsuccessful attempt, a pending candidate evaluation and an unresolved cleanup receipt. | Preserve each attempt and owner, keep validation pending and label any page truncation. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-REPORTING-T01.** Generate a report before executing a planned reproduction and after one unavailable attempt. The first is not run. The second explicitly names unavailable evidence and no verified cause.

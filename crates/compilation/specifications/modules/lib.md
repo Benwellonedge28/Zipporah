@@ -1,6 +1,6 @@
 # Compilation boundary
 
-**ZIP-COMPILATION-LIB-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-LIB-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/lib.rs`
 
@@ -19,6 +19,15 @@ Expose plan inputs and read-only result projections independently of the compose
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for downstream API visibility and unqualified record handling and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-LIB-T01` | In a planned downstream Rust fixture, compile a plan-reader with no services installed and a separate negative probe that tries to construct a qualified artifact receipt from a path. | The reader has zero effects and the negative probe fails at the public boundary. |
+| `ZIP-COMPILATION-LIB-T02` | Deserialize a validly encoded artifact reference without its owning verified observation. | Keep it unqualified and refuse cache promotion. |
 
 ## Acceptance
 

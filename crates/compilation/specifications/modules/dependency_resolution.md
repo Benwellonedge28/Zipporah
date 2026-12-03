@@ -28,6 +28,15 @@ For a separately admitted acquisition, bind intent to one lock entry, approved s
 
 Before D5, the owning maintainers need implementation fixtures for locked identity conformance and publication recovery with local synthetic providers and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-DEPENDENCY-RESOLUTION-T01` | Resolve a locked set of two approved local objects. Remove one and change the bytes of the other under local-only policy. | Record missing and integrity conflict against their own lock entries, with zero fetches and no lock mutation. |
+| `ZIP-COMPILATION-DEPENDENCY-RESOLUTION-T02` | Suppress the publication receipt for one authorized synthetic acquisition and replay the original intent. Separately offer exact bytes credited to a different source. | Recover one publication with an unchanged lock. The foreign source cannot resolve the locked entry. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-DEPENDENCY-RESOLUTION-T01.** Remove one cached dependency and alter a second one's checksum. Report missing and integrity conflict separately. No network or lock mutation occurs under local-only policy.

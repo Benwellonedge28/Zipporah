@@ -28,6 +28,15 @@ A durable stage receipt names the owning intent, target root, fixture digest, pr
 
 Before D5, the owning maintainers need implementation fixtures for platform path validation, atomic publication and interrupted staging receipts and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-FIXTURES-T01` | Change one byte of a manifest-bound fixture. In another attempt add a destination missing from the approved manifest. | Both preflights deny launch and expose no unauthorized content in the test root. |
+| `ZIP-TESTING-FIXTURES-T02` | Under a synthetic case-insensitive target profile, offer colliding destinations `Data` and `data`. Separately interrupt a stage before publication. | Reject colliding entries. The interrupted stage supplies no admissible fixture receipt. |
+
 ## Acceptance
 
 **ZIP-TESTING-FIXTURES-T01.** Alter one fixture byte and add an unapproved path in separate runs. Both deny before launch and no unauthorized content reaches the test root.

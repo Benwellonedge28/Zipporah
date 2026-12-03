@@ -34,6 +34,14 @@ Bind publication identity to namespace, canonical key, accepted build receipt an
 
 After a lost publication response, reconcile the original intent against the authoritative entry and commit receipt. If absence is established, the owner may retry only with the same payload, current authority and the original preconditions still valid. A changed entry requires re-evaluation, with a different payload receiving a new intent only after prior settlement. Hold any owned stage until its publish or cleanup obligation settles. Neither read nor repair of a quarantined entry grants promotion authority. The canonical key and framing vector above retain the same edition.
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-CACHE-T01` | Use the documented framing vector. Vary target, compiler digest, one feature and one environment field in separate lookups. Attempt promotion after failure and after staging damaged bytes. Then race an authorized conflicting publisher against a reader at final recheck. | Each single change misses the original entry. Invalid outputs never promote. The conflicting qualified manifests quarantine the entry and deny the reader's stale reference. |
+
 ## Acceptance
 
 **ZIP-COMPILATION-CACHE-T01.** Change exactly one target, compiler, feature or environment input and verify a miss each time. Reject a failed build and a damaged artifact even with matching key metadata. Commit a conflicting qualified manifest while a reader holds the earlier revision. Verify the entry is quarantined and the reader cannot return the earlier entry at its final recheck.

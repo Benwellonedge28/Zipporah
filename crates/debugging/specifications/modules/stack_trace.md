@@ -28,6 +28,15 @@ Project only authorized observed frames in verified order. A capture budget can 
 
 Before D5, the owning maintainers need implementation fixtures for mapping qualification and independent capture and display budgets and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
 
+## Acceptance fixture definitions
+
+Use isolated synthetic inputs. Record the candidate and fixture binding, owning receipt or verified absence of effect, and any outstanding cleanup under the existing acceptance ID.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-STACK-TRACE-T01` | Observe two ordered synthetic frames, one with qualified symbol mapping and one unmapped. Replace the symbol edition without changing the frame label. | Retain qualified attribution only for the original matching frame and mark unknown or mismatch explicitly. |
+| `ZIP-DEBUGGING-STACK-TRACE-T02` | Reduce only the display frame budget. Separately replace the source mapping while keeping the symbol label. | Capture identity and length stay intact; the display marks truncation. Changed mapping withholds source attribution. |
+
 ## Acceptance
 
 **ZIP-DEBUGGING-STACK-TRACE-T01.** Resolve one synthetic known frame and one unknown one under exact binary scope. Preserve unknown attribution. Swap symbol revision and confirm the older mapping is rejected.
