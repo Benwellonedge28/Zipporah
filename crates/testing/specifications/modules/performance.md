@@ -1,6 +1,6 @@
 # Comparable performance fixtures
 
-**ZIP-TESTING-PERFORMANCE-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-PERFORMANCE-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/performance.rs`
 
@@ -12,6 +12,18 @@ Pin benchmark workload, candidate, target, toolchain, instrument, configuration 
 
 Compare only equivalent or explicitly qualified environments and report uncertainty, incomplete observations and unavailable baselines. Apply thresholds solely from the reviewed test plan. A different hardware or runtime class without a qualified mapping yields no direct regression conclusion.
 
+## Measurement identity and gate
+
+Pin metric, unit, workload, instrument and profile editions, warmup policy, sample validity rule and comparison method before measurement. Bind inference to admitted resource class, actual fixture and runner receipts. Retain sample counts and uncertainty under the approved method.
+
+Separate raw measurements, qualified comparison and threshold assessment. Partial samples or incompatible units and environments cannot satisfy the measurement gate. Preserve environment and instrumentation differences in the report without assigning an observed regression to incomparable runs.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for sampling validity and comparable environment fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-TESTING-PERFORMANCE-T01.** Compare equivalent synthetic measurements and then change the hardware/profile reference. Verify the second comparison reports noncomparable and does not invent a regression or pass.
+
+**ZIP-TESTING-PERFORMANCE-T02.** Use numerically equal observations in incompatible units and verify no comparison. Interrupt a sampling run and verify actual observations remain visible with incomplete status.

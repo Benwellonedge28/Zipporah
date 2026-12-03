@@ -1,6 +1,6 @@
 # Go build adapter
 
-**ZIP-COMPILATION-ADAPTERS-GO-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-GO-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/go.rs`
 
@@ -12,6 +12,18 @@ Pin exact Go toolchain identity, target, package selector, feature inputs and im
 
 Use only the approved local module inputs when network is denied. A missing module yields typed unavailability. An allowed fetch requires exact destination, artifact and current permission. A missing native toolchain cannot silently change the target or build semantics.
 
+## Module and native inputs
+
+Resolve approved package labels against the pinned project, package selection and immutable module inventory. Pin the Go toolchain and the requested build mode. For a plan that includes native inputs, bind the qualified compiler, linker and supporting inputs as part of the stage identity.
+
+Treat unavailable required packages, incompatible build modes and missing native component evidence as blocking conditions. A local module observation must match both its source and content binding. The adapter emits typed records for actual outputs and their target profile.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for module binding, native component and target fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-COMPILATION-ADAPTERS-GO-T01.** Remove one approved local module and verify no automatic fetch attempt. Change an enrolled native compiler for a native build and verify the earlier cache key cannot hit.
+
+**ZIP-COMPILATION-ADAPTERS-GO-T02.** Remove native linker qualification on an approved native-mode plan. Verify it remains blocked rather than receiving a different build mode.

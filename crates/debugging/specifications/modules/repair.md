@@ -1,6 +1,6 @@
 # Scoped proposed repair
 
-**ZIP-DEBUGGING-REPAIR-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-REPAIR-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/repair.rs`
 
@@ -12,6 +12,18 @@ Propose an immutable candidate patch for a scoped, reproduced application failur
 
 Send the proposal through the owning engineering and verification flows. The role does not silently write, commit or publish. A change outside allowed paths or based on incompatible preimage blocks review. A model statement of success cannot alter accepted outcomes.
 
+## Proposal and validation handoff
+
+For an ordinary synthetic application failure, pin the baseline tree, qualified failure evidence, authorized edit scope and exact preimages. Keep the immutable proposed patch reference, intended behavior and verification plan together with the cause uncertainty recorded in [root cause assessment](root_cause.md).
+
+Return proposal, incompatible preimage or out-of-scope result. The owning engineering change flow independently verifies the full edit scope and authority. [Validation](validation.md) can qualify only the candidate actually reviewed and exercised. A baseline change requires fresh proposal review.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for preimage validation and engineering handoff fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-DEBUGGING-REPAIR-T01.** Submit an otherwise fitting synthetic patch touching one unapproved file, then provide a model claim of repair with no evidence. Both remain unaccepted and no repository mutation is triggered.
+
+**ZIP-DEBUGGING-REPAIR-T02.** Update an approved file after proposal sealing and verify the original patch becomes stale even when the path remains within authorized scope.

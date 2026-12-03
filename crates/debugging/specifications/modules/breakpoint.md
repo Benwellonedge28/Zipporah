@@ -1,6 +1,6 @@
 # Scoped breakpoint requests
 
-**ZIP-DEBUGGING-BREAKPOINT-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-BREAKPOINT-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/breakpoint.rs`
 
@@ -12,6 +12,18 @@ Bind approved breakpoint request to exact candidate build, source symbol or rang
 
 Record accepted breakpoint identity and scoped observation separately from the request. An unsupported location, revised program or stale session requires new validation. Remove only session-owned breakpoints. Uncertain control result retains its original identity for reconciliation.
 
+## Location and control receipts
+
+Represent a breakpoint by the qualified source mapping, exact binary and owned session generation. Resolve a requested location within the pinned application snapshot. A verified removal names only the breakpoint previously acquired by this session.
+
+Keep requested, applied, removed, rejected and unresolved outcomes explicit. Carry verified current ownership and the original intent through cancellation or loss of contact. A new session generation invalidates prior location qualification.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for location qualification and original-intent receipt fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-DEBUGGING-BREAKPOINT-T01.** Change the synthetic build after resolving a location. Verify the old breakpoint request cannot affect the new build or an unrelated target.
+
+**ZIP-DEBUGGING-BREAKPOINT-T02.** Replace the source mapping while preserving the source line and build display name. Verify the old location cannot be applied.
