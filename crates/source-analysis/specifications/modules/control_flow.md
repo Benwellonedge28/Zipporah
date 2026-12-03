@@ -1,15 +1,17 @@
 # Qualified control-flow model
 
-**ZIP-SOURCE-ANALYSIS-CONTROL-FLOW-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-CONTROL-FLOW-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/control_flow.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Map supported syntax to explicit entry, branch, exit and unknown edges. Validate target IDs and bound node expansion.
+Consume a validated syntax observation and exact routine key. Return nodes for entry, statements, branches, joins, exits and explicit unknown regions. Assign identifiers in source preorder with deterministic synthetic-node roles. Each edge carries kind and originating span or typed synthetic reason.
+
+## Behavior and failure handling
+
+Construct only the edges the enrolled language mode supports. Validate each endpoint against the routine graph, and keep exceptional or dynamic transitions unknown when evidence is incomplete. Bound node and edge growth before allocating. Exhaustion yields a partial observation with its frontier. This projection is stateless and publishes via indexing.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-CONTROL-FLOW-T01.** Unsupported statement never becomes an always-false branch.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-CONTROL-FLOW-T01.** Use a two-way branch and an unsupported statement. Verify the branch has both modeled successors and the unsupported statement has an explicit unknown transition. A truncated graph cannot prove reachability absence.

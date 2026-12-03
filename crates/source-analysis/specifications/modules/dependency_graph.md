@@ -1,15 +1,17 @@
 # Pinned source dependency graph
 
-**ZIP-SOURCE-ANALYSIS-DEPENDENCY-GRAPH-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-DEPENDENCY-GRAPH-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/dependency_graph.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Derive dependencies from qualified imports/manifests and preserve source and revision. Unknown edges remain uncertain. Detect cycles without traversing unauthorized targets.
+Project dependencies from reviewed manifests and qualified import results for one snapshot. Label each edge with source path/span or manifest entry, resolution status and target key when known. Preserve unresolved imports as observations without fabricated targets.
+
+## Behavior and failure handling
+
+Build within admitted node and edge envelopes. Traverse only authorized resolved nodes when detecting strongly connected components. Order components and their members by canonical key. Unknown, excluded or unvisited edges make global acyclicity unproven. Index publication belongs to the index owner.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-DEPENDENCY-GRAPH-T01.** An unresolved dynamic import is visible as unknown.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-DEPENDENCY-GRAPH-T01.** Use a resolved two-node cycle and a separate unresolved import. Report the observed cycle and uncertain import. Removing access to a cycle member prevents a complete global claim.

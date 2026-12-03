@@ -1,15 +1,17 @@
 # Comparable complexity measures
 
-**ZIP-SOURCE-ANALYSIS-COMPLEXITY-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-COMPLEXITY-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/complexity.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Record metric kind, adapter/algorithm and revision. Bound scan and return unsupported for syntax outside profile.
+Compute versioned per-routine metrics from fully supported qualified control flow. For the candidate decision-count metric, return one plus the sum of additional successors over one at each supported decision node. Count only control-flow alternatives defined by the enrolled metric profile; exits and ordinary joins add nothing.
+
+## Behavior and failure handling
+
+Use checked arithmetic, preserve metric ID and edition, routine span, grammar and profile. Missing paths, unsupported constructs or exhausted scan budget yield unavailable observation instead of a numeric score. A measured result conveys no policy threshold and is not interchangeable with tools using a different definition.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-COMPLEXITY-T01.** Same fixture produces same measure and unsupported grammar yields no score.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-COMPLEXITY-T01.** Compare a straight-line routine with a binary branch under identical metric policy. Expect 1 and 2 respectively. Inject an unknown branch and verify no complete score.

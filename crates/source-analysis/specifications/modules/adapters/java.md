@@ -1,15 +1,17 @@
 # Java source adapter
 
-**ZIP-SOURCE-ANALYSIS-ADAPTERS-JAVA-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-ADAPTERS-JAVA-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/adapters/java.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Bind source level and classpath snapshot to qualified symbol resolution. Generated classes and reflection require observed evidence.
+Read the pinned original blob and bind qualified source level, module/classpath snapshot and exact generated-source evidence. The [adapter selector](mod.md) owns enrollment and the parse budget and snapshot checks apply before dispatch.
+
+## Behavior and failure handling
+
+Resolve only declarations visible in the bound graph. Preserve ambiguous class names and unresolved reflection or generated members separately. No annotation processor or build command runs as part of analysis. Return coverage and exact provenance, validating source spans before ingestion. An unavailable mandatory input blocks the affected projection. Cancellation discards unverified output.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-ADAPTERS-JAVA-T01.** Missing classpath never fabricates a matching declaration.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-ADAPTERS-JAVA-T01.** Supply an unavailable classpath containing the requested declaration in a prior revision. The current reference remains unresolved.

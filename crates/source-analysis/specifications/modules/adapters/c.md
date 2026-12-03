@@ -1,15 +1,17 @@
 # C source adapter
 
-**ZIP-SOURCE-ANALYSIS-ADAPTERS-C-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-ADAPTERS-C-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/adapters/c.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Use pinned preprocessing flags and include scope; capture conditional/unknown macros without executing build script.
+Read the pinned original blob and bind preprocessor profile, language edition, target and reviewed local include roots. The [adapter selector](mod.md) owns enrollment and the parse budget and snapshot checks apply before dispatch.
+
+## Behavior and failure handling
+
+Preserve conditional regions when macro definitions or includes are unavailable. Resolve include identities only through scoped pinned snapshots. Never execute project build steps to infer flags. Return coverage and exact provenance, validating source spans before ingestion. An unavailable mandatory input blocks the affected projection. Cancellation discards unverified output.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-ADAPTERS-C-T01.** Absent configuration produces partial result at conditional includes.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-ADAPTERS-C-T01.** Remove the macro configuration controlling an include. The dependency remains conditional and the active-branch view is incomplete.
