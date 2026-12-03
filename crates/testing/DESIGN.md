@@ -110,7 +110,7 @@ D5 remains pending on compiled runner interfaces and report codecs, supported-pr
 
 ## Planned source-file contracts
 
-Every planned source file has a candidate contract with an existing acceptance mapping in the [requirements map](../../contracts/requirements/modules/testing.json). Runner qualification, report codecs, compiled ports and independent review remain open. The map still needs 19 additional acceptance IDs defined in the module contracts.
+Every planned source file has a candidate contract with all documented acceptance IDs recorded in the [requirements map](../../contracts/requirements/modules/testing.json). Runner qualification, report codecs, compiled ports and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

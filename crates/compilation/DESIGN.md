@@ -114,7 +114,7 @@ D5 remains pending on compiled API and record codecs, native adapter and support
 
 ## Planned source-file contracts
 
-Every planned source file has a candidate contract with an existing acceptance mapping in the [requirements map](../../contracts/requirements/modules/compilation.json). Concrete toolchain adapters, compiled record codecs, observed reproducibility and independent review remain open. The map still needs 21 additional acceptance IDs defined in the module contracts.
+Every planned source file has a candidate contract with all documented acceptance IDs recorded in the [requirements map](../../contracts/requirements/modules/compilation.json). Concrete toolchain adapters, compiled record codecs, observed reproducibility and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
