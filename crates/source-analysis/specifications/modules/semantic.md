@@ -1,15 +1,17 @@
 # Semantic adapter composition
 
-**ZIP-SOURCE-ANALYSIS-SEMANTIC-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-SEMANTIC-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/semantic.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Merge parse, symbol and type results only at same pinned snapshot. Preserve capability gaps and qualify conflicts instead of guessing.
+Compose syntax, declaration, reference and type observations for one repository snapshot and compatible analyzer configuration. Validate each path's blob and coordinate basis independently. Different adapters may contribute only where qualified compatibility rules identify the same evidence domain.
+
+## Behavior and failure handling
+
+Reject mixed revisions and incompatible editions before constructing semantic graphs. Preserve conflicts without arbitrarily selecting a definition or type. Missing capability produces a narrower coverage claim and cannot supply authoritative empty edges. Canonicalize output order and preserve exact provenance and completeness for consumers.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-SEMANTIC-T01.** Mixed revisions are rejected before graph construction.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-SEMANTIC-T01.** Combine a current syntax observation with a stale declaration and verify graph construction is rejected. With current evidence but unavailable type analysis, verify the narrow result carries an explicit capability gap.

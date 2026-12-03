@@ -1,15 +1,17 @@
 # Language identity and feature negotiation
 
-**ZIP-SOURCE-ANALYSIS-LANGUAGE-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-LANGUAGE-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/language.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Bind language ID, qualified adapter version and supported analysis features independently. Language availability grants no command execution.
+LanguageId is a registered canonical identifier, distinct from aliases, adapter edition and grammar digest. A capability entry binds those four inputs plus an explicit set of features such as Text, Syntax, Declarations, References and Types. An enrolled compatibility entry is required before capabilities from different editions can be combined.
+
+## Behavior and failure handling
+
+Reject conflicting aliases within a registry revision. Advertise only qualified features for the selected input and mode. Text-only observations may expose original-byte matches and diagnostics within scope, with no syntax, symbols or references. Neither enrollment nor selection starts a tool.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-LANGUAGE-T01.** Text fallback advertises no symbol-resolution support.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-LANGUAGE-T01.** Permute registry rows and get identical capability output. Select fallback and confirm every structural feature is absent. Reject two different canonical languages claiming the same registered alias.
