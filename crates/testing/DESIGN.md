@@ -11,6 +11,8 @@ First-party dependencies: [foundation](../foundation/DESIGN.md), [terminal](../t
 - [Testing](../../specifications/1900-testing/testing.md)
 - [Implementation interfaces](specifications/implementation-interfaces.md)
 - [Cross-module conformance](specifications/cross-module-conformance.md)
+- [Durable records](specifications/durable-records.md)
+- [Platform qualification](specifications/platform-qualification.md)
 
 ## API and data
 
