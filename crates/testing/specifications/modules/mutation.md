@@ -1,6 +1,6 @@
 # Isolated mutation testing
 
-**ZIP-TESTING-MUTATION-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-MUTATION-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/mutation.rs`
 
@@ -21,6 +21,15 @@ A detected variant requires the planned qualified assertion to observe the inten
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for transformation scope, classification and baseline fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-MUTATION-T01` | Use a synthetic arithmetic fixture with a qualified baseline. Prepare one variant that changes a constant and one malformed variant. | Only the valid executed variant enters the detected or surviving denominator. Record the other as invalid. |
+| `ZIP-TESTING-MUTATION-T02` | In the valid variant run, return an unrelated synthetic runner failure before the relevant assertion executes. | Record runner failure with zero detected variants and no fabricated assertion observation. |
 
 ## Acceptance
 

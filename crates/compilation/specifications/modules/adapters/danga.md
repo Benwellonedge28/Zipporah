@@ -1,6 +1,6 @@
 # Danga build adapter
 
-**ZIP-COMPILATION-ADAPTERS-DANGA-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-DANGA-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/danga.rs`
 
@@ -21,6 +21,15 @@ Translate a reviewed semantic build request into structured arguments only after
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for versioned adapter negotiation and output evidence fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-DANGA-T01` | Use a synthetic enrolled executable with no proven target capability. Then supply a complete binding for the same executable under adapter edition `A1`. | The first request has zero launches. The second plan records the exact toolchain identity and adapter edition. |
+| `ZIP-COMPILATION-ADAPTERS-DANGA-T02` | Pin evidence schema `E1` and provide a receipt encoded under `E2` with otherwise matching synthetic metadata. | Return unqualified evidence and no promotable manifest. Keep the actual terminal disposition independently. |
 
 ## Acceptance
 

@@ -1,6 +1,6 @@
 # Typed assertion outcomes
 
-**ZIP-TESTING-ASSERTIONS-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-ASSERTIONS-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/assertions.rs`
 
@@ -21,6 +21,15 @@ Return Passed for a qualified match, Failed for a qualified mismatch, and Blocke
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for comparator domains, boundary arithmetic and evidence redaction and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-ASSERTIONS-T01` | Use expected value 10 and tolerance 2 in one declared unit. Observe 10, 13, 10 in an incompatible unit, and no observation. | Return Passed, Failed, Blocked and Blocked. Record typed reasons and preserve allowed provenance. |
+| `ZIP-TESTING-ASSERTIONS-T02` | Observe 12 under inclusive and exclusive boundary policies, then report an unrepresentable difference for the same declared arithmetic domain. | Return Passed and Failed for the boundary cases respectively. Report the unrepresentable result without qualifying a pass. |
 
 ## Acceptance
 

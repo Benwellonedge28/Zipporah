@@ -1,6 +1,6 @@
 # Scoped proposed repair
 
-**ZIP-DEBUGGING-REPAIR-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-REPAIR-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/repair.rs`
 
@@ -21,6 +21,15 @@ Return proposal, incompatible preimage or out-of-scope result. The owning engine
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for preimage validation and engineering handoff fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-REPAIR-T01` | Propose a change to one approved synthetic fixture file and one path outside the reviewed edit set. Separately submit a success statement with no evidence. | Report out-of-scope proposal and unqualified claim. The owning repository sees zero writes. |
+| `ZIP-DEBUGGING-REPAIR-T02` | Seal a proposal for an approved file, then change that file's preimage in the synthetic baseline snapshot. | The original proposal becomes stale even though the path is still allowed. Require a fresh reviewed binding. |
 
 ## Acceptance
 

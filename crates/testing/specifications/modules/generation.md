@@ -1,6 +1,6 @@
 # Generated test candidates
 
-**ZIP-TESTING-GENERATION-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-GENERATION-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/generation.rs`
 
@@ -21,6 +21,15 @@ Promotion to a runnable test requires independent review of scope, expected beha
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for requirement pinning and independent fixture review fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-GENERATION-T01` | Pin a synthetic requirement of output `ready`. Supply a generated candidate expecting `pending` with the original requirement identity. | Keep the generated artifact as a rejected proposal. Record zero test launches and no accepted case revision. |
+| `ZIP-TESTING-GENERATION-T02` | Generate from requirement revision `R1`, then present `R2` at review with the old proposal. | Return stale provenance. Require new independent review before case activation. |
 
 ## Acceptance
 

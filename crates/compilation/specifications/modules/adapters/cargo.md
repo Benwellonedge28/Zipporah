@@ -1,6 +1,6 @@
 # Cargo build adapter
 
-**ZIP-COMPILATION-ADAPTERS-CARGO-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-CARGO-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/cargo.rs`
 
@@ -21,6 +21,15 @@ Normalize diagnostic and artifact observations by the adapter's structured outpu
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for workspace selection, lock validation and structured output fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-CARGO-T01` | Pin workspace `W`, member `M1`, lock `L1` and one required object in the synthetic local store. Run once with lock `L2` and once with that object absent. | Emit stale lock and missing input respectively. Record zero unapproved fetches and no qualified manifest in either run. |
+| `ZIP-COMPILATION-ADAPTERS-CARGO-T02` | Enroll `M1` and `M2` with similar display names. Request `M1` and return only a settled artifact receipt for `M2`. | Keep the `M1` artifact gate blocked. The observed receipt remains attributable to `M2`. |
 
 ## Acceptance
 

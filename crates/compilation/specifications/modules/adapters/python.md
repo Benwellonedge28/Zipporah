@@ -1,6 +1,6 @@
 # Python build adapter
 
-**ZIP-COMPILATION-ADAPTERS-PYTHON-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-PYTHON-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/python.rs`
 
@@ -21,6 +21,15 @@ Verify the exact package manifest reference and digest against the declared pack
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for backend selection, hook receipts and package manifest fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-COMPILATION-ADAPTERS-PYTHON-T01` | Pin interpreter `I1` and backend `B1`. Remove `B1` for the first run. Restore it and observe package bytes with a different digest in a second run. | First run shows zero builds and installations. Second run records package integrity failure and an unpublished output. |
+| `ZIP-COMPILATION-ADAPTERS-PYTHON-T02` | With `I1` and `B1` pinned, submit a settled hook receipt for backend `B2`. | Keep the package gate blocked, retaining the foreign receipt's backend identity. |
 
 ## Acceptance
 

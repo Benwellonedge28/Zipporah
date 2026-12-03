@@ -1,6 +1,6 @@
 # Comparable performance fixtures
 
-**ZIP-TESTING-PERFORMANCE-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-PERFORMANCE-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/performance.rs`
 
@@ -21,6 +21,15 @@ Separate raw measurements, qualified comparison and threshold assessment. Partia
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for sampling validity and comparable environment fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-PERFORMANCE-T01` | Use two qualified synthetic sample sets in the same unit and profile. Repeat with identical numbers under a different unqualified profile. | Allow the first comparison under its pinned policy. The changed profile is incomparable, with no threshold verdict. |
+| `ZIP-TESTING-PERFORMANCE-T02` | Supply equal numbers in different units, then interrupt a separate run after recording one qualified sample. | Unit mismatch blocks comparison. Report the interrupted run as incomplete and retain its observed sample. |
 
 ## Acceptance
 

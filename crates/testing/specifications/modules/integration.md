@@ -1,6 +1,6 @@
 # Qualified component integration tests
 
-**ZIP-TESTING-INTEGRATION-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-INTEGRATION-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/integration.rs`
 
@@ -21,6 +21,15 @@ Record actual response classification, unresolved effects and cleanup independen
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for protocol compatibility and scoped dependency evidence fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-TESTING-INTEGRATION-T01` | Run a synthetic dependency simulation and return qualified success. Prepare a separately scoped live projection whose dependency evidence is unavailable, without performing a live call. | Report the simulation as qualified and the separate dependency assertion as unavailable. No transfer of evidence across scopes. |
+| `ZIP-TESTING-INTEGRATION-T02` | Supply equal safe response fields under interface editions `E1` and `E2` without a reviewed compatibility rule. | The comparison remains unavailable even with equal payloads. Preserve both original receipt references. |
 
 ## Acceptance
 

@@ -1,6 +1,6 @@
 # Qualified LLDB adapter
 
-**ZIP-DEBUGGING-ADAPTERS-LLDB-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ADAPTERS-LLDB-001 · v1.3 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/lldb.rs`
 
@@ -21,6 +21,15 @@ Report unsupported operations, symbol mapping mismatch and unavailable observati
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for target, symbol and stopped-event fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
+## Acceptance fixture definitions
+
+Use isolated synthetic adapters and scoped local data for these cases. Capture the planned binding, owning receipt or verified absence, and cleanup disposition for each operation. Any qualified evidence must name the exact fixture and candidate used.
+
+| Existing acceptance case | Setup and operation | Required observations |
+| --- | --- | --- |
+| `ZIP-DEBUGGING-ADAPTERS-LLDB-T01` | Use the enrolled mock target binary with otherwise usable symbols for a different target profile. | Reject source attribution and keep the current frame mapping unavailable. Retain safe mismatch status. |
+| `ZIP-DEBUGGING-ADAPTERS-LLDB-T02` | Keep binary and symbol identities unchanged but advance the synthetic stop generation before evidence publication. | The earlier observation cannot qualify the new stop snapshot. Preserve the authoritative session disposition. |
 
 ## Acceptance
 
