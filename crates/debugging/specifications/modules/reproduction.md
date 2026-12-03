@@ -1,6 +1,6 @@
 # Controlled reproduction
 
-**ZIP-DEBUGGING-REPRODUCTION-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-REPRODUCTION-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/reproduction.rs`
 
@@ -11,6 +11,14 @@ Recreate an approved isolated ordinary application failure with pinned candidate
 ## Behavior and failure handling
 
 Charge an attempt through its owning enrollment. Reject a new attempt when the charged count reaches the effective cap or trusted monotonic time reaches the effective deadline. Preserve actual failure, no-reproduction, timeout and unavailable dependencies independently. A changed environment or inconclusive result leaves uncertainty explicit. Keep an external effect unresolved until its original owner settles it.
+
+## Comparison and resource admission
+
+Pin exact approved ordinary application fixture, baseline tree, trusted runner and toolchain edition, redacted environment identity, inputs, expected failure signature and signature-normalizer edition. A comparison must identify any deliberately varied dimension. A failure receipt from a different baseline or incompatible environment remains an observation only.
+
+Resolve the tighter approved attempt cap and deadline, with the deadline expressed using the composed live monotonic clock. Check equality as exhausted. Record the slot charge and intent through [session](session.md) before dispatch, then recheck authority and deadline at the launch gate. Issue zero new launches when either bound is reached. Cancellation signals the owning supervisor and never clears uncertain settlement.
+
+Return Reproduced only for a trusted matching failure under the declared comparison. A completed comparable run without that failure is NotReproduced. Missing dependencies, incomplete evidence or incompatible inputs are Inconclusive. A transport timeout is an independent execution observation and cannot stand in for a verified failure signature.
 
 ## Acceptance
 

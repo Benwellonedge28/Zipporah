@@ -1,6 +1,6 @@
 # Immutable build execution
 
-**ZIP-COMPILATION-BUILD-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-BUILD-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/build.rs`
 
@@ -11,6 +11,25 @@ Prepare BuildPlan from normalized pinned source, target, adapter and toolchain, 
 ## Behavior and failure handling
 
 Persist the stage intent before dispatch. Execute stages in declared order, and stop when any mandatory prerequisite fails or is unknown. Keep diagnostics separate from exit and cleanup. Seal a cacheable result only after successful mandatory stages, verified artifacts and required settlement. Preserve prior observations after interrupted promotion.
+
+## Attempt record and ownership
+
+Persist a versioned attempt record under the composed journal, keyed by the owning operation and attempt IDs. Its immutable bindings are plan digest, workspace, candidate tree, toolchain and adapter editions, ordered stage IDs, and the approved artifact rule set. Each stage records its exact request digest, durable intent, verified Terminal receipt references, and current disposition. The journal owns the revision and serializes commit through expected revision. Terminal owns process-tree and usage observations. Cache owns promotion.
+
+| From | Event | To |
+| --- | --- | --- |
+| Planned | Current grant and admitted resources, intent committed | Ready to dispatch |
+| Ready to dispatch | Owning dispatch accepted under original intent | Dispatched |
+| Ready to dispatch or Dispatched | Outcome or acknowledgement cannot be proved | Unresolved |
+| Dispatched or Unresolved | Verified stage completion and required settlement | Stage complete or Failed |
+| Stage complete | Further mandatory stage, with fresh checks | Planned for next stage |
+| Stage complete | Final mandatory stage and verified manifest | Build qualified |
+
+A previously accepted receipt replays without another dispatch. Cancellation before dispatch fences intent. Cancellation after possible dispatch requests supervised stop and leaves the prior effect unresolved until the owner reconciles it. No worker lock spans native I/O. A qualified build may still fail cache promotion, and a cache receipt cannot replace the build receipt. On restart use the original attempt identity and current evidence, never a saved monotonic deadline.
+
+## Evidence handoff
+
+Pass exact stage evidence and candidate binding to [artifact qualification](artifacts.md). Pass the verified manifest and qualified build receipt to [cache](cache.md). For the acceptance case below, use two ordered synthetic stages. When the first fails, the second has zero dispatches and qualification is absent even with prior staged bytes.
 
 ## Acceptance
 
