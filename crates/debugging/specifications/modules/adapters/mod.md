@@ -1,6 +1,6 @@
 # Debugger capability negotiation
 
-**ZIP-DEBUGGING-ADAPTERS-MOD-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-DEBUGGING-ADAPTERS-MOD-001 · v1.2 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/mod.rs`
 
@@ -12,6 +12,18 @@ Select the approved DAP, GDB or LLDB adapter by exact identity, edition, target 
 
 Reject missing required qualification or ambiguous selection before setup. No fallback to another debugger or process. Bind successful selection to the current scope, attempt and allowed operations. Unsupported input leaves the session inactive and explicit.
 
+## Capability proof and setup
+
+Resolve adapter identity, edition, verified platform and exact supported operation set against the current session plan. Record the candidate binary and owned target identity alongside the selected capability evidence. Discovery emits qualified metadata without starting a debugger.
+
+Before setup recheck authority, requested capabilities and the selected binding. Return unsupported or ambiguous without implicit substitution. [Session](../session.md) owns permission, attempt budget and cleanup for any effectful setup.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for selection, generation and ownership fixtures and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-DEBUGGING-ADAPTERS-MOD-T01.** Provide an unqualified adapter and a running unrelated synthetic target. Verify the session reports unavailable and makes no process or attach calls.
+
+**ZIP-DEBUGGING-ADAPTERS-MOD-T02.** Enroll two compatible adapters without a reviewed selection and verify zero setup operations. Explicitly select one and require fresh proof when its target changes.

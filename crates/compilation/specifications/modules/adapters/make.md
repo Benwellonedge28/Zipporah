@@ -1,6 +1,6 @@
 # Make build adapter
 
-**ZIP-COMPILATION-ADAPTERS-MAKE-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-MAKE-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/make.rs`
 
@@ -12,6 +12,18 @@ Bind the approved makefile and included inputs, target names, exact toolchain an
 
 Run the selected build in qualified containment with bounded processes, write paths and network policy. Recipe output cannot grant new effects. A missing target or unsupported control blocks the build before launch. Success needs actual stage receipts and required output verification.
 
+## Recipes and declared products
+
+Resolve the approved makefile and included file digests, explicit target list, toolchain and allowed output manifest. Bind the actual working root and ordered argument list to the build plan. The adapter classifies the selected recipes as contained workload code.
+
+Recheck included input revisions before dispatch. Partial outputs after recipe failure remain in owned staging and cannot be promoted. The verified result requires process settlement and output attribution to that attempt.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for included-input tracking and recipe outcome attribution and independent review against a pinned revision. See [Specification validation](../../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-COMPILATION-ADAPTERS-MAKE-T01.** Use a synthetic recipe that requests an unapproved file read and verify denial at containment. Verify the failure is recorded and never supplies a qualified artifact.
+
+**ZIP-COMPILATION-ADAPTERS-MAKE-T02.** Change one included makefile while preserving the top-level digest. Verify the original plan is stale and cannot dispatch.
