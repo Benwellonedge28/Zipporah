@@ -1,6 +1,6 @@
 # Build adapter negotiation
 
-**ZIP-COMPILATION-ADAPTERS-MOD-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-ADAPTERS-MOD-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/mod.rs`
 
@@ -16,7 +16,13 @@ Before building check for qualified containment, compatible inputs and expected 
 
 Resolve the reviewed manifest family and requested operation against registered adapter identities and editions. A selection record binds target, toolchain, required stage and output capabilities, containment requirements and evidence format. A caller-supplied adapter name is only a selector until matched against enrollment.
 
-Return no match, ambiguous match, missing proof or selected explicitly. Validate all mandatory capabilities before handoff. The selected adapter prepares structured stages and the [compiler](../compiler.md) owns dispatch. Changes to selection inputs invalidate the old binding.
+Return no match, ambiguous match, missing proof or qualified selection. Validate all mandatory capabilities before handoff. The selected adapter prepares structured stages and the [compiler](../compiler.md) owns dispatch. Changes to selection inputs invalidate the old binding.
+
+## Registry snapshot and compatibility decision
+
+Select from one pinned registry revision. Match the manifest family, requested stage set, exact toolchain binding, target and required output classes. A requested adapter restricts the match to its exact enrolled identity. A single eligible implicit match can be recorded when policy permits. An ambiguous result requires an explicit reviewed selection. Unsupported requests, missing mandatory proof and absence of an enrolled adapter have separate outcomes.
+
+Compatibility requires every mandatory capability and supported evidence edition when the plan is sealed. The adapter's output is a structured stage specification plus its evidence format binding. It cannot change the working root, authority or admitted effects on handoff. Any relevant registry or proof change invalidates the prior selection and requires revalidation before [compiler dispatch](../compiler.md).
 
 ## Review evidence pending
 

@@ -1,6 +1,6 @@
 # Immutable suite composition
 
-**ZIP-TESTING-TEST-SUITE-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-TEST-SUITE-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/test_suite.rs`
 
@@ -18,6 +18,12 @@ Pin the suite revision, selected profile and required status of every case. Reso
 
 A case becomes eligible only after its own bindings qualify and every mandatory prerequisite has a current qualified pass. Failed, skipped, blocked and unknown prerequisites leave dependents blocked with the original cause reference. Unrelated cases follow their own eligibility and budgets. A required blocked case keeps the suite ineligible for mandatory acceptance. [Execution](execution.md) owns dispatch and collection.
 
+## Graph validation and readiness
+
+Partition validation into structural and runtime checks. Invalid identities, absent declared dependency nodes and cycle evidence reject a suite plan. Unavailable runtime observations for known required dependencies or fixtures block only the affected readiness projection and any mandatory aggregate that needs them. Store deterministic case and dependency order so the same plan produces the same readiness decisions on replay.
+
+Snapshot the verified predecessor observations before handing a ready case to [execution](execution.md). Recheck them at dispatch under the same plan and candidate. An unrelated optional case may proceed under its own admitted scope. If a prerequisite is optional at the suite level but explicitly mandatory for this case, the relevant edge still requires a qualified pass. Negative results never become ready because another case finished.
+
 ## Review evidence pending
 
 Before D5, the owning maintainers need implementation fixtures for graph validation, readiness and gate propagation against the suite fixtures and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
@@ -26,4 +32,4 @@ Before D5, the owning maintainers need implementation fixtures for graph validat
 
 **ZIP-TESTING-TEST-SUITE-T01.** Provide a case with an unresolved required fixture and one independent case. Deny eligibility for the affected suite gate, and preserve independent eligibility only under its reviewed plan.
 
-**ZIP-TESTING-TEST-SUITE-T02.** Shuffle the same two ready cases and verify the same canonical order. Supply a cyclic prerequisite pair and verify no execution plan is returned for that suite.
+**ZIP-TESTING-TEST-SUITE-T02.** Shuffle the same two ready cases and verify the same canonical order. Supply a cyclic prerequisite pair and verify no execution plan is returned for that suite. Mark an optional case as a prerequisite of a required case and verify the dependent case needs a qualified pass.

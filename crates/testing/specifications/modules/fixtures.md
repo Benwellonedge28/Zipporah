@@ -1,6 +1,6 @@
 # Immutable scoped fixture materialization
 
-**ZIP-TESTING-FIXTURES-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-FIXTURES-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/fixtures.rs`
 
@@ -17,6 +17,12 @@ Stage only approved contents under admitted count, bytes and time. Never follow 
 Validate manifest edition, approved path records, entry identities and content digests under admitted count and byte budgets. Reject duplicate normalized destinations and representations the qualified filesystem boundary cannot safely materialize inside the allocated root. Keep the durable stage identity bound to fixture digest, root identity and attempt before writing. Stage into its reserved scope and verify the published fixture receipt against the whole manifest before handing it to [execution](execution.md).
 
 Cancellation or a digest mismatch leaves the incomplete stage unavailable to consumers and records cleanup with its owner. If acknowledgement is lost during publication, resolve the old stage identity and verified contents before allowing another stage. Fixture schema conversion requires a separately identified approved fixture revision with its own digest.
+
+## Stage publication and settlement criteria
+
+Give each planned entry an exact normalized destination and expected kind, content digest and length within the immutable fixture revision. Check all destinations against the assigned root and reject ambiguous aliases before making the fixture visible. Preserve explicit unavailable and integrity failure reasons. A path name without its qualified root identity cannot refer to this attempt's stage.
+
+A durable stage receipt names the owning intent, target root, fixture digest, proven entry set and publication outcome. If staging succeeds but publication acknowledgement is lost, check the original receipt and exact stage contents. When effects are uncertain, preserve the staged data and deny consumer admission until settled. Cleanup runs only under the original owner after the attempt releases its references.
 
 ## Review evidence pending
 
