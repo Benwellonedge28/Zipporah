@@ -1,6 +1,6 @@
 # Actual build checks
 
-**ZIP-COMPILATION-VERIFICATION-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-VERIFICATION-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/verification.rs`
 
@@ -23,6 +23,12 @@ The [build attempt](build.md) supplies the plan digest, exact candidate and atte
 | All required stages succeeded and settled, and the complete manifest qualified | Accepted |
 
 Match each receipt to its plan stage and original intent before using it. Compare manifest contents to the declared required set and check artifact identity, type and digest through the artifact owner. Ignore unrelated historical observations when calculating the decision. Identical receipt replay contributes once. Conflicting records block the affected requirement pending reconciliation. Only Accepted may be supplied to [cache promotion](cache.md), which still verifies its own publication conditions. Production release acceptance remains with [Verification](../../../../specifications/2100-verification/verification.md).
+
+## Qualification snapshot and failure precedence
+
+The snapshot binds the plan and attempt, ordered mandatory-stage identities, qualifying receipt references, artifact rule edition and exact manifest digest when available. Verify each incoming reference before reducing outcomes. Reject evidence after an incompatible epoch or from another attempt. A stale incoming reference does not invalidate independently verified current evidence already held by the owner. When two incompatible authoritative receipts claim the same observation, block that observation and preserve the conflict.
+
+Reduce the qualified snapshot in this order. First identify verified mandatory failures, including a confirmed artifact digest or type mismatch. Then identify missing evidence, unsupported requirements and unresolved settlement. Confirmed violation produces Failed even if other required evidence is still pending. Missing required artifact evidence is Blocked when no violation or terminal failure is independently established. Accepted requires no failure and no blocker. Record typed reasons and outstanding obligations in declared stage and artifact order. Re-evaluation uses a new qualified snapshot and retains the prior verdict reference.
 
 ## Review evidence pending
 

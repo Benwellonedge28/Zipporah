@@ -1,6 +1,6 @@
 # Immutable build execution
 
-**ZIP-COMPILATION-BUILD-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-BUILD-001 · v1.3 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/build.rs`
 
@@ -22,6 +22,8 @@ Persist a versioned attempt record under the composed journal, keyed by the owni
 | Ready to dispatch | Owning dispatch accepted under original intent | Dispatched |
 | Ready to dispatch or Dispatched | Outcome or acknowledgement cannot be proved | Unresolved |
 | Dispatched or Unresolved | Verified stage completion and required settlement | Stage complete or Failed |
+| Dispatched or Unresolved | Verified failure with settlement outstanding | Failed with open cleanup obligation |
+| Failed with open cleanup obligation | Qualified settlement of the original stage | Failed |
 | Stage complete | Further mandatory stage, with fresh checks | Planned for next stage |
 | Stage complete | Final mandatory stage and verified manifest | Build qualified |
 
@@ -30,6 +32,18 @@ A previously accepted receipt replays without another dispatch. Cancellation bef
 ## Evidence handoff
 
 Pass exact stage evidence and candidate binding to [artifact qualification](artifacts.md). Pass the verified manifest and qualified build receipt to [cache](cache.md). For the acceptance case below, use two ordered synthetic stages. When the first fails, the second has zero dispatches and qualification is absent even with prior staged bytes.
+
+## Dispatch recovery and receipt identity
+
+Use the stage intent identity for the entire dispatch and reconciliation cycle. Bind it to the owning operation, build attempt, stage index and exact launch request digest. A journal claim fences stale workers before Terminal accepts any new dispatch. Attempt and stage bindings are immutable once intent commits. Identical replay returns the stored result; a different request under the same identity is a conflict.
+
+| Authoritative recovery observation | Required action |
+| --- | --- |
+| Exact matching Terminal receipt | Record it against the original intent and continue only after required settlement |
+| Definitive absence of dispatch | Proceed under the original intent only if the fence, current permission, deadlines and admission still permit it |
+| Missing, ambiguous or conflicting disposition | Preserve the outstanding obligation and block dependent launch and artifact promotion |
+
+When Terminal proves a mandatory failure before cleanup settles, record that failure immediately and retain cleanup separately. Reconcile in declared stage order from the highest contiguous verified checkpoint. If final qualification is pending and all stages already ran, recover the manifest and verification handoff without redispatching the compiler. See the [recovery](../../../../RECOVERY_STANDARD.md) and [cancellation](../../../../CANCELLATION_STANDARD.md) standards.
 
 ## Acceptance
 

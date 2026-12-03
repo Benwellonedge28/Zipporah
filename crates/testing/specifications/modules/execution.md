@@ -1,6 +1,6 @@
 # Supervised execution and results
 
-**ZIP-TESTING-EXECUTION-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-EXECUTION-001 · v1.3 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/execution.rs`
 
@@ -20,6 +20,7 @@ Pin case revisions, seed, runner and parser editions, required reports, authorit
 | --- | --- | --- |
 | Planned | Authority and isolation rechecked, resources admitted, intent persisted | Dispatch pending |
 | Dispatch pending | Terminal acknowledges the original intent | Running |
+| Dispatch pending | Terminal verifies terminal disposition for original intent | Collecting |
 | Dispatch pending | Authoritative proof of no dispatch and fence committed | Settled without execution |
 | Running | Verified exit, stop or timeout | Collecting |
 | Dispatch pending or Running | Loss of contact after possible dispatch | Same state with reconciliation obligation |
@@ -30,6 +31,12 @@ Publish the observed result under the original attempt ID. An expired collection
 Cancel before dispatch by fencing the intent. After possible dispatch, request stop through Terminal and preserve an unresolved obligation until the original owner reports its disposition. An acknowledgement loss stays dispatch pending for reconciliation. Exact replay yields the original observation without another launch. A retry uses a fresh identity after settlement, new authority and resource checks, and remaining policy budget.
 
 The pass gate requires verified success, a matched complete mandatory report, passed applicable assertions and settled cleanup. Record timeout, explicit skip, assertion failure, invalid or missing report and unresolved effects independently so that a partial report cannot obscure any verified terminal outcome.
+
+## Launch and report recovery
+
+Bind the dispatch intent to exact case revisions, candidate and approved execution request digest. The owning journal records a fence and the admitted resource reservation with the intent. On restart, obtain the Terminal observation using the original identity. An authoritative terminal completion receipt may move Dispatch pending directly to Collecting even if no launch acknowledgement survived. Ambiguous outcome blocks any retry or replacement dispatch and retains the reservation. Only authoritative proof of no dispatch, followed by a committed fence, retires a cancelled pending intent without execution.
+
+Keep report attachment separate from process disposition. Bind each parsed report to attempt, case revisions, parser edition and immutable report artifact. An unrelated or stale report leaves the current requirement unfulfilled. At the collection deadline, finalize currently unavailable report evidence as incomplete and retain unresolved cleanup until Terminal and the owning scope attest settlement. If later evidence needs review, submit a separately identified qualification snapshot to [Results](results.md), preserving the published observation.
 
 ## Review evidence pending
 
