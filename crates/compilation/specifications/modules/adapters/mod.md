@@ -1,15 +1,17 @@
 # Build adapter negotiation
 
-**ZIP-COMPILATION-ADAPTERS-MOD-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ADAPTERS-MOD-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/mod.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Select by qualified manifest/toolchain and target capabilities. Ambiguous build system requires explicit selection.
+Resolve an adapter by reviewed manifest family, exact executable edition, target and supported stages. Require explicit selection when several families qualify. A version string or file name alone does not qualify a toolchain. Record selected adapter digest and evidence in the plan.
+
+## Behavior and failure handling
+
+Before building check for qualified containment, compatible inputs and expected output kinds. Missing support returns unavailable. Keep generic execution an explicitly enrolled option. Adapter selection never constructs a shell request or downloads tools.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ADAPTERS-MOD-T01.** Unknown adapter cannot invoke generic shell.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ADAPTERS-MOD-T01.** Give the resolver an unknown manifest and an ambiguous pair of allowed adapters. It emits no command. An explicitly selected qualified adapter returns the same plan under permuted discovery.

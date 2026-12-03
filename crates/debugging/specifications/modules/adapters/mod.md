@@ -1,15 +1,17 @@
 # Debugger capability negotiation
 
-**ZIP-DEBUGGING-ADAPTERS-MOD-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-ADAPTERS-MOD-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/mod.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Select qualified DAP/GDB/LLDB adapter by target, feature and authority. No implicit process attachment.
+Select the approved DAP, GDB or LLDB adapter by exact identity, edition, target and policy-supported features. Separate read-only analysis from owned process launch or explicitly authorized attachment. Discovery records metadata only and does not acquire ownership.
+
+## Behavior and failure handling
+
+Reject missing required qualification or ambiguous selection before setup. No fallback to another debugger or process. Bind successful selection to the current scope, attempt and allowed operations. Unsupported input leaves the session inactive and explicit.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-ADAPTERS-MOD-T01.** Unsupported adapter reports unavailable without creating process.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-ADAPTERS-MOD-T01.** Provide an unqualified adapter and a running unrelated synthetic target. Verify the session reports unavailable and makes no process or attach calls.

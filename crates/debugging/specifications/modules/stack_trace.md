@@ -1,15 +1,17 @@
 # Bounded stack observations
 
-**ZIP-DEBUGGING-STACK-TRACE-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-STACK-TRACE-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/stack_trace.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Read scoped frames, resolve qualified symbols against pinned build and flag unavailable symbols. Limit frame and payload bounds.
+Read a bounded ordered frame sequence from the verified owned application session. Bind exact binary and symbol edition, candidate, event identity and mapping scope. Resolve only qualified symbols and authorized source positions. Keep frame count and display budgets independent.
+
+## Behavior and failure handling
+
+Report unresolved, truncated and unavailable frames explicitly. Do not infer a source file from incompatible symbols or a display string. Store redacted observations as inputs to later analysis. A stack trace cannot establish attachment authority or complete execution history.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-STACK-TRACE-T01.** Unknown frame is not attributed to a guessed source file.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-STACK-TRACE-T01.** Resolve one synthetic known frame and one unknown one under exact binary scope. Preserve unknown attribution. Swap symbol revision and confirm the older mapping is rejected.

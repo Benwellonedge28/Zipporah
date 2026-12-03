@@ -1,15 +1,17 @@
 # Repair verification
 
-**ZIP-DEBUGGING-VALIDATION-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-VALIDATION-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/validation.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Re-run approved reproduction and required regressions against exact patch digest, preserve actual old/new outcomes.
+Pin the exact patch digest, approved reproduction, chosen regressions, baseline and comparable environment. Execute only within the reviewed synthetic application scope. Compare actual original and candidate observations with the owning requirement evidence.
+
+## Behavior and failure handling
+
+Require reproduced baseline and accepted candidate evaluation to claim resolution of the observed failure. A missing baseline restricts the claim. Keep failed attempts, flaky observations and unsupported checks visible. Validation supplies evidence for review and confers no authoritative write or publication permission.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-VALIDATION-T01.** Without reproduced baseline, report qualification limit.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-VALIDATION-T01.** Use a candidate that passes only when the baseline was never reproduced. Report a qualification limit, then provide contradictory observed regression evidence and verify no accepted repair.

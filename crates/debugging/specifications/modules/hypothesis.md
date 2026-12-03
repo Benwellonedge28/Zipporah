@@ -1,15 +1,17 @@
 # Typed hypothesis record
 
-**ZIP-DEBUGGING-HYPOTHESIS-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-HYPOTHESIS-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/hypothesis.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Store claim, expected observable result, referenced evidence and falsification test. Keep untested status explicit.
+Record a bounded proposed explanation tied to exact failure signature, reviewed candidate and supporting observations. Include a measurable predicted outcome, explicit discriminating or falsifying check and unresolved assumptions. Keep proposed, supported, contradicted and untested statuses distinct.
+
+## Behavior and failure handling
+
+A hypothesis changes status only after relevant qualified evidence under comparable inputs. Preserve competing explanations and earlier observations. An authorized synthetic check may test the claim but cannot introduce unrelated effects or automatically patch a repository.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-HYPOTHESIS-T01.** Contradictory observation invalidates candidate hypothesis.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-HYPOTHESIS-T01.** Observe a result contradicting the predicted behavior. Record it as contradicted without replacing the attached evidence. Leave a separate unexecuted check marked untested.

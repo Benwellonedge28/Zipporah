@@ -1,15 +1,17 @@
 # Supervised compiler dispatch
 
-**ZIP-COMPILATION-COMPILER-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-COMPILER-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/compiler.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Validate toolchain and build request, reserve resources, invoke qualified adapter and expose actual receipt after cleanup.
+Accept a validated BuildPlan and evidence for the exact enrolled compiler, live authorization and resolved resource envelope. Verify the required target, stage inputs and structured arguments. Compose Terminal and Resources through their approved ports and retain current ownership in the attempt.
+
+## Behavior and failure handling
+
+Capture actual stage receipt, diagnostics, artifact evidence and group cleanup independently. Compiler exit zero is insufficient without required outputs. An unsupported compiler or missing mandatory control denies before dispatch. Unknown effects keep the original attempt for reconciliation.
 
 ## Acceptance
 
-**ZIP-COMPILATION-COMPILER-T01.** Unapproved compiler path cannot dispatch.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-COMPILER-T01.** Choose an unapproved compiler with the same displayed name and verify zero dispatch. Lose the output acknowledgement for an approved fixture and verify no terminal success without current evidence.

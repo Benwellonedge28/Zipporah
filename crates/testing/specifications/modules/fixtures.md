@@ -1,15 +1,17 @@
 # Immutable scoped fixture materialization
 
-**ZIP-TESTING-FIXTURES-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-FIXTURES-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/fixtures.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Verify fixture digest and expected schema before staging within isolated root. Bind cleanup to owner lease.
+Bind each fixture to an immutable digest, declared version and schema, allowed scoped paths, data class and required auxiliary objects. Verify bytes and structure before staging into the allocated test root. Keep synthetic credentials and unrelated private material outside test evidence.
+
+## Behavior and failure handling
+
+Stage only approved contents under admitted count, bytes and time. Never follow unqualified fixture links. A wrong digest, unsupported required schema or stale root blocks launch. Track owned stages and cleanup through the owning scope.
 
 ## Acceptance
 
-**ZIP-TESTING-FIXTURES-T01.** Unexpected path and altered digest both fail before run.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-FIXTURES-T01.** Alter one fixture byte and add an unapproved path in separate runs. Both deny before launch and no unauthorized content reaches the test root.

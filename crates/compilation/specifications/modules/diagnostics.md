@@ -1,15 +1,17 @@
 # Bounded normalized diagnostics
 
-**ZIP-COMPILATION-DIAGNOSTICS-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-DIAGNOSTICS-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/diagnostics.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Parse qualified tool output into code, severity and revision-bound spans. Preserve raw redacted receipt and report truncated diagnostics.
+Parse bounded redacted compiler observations using the versioned enrolled adapter format. Bind codes, severity, source revision and qualified spans to the exact build attempt. Preserve unparsed safe evidence and explicit unsupported, malformed or truncated status.
+
+## Behavior and failure handling
+
+Normalize output deterministically without inventing source locations. Redaction happens before model-visible use. Diagnostics do not replace observed stage exit, artifact verification or cleanup. A partial parser result cannot present completeness. Report byte or record budget exhaustion separately.
 
 ## Acceptance
 
-**ZIP-COMPILATION-DIAGNOSTICS-T01.** Truncated output cannot be treated as complete diagnostics.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-DIAGNOSTICS-T01.** Cut off a synthetic structured compiler report midway. Verify partial or invalid diagnostic status, preserved safe evidence and no inferred success from remaining records.

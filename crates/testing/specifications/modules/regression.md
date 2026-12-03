@@ -1,15 +1,17 @@
 # Comparable regression tests
 
-**ZIP-TESTING-REGRESSION-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-REGRESSION-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/regression.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Pin baseline, candidate, fixture and toolchain, compare declared outcomes and preserve changes and environmental differences.
+Pin baseline and candidate inputs, equivalent runner/toolchain, exact fixtures and comparison conditions. Normalize expected status and observed evidence without changing the recorded originals. Distinguish scope changes, new failure, resolved failure and absent baseline.
+
+## Behavior and failure handling
+
+A fixed verdict requires an observed baseline failure and accepted candidate evidence under a qualified comparison. Preserve failed and partial attempts. Environmental differences or unsupported adapters prevent unqualified claims. Require current mandatory regressions separately from the targeted test.
 
 ## Acceptance
 
-**ZIP-TESTING-REGRESSION-T01.** Different toolchain without comparison policy blocks conclusion.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-REGRESSION-T01.** Change the toolchain between baseline and candidate with no compatibility rule. Verify the comparison reports unavailable, even with different pass indicators.

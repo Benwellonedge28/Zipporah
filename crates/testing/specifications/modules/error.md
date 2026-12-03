@@ -1,15 +1,17 @@
 # Test failure vocabulary
 
-**ZIP-TESTING-ERROR-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-ERROR-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/error.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Separate validation failure, runner unavailable, timeout, cancellation, rejected report, assertion failure and missing result.
+Expose distinct preflight validation, runner unavailable, timeout, explicit cancellation, malformed report, assertion failure, missing result and unresolved effect outcomes. Keep safe scoped evidence and raw output separate. A transport exit alone cannot supply required report content.
+
+## Behavior and failure handling
+
+Return no pass when mandatory reports are empty, invalid or unavailable. Preserve original failures over retried attempts and current cleanup obligations over observer cancellation. Ambiguous operations remain unresolved until original-identity reconciliation. Redact unauthorized fixture or host details.
 
 ## Acceptance
 
-**ZIP-TESTING-ERROR-T01.** Missing report cannot pass under zero exit status.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-ERROR-T01.** Provide zero exit with no report, an invalid report and a failed assertion. Report the distinct reasons and no pass. Then verify a loop timeout remains distinct from completed failure.

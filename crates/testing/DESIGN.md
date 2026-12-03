@@ -1,6 +1,6 @@
 # Testing crate design
 
-**Contract version** 1.0. Master design §35. Planned implementation.
+**Contract version** 1.1 candidate. Master design §35. Planned implementation.
 
 ## Responsibility and dependencies
 
@@ -29,6 +29,8 @@ The following contract uses Rust-shaped signatures. Names such as `Result<T>` re
 - `TestOutcome { case_id, attempt, status, elapsed_ms, report_ref }`
 
 - `run(plan: TestPlan, cancel: Cancellation) -> Result<TestObservations>`
+
+The [execution boundary](specifications/modules/execution.md) records actual runner observations. [Results](specifications/modules/results.md) retains every attempt. [Flake classification](specifications/modules/flaky_detection.md) and [coverage](specifications/modules/coverage.md) contribute evidence under separate declared gates.
 
 ## Failure, safety and resource limits
 
@@ -79,7 +81,7 @@ Test malformed reports, skipped and timeout distinctions, and flake history.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+Every planned source file has a candidate contract with stable acceptance mapping in the [requirements map](../../contracts/requirements/modules/testing.json). Runner qualification, report codecs, compiled ports and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

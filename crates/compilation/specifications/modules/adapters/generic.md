@@ -1,15 +1,17 @@
 # Explicit generic build adapter
 
-**ZIP-COMPILATION-ADAPTERS-GENERIC-001 · v1.0 · Owner:** Compilation maintainers. **Maturity:** D3 file contract draft.
+**ZIP-COMPILATION-ADAPTERS-GENERIC-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/adapters/generic.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Use reviewed typed executable/argv, expected artifacts and qualified sandbox. Never synthesize a shell command from project content.
+Accept the enrolled executable, typed arguments, declared inputs and required artifacts from reviewed configuration. Bind exact command digest and allowed environment. Reject an inferred recipe or command string taken from repository text.
+
+## Behavior and failure handling
+
+Run only through qualified Terminal containment. Verify each declared output and actual successful stage before sealing. A plan with absent artifact expectations must be rejected for artifact-producing builds. No default shell, downloaded tool or new credential path is inferred.
 
 ## Acceptance
 
-**ZIP-COMPILATION-ADAPTERS-GENERIC-T01.** Unspecified outputs block build qualification.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-COMPILATION-ADAPTERS-GENERIC-T01.** Submit valid synthetic arguments but omit required artifacts. Verify the plan is incomplete. Run an approved fixture with a wrong output and verify no cache promotion.

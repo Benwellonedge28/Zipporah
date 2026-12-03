@@ -1,15 +1,17 @@
 # Qualified diagnosis input
 
-**ZIP-DEBUGGING-DIAGNOSTIC-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-DIAGNOSTIC-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/diagnostic.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Normalize error/trace code, version, source spans and provenance, redact logs before model-visible use.
+Normalize bounded observed error, trace and source-span data against exact candidate and toolchain provenance. Pin decoder edition and distinguish unknown spans, malformed records and incomplete streams. Accept untrusted tool text only as input data.
+
+## Behavior and failure handling
+
+Reduce through an authorized redaction boundary before human, model or audit disclosure. Keep secret values and opaque external errors out of normalized fields. A normalized diagnostic is evidence for classification and may be inconclusive. It conveys no repair or execution authority.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-DIAGNOSTIC-T01.** Synthetic secret is absent from normalized diagnostic.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-DIAGNOSTIC-T01.** Insert a synthetic canary in raw diagnostic text and remove a qualified span. Verify the canary is absent from normalized evidence and the missing span remains explicit.

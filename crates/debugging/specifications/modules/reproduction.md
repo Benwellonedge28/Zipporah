@@ -1,15 +1,17 @@
 # Controlled reproduction
 
-**ZIP-DEBUGGING-REPRODUCTION-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-REPRODUCTION-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/reproduction.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Pin environment, input, steps and baseline; compare observed failure while varying declared factors only. Enforce configured attempts and deadline.
+Recreate an approved isolated ordinary application failure with pinned candidate, synthetic input, runner and environment. Compare normalized failure signature to the observed baseline and vary one declared relevant factor when required. Resolve debugging.max_attempts and debugging.deadline_ms before each attempt.
+
+## Behavior and failure handling
+
+Charge an attempt through its owning enrollment. Reject a new attempt when the charged count reaches the effective cap or trusted monotonic time reaches the effective deadline. Preserve actual failure, no-reproduction, timeout and unavailable dependencies independently. A changed environment or inconclusive result leaves uncertainty explicit. Keep an external effect unresolved until its original owner settles it.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-REPRODUCTION-T01.** Nonreproducible scenario remains explicitly uncertain.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-REPRODUCTION-T01.** Run a previously observed benign failure under equivalent inputs and then a nonreproducing or unavailable runner. Verify the latter retains uncertainty. Exhaust the bound and confirm zero additional launches.

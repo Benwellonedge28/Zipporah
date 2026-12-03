@@ -1,15 +1,17 @@
 # Typed assertion outcomes
 
-**ZIP-TESTING-ASSERTIONS-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-ASSERTIONS-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/assertions.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Compare structured observed and expected values under declared rules and tolerance, retain redacted evidence and exact failure.
+Define a typed assertion with observed and expected operands, comparator edition, required units and declared tolerance. Bind the operands to exact candidate and fixture. Distinguish verified mismatch from missing or malformed evidence. An exception to strict equality exists only where the test plan explicitly defines it.
+
+## Behavior and failure handling
+
+Validate comparator type and units before evaluating. Do not turn unknown values into zeros or coerce incomparable kinds. Preserve a scoped redacted difference and bounded evidence reference. A result without a qualified observation cannot qualify an assertion.
 
 ## Acceptance
 
-**ZIP-TESTING-ASSERTIONS-T01.** Out-of-tolerance output fails without permissive coercion.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-ASSERTIONS-T01.** Evaluate equal, out-of-tolerance and wrong-unit values. Only the intended match passes. Confirm a missing observation remains blocked rather than assumed to satisfy the bound.

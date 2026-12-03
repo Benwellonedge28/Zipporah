@@ -1,15 +1,17 @@
 # Stable case metadata
 
-**ZIP-TESTING-TEST-CASE-001 · v1.0 · Owner:** Testing maintainers. **Maturity:** D3 file contract draft.
+**ZIP-TESTING-TEST-CASE-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/test_case.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Bind case ID, fixture, expected outcome, scope, budget and mandatory flag. Identity stable across ordering changes.
+Define an immutable case with canonical ID, exact candidate or scope binding, named fixture digest, expected observable result, qualified runner class, required/optional status and declared budgets. Use reviewed case identifiers independent of enumeration order.
+
+## Behavior and failure handling
+
+Validate field types, fixture identity and scope before adding the case. A duplicate ID under a reviewed plan conflicts. Altered expectations or inputs require a new versioned case binding. An accepted case describes a test and issues no effect authority.
 
 ## Acceptance
 
-**ZIP-TESTING-TEST-CASE-T01.** Duplicate case ID fails validation.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-TESTING-TEST-CASE-T01.** Permute three fixtures and confirm IDs remain stable. Insert a conflicting duplicate and reject the entire suite candidate before any run.

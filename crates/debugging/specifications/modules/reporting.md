@@ -1,15 +1,17 @@
 # Observed debugging evidence
 
-**ZIP-DEBUGGING-REPORTING-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-REPORTING-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/reporting.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Summarize actual attempts, qualified source, failure and unresolved hypotheses without leaking raw secret values.
+Summarize actual executions for exact candidate and allowed scope, including reproduced, nonreproduced, failed, unavailable and not-run observations. Attach measured confidence basis, conflicting evidence, environment and pending cleanup where applicable. Bound the report and exclude raw secrets.
+
+## Behavior and failure handling
+
+A missing run or result never becomes pass or confirmed cause. Keep proposed repair, observed effect and verified acceptance independently labeled. Include source references and earlier unsuccessful attempts instead of replacing them with a favorable iteration.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-REPORTING-T01.** Unexecuted reproduction is reported as not run.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-REPORTING-T01.** Generate a report before executing a planned reproduction and after one unavailable attempt. The first is not run. The second explicitly names unavailable evidence and no verified cause.

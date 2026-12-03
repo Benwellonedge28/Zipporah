@@ -1,15 +1,17 @@
 # Ordered observed trace
 
-**ZIP-DEBUGGING-EXECUTION-TRACE-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-EXECUTION-TRACE-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/execution_trace.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Capture sequence, scoped source/process identity and typed events. Respect resource bounds and mark truncation explicitly.
+Collect bounded typed events and observed sequence bound to the owned session, attempt, target process and exact candidate. Track trace coverage, adapter edition and missing segments. Preserve event order within the declared observation domain.
+
+## Behavior and failure handling
+
+Classify overflow and gaps explicitly, and never fill missing history by inference. Use the admitted byte, item and time budget, redacting sensitive content before retaining or exporting. Summaries reference exact evidence, and neither events nor output text authorize new commands.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-EXECUTION-TRACE-T01.** Snapshot missing events cannot be treated as complete history.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-EXECUTION-TRACE-T01.** Remove one event and exhaust the capture budget. Verify the trace is incomplete and cannot prove ordered absence or complete execution.

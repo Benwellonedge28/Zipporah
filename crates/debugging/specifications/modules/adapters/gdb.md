@@ -1,15 +1,17 @@
 # Qualified GDB adapter
 
-**ZIP-DEBUGGING-ADAPTERS-GDB-001 · v1.0 · Owner:** Debugging maintainers. **Maturity:** D3 file contract draft.
+**ZIP-DEBUGGING-ADAPTERS-GDB-001 · v1.1 · Owner:** Debugging maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/debugging/src/adapters/gdb.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Pin executable/version and approved target; prefer controlled structured interface and enforce session containment. No unreviewed scripts.
+Use the exact pinned enrolled executable and debugger edition, authorized target identity, ABI and approved capability set. Build adapter requests from typed operations in a bounded local synthetic application session. Keep arbitrary command text and unreviewed scripts outside the interface.
+
+## Behavior and failure handling
+
+Verify ownership before requesting launch or an expressly allowed attachment. Apply the composed Terminal limits and read-only diagnostic policy where applicable. Mismatched identity or unsupported required commands block. Termination remains under the original supervisor.
 
 ## Acceptance
 
-**ZIP-DEBUGGING-ADAPTERS-GDB-T01.** Unapproved command or process ID is denied before attach.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-DEBUGGING-ADAPTERS-GDB-T01.** Submit an unknown target identity and an undeclared command in separate tests. Verify both deny before any attachment or debugger process begins.
