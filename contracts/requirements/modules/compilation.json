@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "source_revision": "3bce244e65f00e33c86e9fcf98c8adcb029667c9",
+  "source_revision": "4c5af3eab1f8c08c6ec746cd6cb70f9a45a726c0",
   "requirements": [
     {
       "id": "ZIP-COMPILATION-LIB-001",
       "planned_source": "crates/compilation/src/lib.rs",
       "contract": "crates/compilation/specifications/modules/lib.md",
       "specified_tests": [
-        "ZIP-COMPILATION-LIB-T01"
+        "ZIP-COMPILATION-LIB-T01",
+        "ZIP-COMPILATION-LIB-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -17,7 +18,8 @@
       "planned_source": "crates/compilation/src/error.rs",
       "contract": "crates/compilation/specifications/modules/error.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ERROR-T01"
+        "ZIP-COMPILATION-ERROR-T01",
+        "ZIP-COMPILATION-ERROR-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -27,7 +29,8 @@
       "planned_source": "crates/compilation/src/compiler.rs",
       "contract": "crates/compilation/specifications/modules/compiler.md",
       "specified_tests": [
-        "ZIP-COMPILATION-COMPILER-T01"
+        "ZIP-COMPILATION-COMPILER-T01",
+        "ZIP-COMPILATION-COMPILER-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -37,7 +40,8 @@
       "planned_source": "crates/compilation/src/toolchain.rs",
       "contract": "crates/compilation/specifications/modules/toolchain.md",
       "specified_tests": [
-        "ZIP-COMPILATION-TOOLCHAIN-T01"
+        "ZIP-COMPILATION-TOOLCHAIN-T01",
+        "ZIP-COMPILATION-TOOLCHAIN-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -57,7 +61,8 @@
       "planned_source": "crates/compilation/src/target.rs",
       "contract": "crates/compilation/specifications/modules/target.md",
       "specified_tests": [
-        "ZIP-COMPILATION-TARGET-T01"
+        "ZIP-COMPILATION-TARGET-T01",
+        "ZIP-COMPILATION-TARGET-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -67,7 +72,8 @@
       "planned_source": "crates/compilation/src/environment.rs",
       "contract": "crates/compilation/specifications/modules/environment.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ENVIRONMENT-T01"
+        "ZIP-COMPILATION-ENVIRONMENT-T01",
+        "ZIP-COMPILATION-ENVIRONMENT-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -77,7 +83,8 @@
       "planned_source": "crates/compilation/src/diagnostics.rs",
       "contract": "crates/compilation/specifications/modules/diagnostics.md",
       "specified_tests": [
-        "ZIP-COMPILATION-DIAGNOSTICS-T01"
+        "ZIP-COMPILATION-DIAGNOSTICS-T01",
+        "ZIP-COMPILATION-DIAGNOSTICS-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -97,7 +104,8 @@
       "planned_source": "crates/compilation/src/reproducibility.rs",
       "contract": "crates/compilation/specifications/modules/reproducibility.md",
       "specified_tests": [
-        "ZIP-COMPILATION-REPRODUCIBILITY-T01"
+        "ZIP-COMPILATION-REPRODUCIBILITY-T01",
+        "ZIP-COMPILATION-REPRODUCIBILITY-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -117,7 +125,8 @@
       "planned_source": "crates/compilation/src/dependency_resolution.rs",
       "contract": "crates/compilation/specifications/modules/dependency_resolution.md",
       "specified_tests": [
-        "ZIP-COMPILATION-DEPENDENCY-RESOLUTION-T01"
+        "ZIP-COMPILATION-DEPENDENCY-RESOLUTION-T01",
+        "ZIP-COMPILATION-DEPENDENCY-RESOLUTION-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -127,7 +136,8 @@
       "planned_source": "crates/compilation/src/adapters/mod.rs",
       "contract": "crates/compilation/specifications/modules/adapters/mod.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-MOD-T01"
+        "ZIP-COMPILATION-ADAPTERS-MOD-T01",
+        "ZIP-COMPILATION-ADAPTERS-MOD-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -137,7 +147,8 @@
       "planned_source": "crates/compilation/src/adapters/cargo.rs",
       "contract": "crates/compilation/specifications/modules/adapters/cargo.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-CARGO-T01"
+        "ZIP-COMPILATION-ADAPTERS-CARGO-T01",
+        "ZIP-COMPILATION-ADAPTERS-CARGO-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -147,7 +158,8 @@
       "planned_source": "crates/compilation/src/adapters/cmake.rs",
       "contract": "crates/compilation/specifications/modules/adapters/cmake.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-CMAKE-T01"
+        "ZIP-COMPILATION-ADAPTERS-CMAKE-T01",
+        "ZIP-COMPILATION-ADAPTERS-CMAKE-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -157,7 +169,8 @@
       "planned_source": "crates/compilation/src/adapters/make.rs",
       "contract": "crates/compilation/specifications/modules/adapters/make.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-MAKE-T01"
+        "ZIP-COMPILATION-ADAPTERS-MAKE-T01",
+        "ZIP-COMPILATION-ADAPTERS-MAKE-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -167,7 +180,8 @@
       "planned_source": "crates/compilation/src/adapters/gradle.rs",
       "contract": "crates/compilation/specifications/modules/adapters/gradle.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-GRADLE-T01"
+        "ZIP-COMPILATION-ADAPTERS-GRADLE-T01",
+        "ZIP-COMPILATION-ADAPTERS-GRADLE-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -177,7 +191,8 @@
       "planned_source": "crates/compilation/src/adapters/maven.rs",
       "contract": "crates/compilation/specifications/modules/adapters/maven.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-MAVEN-T01"
+        "ZIP-COMPILATION-ADAPTERS-MAVEN-T01",
+        "ZIP-COMPILATION-ADAPTERS-MAVEN-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -187,7 +202,8 @@
       "planned_source": "crates/compilation/src/adapters/npm.rs",
       "contract": "crates/compilation/specifications/modules/adapters/npm.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-NPM-T01"
+        "ZIP-COMPILATION-ADAPTERS-NPM-T01",
+        "ZIP-COMPILATION-ADAPTERS-NPM-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -197,7 +213,8 @@
       "planned_source": "crates/compilation/src/adapters/python.rs",
       "contract": "crates/compilation/specifications/modules/adapters/python.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-PYTHON-T01"
+        "ZIP-COMPILATION-ADAPTERS-PYTHON-T01",
+        "ZIP-COMPILATION-ADAPTERS-PYTHON-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -207,7 +224,8 @@
       "planned_source": "crates/compilation/src/adapters/go.rs",
       "contract": "crates/compilation/specifications/modules/adapters/go.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-GO-T01"
+        "ZIP-COMPILATION-ADAPTERS-GO-T01",
+        "ZIP-COMPILATION-ADAPTERS-GO-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -217,7 +235,8 @@
       "planned_source": "crates/compilation/src/adapters/danga.rs",
       "contract": "crates/compilation/specifications/modules/adapters/danga.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-DANGA-T01"
+        "ZIP-COMPILATION-ADAPTERS-DANGA-T01",
+        "ZIP-COMPILATION-ADAPTERS-DANGA-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -227,7 +246,8 @@
       "planned_source": "crates/compilation/src/adapters/generic.rs",
       "contract": "crates/compilation/specifications/modules/adapters/generic.md",
       "specified_tests": [
-        "ZIP-COMPILATION-ADAPTERS-GENERIC-T01"
+        "ZIP-COMPILATION-ADAPTERS-GENERIC-T01",
+        "ZIP-COMPILATION-ADAPTERS-GENERIC-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -237,7 +257,8 @@
       "planned_source": "crates/compilation/src/verification.rs",
       "contract": "crates/compilation/specifications/modules/verification.md",
       "specified_tests": [
-        "ZIP-COMPILATION-VERIFICATION-T01"
+        "ZIP-COMPILATION-VERIFICATION-T01",
+        "ZIP-COMPILATION-VERIFICATION-T02"
       ],
       "status": "candidate",
       "evidence": []

@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "source_revision": "3bce244e65f00e33c86e9fcf98c8adcb029667c9",
+  "source_revision": "4c5af3eab1f8c08c6ec746cd6cb70f9a45a726c0",
   "requirements": [
     {
       "id": "ZIP-DEBUGGING-LIB-001",
       "planned_source": "crates/debugging/src/lib.rs",
       "contract": "crates/debugging/specifications/modules/lib.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-LIB-T01"
+        "ZIP-DEBUGGING-LIB-T01",
+        "ZIP-DEBUGGING-LIB-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -17,7 +18,8 @@
       "planned_source": "crates/debugging/src/error.rs",
       "contract": "crates/debugging/specifications/modules/error.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-ERROR-T01"
+        "ZIP-DEBUGGING-ERROR-T01",
+        "ZIP-DEBUGGING-ERROR-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -37,7 +39,8 @@
       "planned_source": "crates/debugging/src/diagnostic.rs",
       "contract": "crates/debugging/specifications/modules/diagnostic.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-DIAGNOSTIC-T01"
+        "ZIP-DEBUGGING-DIAGNOSTIC-T01",
+        "ZIP-DEBUGGING-DIAGNOSTIC-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -57,7 +60,8 @@
       "planned_source": "crates/debugging/src/breakpoint.rs",
       "contract": "crates/debugging/specifications/modules/breakpoint.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-BREAKPOINT-T01"
+        "ZIP-DEBUGGING-BREAKPOINT-T01",
+        "ZIP-DEBUGGING-BREAKPOINT-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -67,7 +71,8 @@
       "planned_source": "crates/debugging/src/stack_trace.rs",
       "contract": "crates/debugging/specifications/modules/stack_trace.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-STACK-TRACE-T01"
+        "ZIP-DEBUGGING-STACK-TRACE-T01",
+        "ZIP-DEBUGGING-STACK-TRACE-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -77,7 +82,8 @@
       "planned_source": "crates/debugging/src/variable.rs",
       "contract": "crates/debugging/specifications/modules/variable.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-VARIABLE-T01"
+        "ZIP-DEBUGGING-VARIABLE-T01",
+        "ZIP-DEBUGGING-VARIABLE-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -87,7 +93,8 @@
       "planned_source": "crates/debugging/src/execution_trace.rs",
       "contract": "crates/debugging/specifications/modules/execution_trace.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-EXECUTION-TRACE-T01"
+        "ZIP-DEBUGGING-EXECUTION-TRACE-T01",
+        "ZIP-DEBUGGING-EXECUTION-TRACE-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -97,7 +104,8 @@
       "planned_source": "crates/debugging/src/root_cause.rs",
       "contract": "crates/debugging/specifications/modules/root_cause.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-ROOT-CAUSE-T01"
+        "ZIP-DEBUGGING-ROOT-CAUSE-T01",
+        "ZIP-DEBUGGING-ROOT-CAUSE-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -107,7 +115,8 @@
       "planned_source": "crates/debugging/src/hypothesis.rs",
       "contract": "crates/debugging/specifications/modules/hypothesis.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-HYPOTHESIS-T01"
+        "ZIP-DEBUGGING-HYPOTHESIS-T01",
+        "ZIP-DEBUGGING-HYPOTHESIS-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -117,7 +126,8 @@
       "planned_source": "crates/debugging/src/repair.rs",
       "contract": "crates/debugging/specifications/modules/repair.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-REPAIR-T01"
+        "ZIP-DEBUGGING-REPAIR-T01",
+        "ZIP-DEBUGGING-REPAIR-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -137,7 +147,8 @@
       "planned_source": "crates/debugging/src/replay.rs",
       "contract": "crates/debugging/specifications/modules/replay.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-REPLAY-T01"
+        "ZIP-DEBUGGING-REPLAY-T01",
+        "ZIP-DEBUGGING-REPLAY-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -147,7 +158,8 @@
       "planned_source": "crates/debugging/src/adapters/mod.rs",
       "contract": "crates/debugging/specifications/modules/adapters/mod.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-ADAPTERS-MOD-T01"
+        "ZIP-DEBUGGING-ADAPTERS-MOD-T01",
+        "ZIP-DEBUGGING-ADAPTERS-MOD-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -157,7 +169,8 @@
       "planned_source": "crates/debugging/src/adapters/dap.rs",
       "contract": "crates/debugging/specifications/modules/adapters/dap.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-ADAPTERS-DAP-T01"
+        "ZIP-DEBUGGING-ADAPTERS-DAP-T01",
+        "ZIP-DEBUGGING-ADAPTERS-DAP-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -167,7 +180,8 @@
       "planned_source": "crates/debugging/src/adapters/gdb.rs",
       "contract": "crates/debugging/specifications/modules/adapters/gdb.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-ADAPTERS-GDB-T01"
+        "ZIP-DEBUGGING-ADAPTERS-GDB-T01",
+        "ZIP-DEBUGGING-ADAPTERS-GDB-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -177,7 +191,8 @@
       "planned_source": "crates/debugging/src/adapters/lldb.rs",
       "contract": "crates/debugging/specifications/modules/adapters/lldb.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-ADAPTERS-LLDB-T01"
+        "ZIP-DEBUGGING-ADAPTERS-LLDB-T01",
+        "ZIP-DEBUGGING-ADAPTERS-LLDB-T02"
       ],
       "status": "candidate",
       "evidence": []
@@ -187,7 +202,8 @@
       "planned_source": "crates/debugging/src/reporting.rs",
       "contract": "crates/debugging/specifications/modules/reporting.md",
       "specified_tests": [
-        "ZIP-DEBUGGING-REPORTING-T01"
+        "ZIP-DEBUGGING-REPORTING-T01",
+        "ZIP-DEBUGGING-REPORTING-T02"
       ],
       "status": "candidate",
       "evidence": []
