@@ -1,6 +1,6 @@
 # Source analysis crate design
 
-**Contract version** 1.1 candidate. Master design §31. Planned implementation.
+**ZIP-SOURCE-ANALYSIS · v1.2 · Owner:** Source Analysis maintainers. **Maturity:** D4 candidate. Master design §31. Planned implementation.
 
 ## Responsibility and dependencies
 
@@ -43,6 +43,16 @@ Charge input bytes and elapsed time against the admitted `source_analysis.max_so
 - `InvalidSpan`
 
 Report the specific limiting field or missing capability and preserve safe status/evidence. A transient failure is retryable only at a documented idempotent boundary. Revalidate permissions before retries and reconcile uncertain effects before repeating writes.
+
+## Ownership and state
+
+Repository owns snapshot access and original bytes. The analyzer owns bounded projections. Composition owns adapter bootstrap, trusted clocks, policy and durable generation storage. Graph builders, metric calculations and textual fallback keep no durable state. An analysis generation moves from Staged to Verified after exact input and coverage checks, and from Verified to Active on the index owner's expected-revision commit. Incomplete, denied and cancelled staging cannot advance the active pointer. Reconcile a lost commit acknowledgement by original generation identity.
+
+## Formats and qualification
+
+Compare original byte offsets in half-open ranges. Resolve canonical order by scoped source identity, offsets and stable record kind, while preserving ordered syntax children. Pin adapter, grammar, analysis profile and any qualified semantic inputs. An incompatible format needs a separately staged rebuild and reviewed compatibility plan. Retain the previous readable generation until activation verifies. Native adapter acceptance, exact public DTO layouts, a canonical index value codec and schema tags remain open. Proposed call shapes are Rust-shaped pseudocode.
+
+Reference cases belong in the [acceptance fixtures](../../contracts/acceptance/source-analysis/analysis-fixtures.json). Implement parsing and identity validation before graph composition and index publication. Qualify adapters independently for each capability they advertise. Capture timings and bounded memory under a declared fixture and profile before making a performance claim. Review design maturity against the [production specification standard](../../SPECIFICATION_STANDARD.md) and [design completeness](../../DESIGN_COMPLETENESS.md).
 
 ## Source layout
 
@@ -94,7 +104,7 @@ Test invalid UTF-8, parser fallback and deterministic changed-file reindexing.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. The core parsing and index slice is a design candidate. Adapter, graph and other contracts retain their recorded maturity. Exact Rust types, codecs and native adapter qualification still require independent review.
+The entries below specify file ownership, required behavior and test cases. Every planned source file has a candidate contract and a stable acceptance mapping in the [requirements map](../../contracts/requirements/modules/source-analysis.json). Exact Rust types, codecs and native adapter qualification still require independent review.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

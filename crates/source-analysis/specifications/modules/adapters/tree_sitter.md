@@ -1,15 +1,17 @@
 # Tree-sitter grammar bridge
 
-**ZIP-SOURCE-ANALYSIS-ADAPTERS-TREE-SITTER-001 · v1.0 · Owner:** Source-analysis maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SOURCE-ANALYSIS-ADAPTERS-TREE-SITTER-001 · v1.1 · Owner:** Source-analysis maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/source-analysis/src/adapters/tree_sitter.rs`
 
-## Required implementation behavior
+## Boundary and inputs
 
-Pin grammar revision, feed bounded source and normalize actual ranges and parse error nodes without executing candidate code.
+Accept a locally enrolled grammar identified by exact digest, edition and ABI eligibility. Feed bounded pinned original source through the qualified parser port. Repository-supplied grammar and source remain untrusted data.
+
+## Behavior and failure handling
+
+Validate reported spans, node order and syntax errors through syntax_tree. Preserve recovery nodes and partial coverage. Missing, incompatible or unqualified grammar cannot produce a valid tree. Enforce cancellation and bounded execution through the composition port; unsupported interruption requires refusing that adapter for a hard deadline.
 
 ## Acceptance
 
-**ZIP-SOURCE-ANALYSIS-ADAPTERS-TREE-SITTER-T01.** Malformed grammar/source never yields a fully valid claim.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+**ZIP-SOURCE-ANALYSIS-ADAPTERS-TREE-SITTER-T01.** Supply a mismatched grammar binding and a valid grammar with malformed syntax. The first denies structural dispatch, and the latter records parse recovery without a complete validity claim.

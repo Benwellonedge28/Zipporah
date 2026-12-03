@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "contract": "Source Analysis synthetic reference cases",
+  "cases": [
+    {
+      "id": "ZIP-SA-REF-001",
+      "requirements": ["ZIP-SOURCE-ANALYSIS-PARSER-T01", "ZIP-SOURCE-ANALYSIS-ADAPTERS-GENERIC-T01"],
+      "input": {"source_hex": "7861ff6263", "query_hex": "6263", "chunk_ends": [4, 5]},
+      "expect": {"utf8_valid": false, "fallback_features": ["Text"], "matches": [[3, 5]]}
+    },
+    {
+      "id": "ZIP-SA-REF-002",
+      "requirements": ["ZIP-SOURCE-ANALYSIS-ADAPTERS-LSP-T01"],
+      "input": {"source": "x\r\na😀b", "line": 1, "current_version": 2, "stale_version": 1, "utf8_offsets": [1, 5], "utf16_offsets": [1, 3], "invalid_utf16_offset": 2},
+      "expect": {"byte_span": [4, 8], "invalid_offset": "rejected", "stale": "excluded"}
+    },
+    {
+      "id": "ZIP-SA-REF-003",
+      "requirements": ["ZIP-SOURCE-ANALYSIS-DATA-FLOW-T01"],
+      "input": {"edges": [["entry", "left"], ["entry", "right"], ["left", "join"], ["right", "join"]], "definitions": {"left": "d1", "right": "d2"}, "limited_transfers": 1},
+      "expect": {"join_definitions": ["d1", "d2"], "exhausted_status": "partial"}
+    },
+    {
+      "id": "ZIP-SA-REF-004",
+      "requirements": ["ZIP-SOURCE-ANALYSIS-DEPENDENCY-GRAPH-T01", "ZIP-SOURCE-ANALYSIS-IMPACT-ANALYSIS-T01"],
+      "input": {"resolved": [["a", "b"], ["b", "a"], ["c", "b"]], "unresolved_from": ["c"], "changed": ["b"]},
+      "expect": {"cycle": ["a", "b"], "observed_impact": ["a", "c"], "complete": false}
+    },
+    {
+      "id": "ZIP-SA-REF-005",
+      "requirements": ["ZIP-SOURCE-ANALYSIS-INCREMENTAL-T01"],
+      "input": {"base": {"def": "v1", "old": "blob", "keep": "same"}, "changes": [["old", null], ["moved", "blob"], ["def", "v2"]]},
+      "expect": {"target": {"def": "v2", "keep": "same", "moved": "blob"}, "removed": ["old"]}
+    }
+  ]
+}
