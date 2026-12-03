@@ -1,6 +1,6 @@
 # Testing crate design
 
-**Contract version** 1.1 candidate. Master design §35. Planned implementation.
+**Contract version** 1.2 candidate. Master design §35. Planned implementation.
 
 ## Responsibility and dependencies
 
@@ -23,7 +23,7 @@ Record families: TestCaseId, TestPlan, TestResult, flake history and raw report 
 
 ### Primary typed interface
 
-The following contract uses Rust-shaped signatures. Names such as `Result<T>` refer to this crate's typed error result, and adapter-specific handles remain opaque to callers.
+The following Rust-shaped pseudocode sketches the public boundary. Compile the full signatures and type definitions during implementation. `Result<T>` represents the crate's typed result and adapter handles remain opaque.
 
 - `TestPlan { candidate, suite_ids, seed, environment_digest, isolation }`
 - `TestOutcome { case_id, attempt, status, elapsed_ms, report_ref }`
@@ -73,15 +73,44 @@ crates/testing/src/
 └── reporting.rs
 ```
 
-## Implementation and acceptance
+## Integration and evidence ownership
 
-Implement value types and validation first. Wire the successful path through its typed interface and dependency ports. Add failure and cancellation handling before promoting the feature. Then verify this crate's contract with deterministic and negative fixtures.
+Discovery takes an exact candidate and qualified runner binding. [Suite composition](specifications/modules/test_suite.md) fixes case revisions, prerequisite order and mandatory reports. The caller pins a seed, runner and parser editions, target, environment, isolation and resolved budgets before admitting execution. Build-derived inputs carry the verified candidate and manifest binding from [Compilation](../compilation/DESIGN.md). A cache reuse reference alone cannot qualify a test result.
 
-Test malformed reports, skipped and timeout distinctions, and flake history.
+| Boundary | Owned input or observation | Consumer validation |
+| --- | --- | --- |
+| Discovery and suites | Case definitions, fixture requirements and complete scoped inventory | Plan rejects duplicate identities, unresolved mandatory inputs and cycles |
+| Compilation | Qualified build artifact and target provenance when used | Testing checks exact candidate, toolchain, target and manifest before materialization |
+| Execution and Terminal | Original launch intent, runner disposition and settlement | Results checks exact case and attempt identity against the owning receipts |
+| Results and reporting | Immutable case observations and redacted scoped summary | Assessment verifies the complete mandatory report and independently scoped assertions |
+| Verification | Requirement-level acceptance against the sealed candidate and plan | Testing submits scoped observations through the injected interface defined by the [dependency rules](../../specifications/0100-architecture/dependency-rules.md) |
+
+A mandatory case passes only after successful execution, required qualified assertions, a matched complete report and settled cleanup. A verified failure remains visible alongside missing or malformed report evidence. Required skip, timeout or unresolved outcome cannot satisfy an applicable mandatory gate. A qualified pass after retry preserves the earlier failure and its stability implications. Coverage, performance and defensive control observations supply their own metrics and policy-bound evidence.
+
+## Durable state, cancellation and portability
+
+Persist the attempt intent before dispatch and record results under candidate tree, case revision and attempt identity. Use the owning journal to reconcile native receipts after loss of contact. Keep settlement and runner classification separate. Fence cancelled admissions. Once dispatch is possible, request stop from Terminal and retain the original outstanding obligation until reconciled. A retry receives a fresh attempt only after original settlement and fresh checks against current policy and budget.
+
+Use versioned runner, parser and result bindings. Compatible runners or parser editions require a reviewed equivalence rule before comparison. A fixture must fit the supported target, resources, and isolation proof to be runnable. Redact report fields at the disclosure boundary. Report missing or partial observations with their exact evidence scope and limiting resource. No runtime-specific counts or timeouts override resolved policy.
+
+## Implementation order and review evidence
+
+1. Implement stable case identities, scoped discovery and plan validation.
+2. Wire fixture staging, isolation admission, Terminal execution and result reconciliation.
+3. Implement acceptance and reporting projections, then integrate qualified regression and stability evidence.
+4. Verify runner and report editions against native supported profiles before making runtime claims.
+
+| Acceptance scenario | Required evidence |
+| --- | --- |
+| Runner exits successfully with empty or malformed mandatory report | [Execution T02](specifications/modules/execution.md) and [Error T01](specifications/modules/error.md), runner receipt, report disposition and blocked pass gate |
+| Distinguish explicit skip from verified timeout | [Results](specifications/modules/results.md) outcome record, deterministic fixture and corresponding scoped observation for each disposition |
+| Retry an observed failure successfully and replay a receipt | [Results T01](specifications/modules/results.md) and [Flaky detection T02](specifications/modules/flaky_detection.md), both attempt identities, one counted receipt per attempt and separately evaluated stability |
+
+D5 remains pending on compiled runner interfaces and report codecs, supported-profile qualification, mapped test evidence and independent review. Sample and resource criteria for performance measurement require approved measured fixtures.
 
 ## Planned source-file contracts
 
-Every planned source file has a candidate contract with stable acceptance mapping in the [requirements map](../../contracts/requirements/modules/testing.json). Runner qualification, report codecs, compiled ports and independent review remain open.
+Every planned source file has a candidate contract with an existing acceptance mapping in the [requirements map](../../contracts/requirements/modules/testing.json). Runner qualification, report codecs, compiled ports and independent review remain open. The map still needs 19 additional acceptance IDs defined in the module contracts.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

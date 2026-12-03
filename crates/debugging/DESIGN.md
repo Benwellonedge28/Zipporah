@@ -1,6 +1,6 @@
 # Debugging crate design
 
-**Contract version** 1.1 candidate. Master design §36. Planned implementation.
+**Contract version** 1.2 candidate. Master design §36. Planned implementation.
 
 ## Responsibility and dependencies
 
@@ -23,7 +23,7 @@ Record families: FailureSignature, Reproduction, hypothesis with evidence and pa
 
 ### Primary typed interface
 
-The following contract uses Rust-shaped signatures. Names such as `Result<T>` refer to this crate's typed error result, and adapter-specific handles remain opaque to callers.
+The following Rust-shaped pseudocode sketches the public boundary. Compile the full signatures and type definitions during implementation. `Result<T>` represents the crate's typed result and adapter handles remain opaque.
 
 - `Reproduction { source_revision, toolchain_digest, input_refs, failure_signature, attempts }`
 - `Hypothesis { evidence_refs, falsification_check }`
@@ -70,15 +70,45 @@ crates/debugging/src/
 └── reporting.rs
 ```
 
-## Implementation and acceptance
+## Integration and evidence ownership
 
-Implement value types and validation first. Wire the successful path through its typed interface and dependency ports. Add failure and cancellation handling before promoting the feature. Then verify this crate's contract with deterministic and negative fixtures.
+The composed caller supplies a qualified redacted failure envelope for an owned local synthetic application fixture. Bind it to a sealed candidate, exact failure signature, current session scope and requested comparison. [Dependency rules](../../specifications/0100-architecture/dependency-rules.md) permit work with evidence from Compilation or Testing through the composed Verification interface. There is no direct crate dependency on those producers.
 
-Test nonreproducible failure, dependency outage and redaction.
+| Boundary | Owned input or observation | Consumer validation |
+| --- | --- | --- |
+| Terminal and the enrolled debugger | Owned process, stop event, terminal and cleanup observations | Session validates authority, target, adapter and current event generation |
+| Source Analysis and diagnostic normalization | Scoped source mapping and versioned failure signature | Reproduction checks exact candidate, comparable inputs and signature completeness |
+| Hypothesis and cause assessment | Pinned prediction, discriminating observations and alternatives | Reporting preserves evidence scope and conflicts |
+| Engineering composition | Immutable proposed patch and eventual reviewed candidate | Repair proposes a scope-bound patch and review checks exact candidate and preimages |
+| Verification composition | Qualified baseline, candidate and mandatory regression evidence | Repair validation checks candidate, comparison policy, fixture and required case revisions |
+
+A comparable completed run without the original failure is NotReproduced. Missing dependencies, mismatched input, partial observation or an unavailable adapter is Inconclusive. A demonstrated mechanism requires qualified controlled evidence that addresses the declared alternatives. Repair validation needs a qualified baseline reproduction and matching candidate and regression evidence to support resolution. [Reporting](specifications/modules/reporting.md) retains these claims and cleanup obligations independently.
+
+## Durable state, cancellation and portability
+
+[Session](specifications/modules/session.md) journals each attempt identity and charge under one revision check. Resolve the attempt cap and deadline using the existing [budget keys](../../contracts/resources/budget-keys.json). Fence new claims on expiry, cancellation or revocation. Once a target effect may have occurred, the original supervisor owns reconciliation. Treat a stopped snapshot and a closed session as distinct facts. The old snapshot cannot authorize a new inspection. Preserve safe failure evidence if redaction, comparison or collection cannot complete.
+
+Bind debugger and decoder editions, supported target ABI, source mapping, and observation format to the plan. A changed edition requires compatible qualified evidence or a fresh authorized comparison. Redact structured and fallback fields before model, audit or human disclosure. Keep immutable evidence and versioned report projections readable only under their own authorization. Benchmarks for capture and report costs require measured supported fixtures.
+
+## Implementation order and review evidence
+
+1. Implement scoped diagnostic and session records, authority fences and resource accounting.
+2. Wire supervised local reproduction, bounded typed observations and original-intent settlement.
+3. Implement hypothesis and cause evidence assessment, then proposal and exact-candidate validation through the owning ports.
+4. Verify supported adapter profiles, redaction and offline behavior before claiming runtime readiness.
+
+| Acceptance scenario | Required evidence |
+| --- | --- |
+| Compare a reproduced failure, a complete comparable run without the failure and a dependency outage | [Reproduction T01](specifications/modules/reproduction.md), immutable attempts and three distinct scoped dispositions |
+| Supply an incomplete diagnostic and a synthetic canary | [Diagnostic T01 and T02](specifications/modules/diagnostic.md), explicit unknown or blocked evidence and no canary disclosure |
+| Lose an acknowledgement and expire the session with an unsettled attempt | [Session T01](specifications/modules/session.md), original obligation, zero new launches and verified supervised settlement before reuse |
+| Supply a candidate pass without reproduced baseline or with failed mandatory regression | [Validation T01](specifications/modules/validation.md), reported qualification limits and no supported resolution |
+
+D5 remains pending on compiled evidence and session interfaces, native adapter qualification, mapped fixture results and independent review.
 
 ## Planned source-file contracts
 
-Every planned source file has a candidate contract with stable acceptance mapping in the [requirements map](../../contracts/requirements/modules/debugging.json). Debugger adapters, compiled ports, native observation and independent review remain open.
+Every planned source file has a candidate contract with an existing acceptance mapping in the [requirements map](../../contracts/requirements/modules/debugging.json). Debugger adapters, compiled ports, native observation and independent review remain open. The map still needs 16 additional acceptance IDs defined in the module contracts.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
