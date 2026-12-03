@@ -1,6 +1,6 @@
 # Pinned toolchain resolution
 
-**ZIP-COMPILATION-TOOLCHAIN-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-TOOLCHAIN-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/toolchain.rs`
 
@@ -12,6 +12,18 @@ Resolve enrolled executable and supporting component identities from exact diges
 
 Verify the actual enrolled toolchain through the execution boundary. A missing compiler reports unavailable. Downloading or replacing components requires independent authorization and new review. Toolchain change invalidates relevant build or diagnostic evidence.
 
+## Component resolution record
+
+Key an immutable resolution by the enrolled source, manifest and rule editions. Each component entry identifies its role, expected byte digest, version observation and qualified availability for the plan. Resolve only approved component locations. Report Missing for absent required bytes, Integrity conflict for a mismatched digest, and Unsupported for a verified component outside the requested role or capability. Preserve all affected roles in stable manifest order.
+
+Seal the component set only when all mandatory roles qualify. [Compiler dispatch](compiler.md) revalidates the actual opened executable binding through Terminal. [Target validation](target.md) consumes the capability evidence for the sealed set. A change to any participating component creates a different identity even if display versions match. Failed or cancelled bounded inspection yields partial evidence without a usable toolchain reference.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for component integrity, ABI capability evidence and revalidation across enrolled toolchains and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-COMPILATION-TOOLCHAIN-T01.** Replace compiler bytes while keeping the visible version unchanged. Verify the old plan cannot dispatch or reuse cache. Remove one required component and verify no implicit install.
+
+**ZIP-COMPILATION-TOOLCHAIN-T02.** Replace the linker alone with a synthetic same-version binary and verify previously sealed compiler and linker evidence cannot qualify the changed component set.

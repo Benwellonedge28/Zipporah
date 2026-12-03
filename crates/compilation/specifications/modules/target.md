@@ -1,6 +1,6 @@
 # Target capability validation
 
-**ZIP-COMPILATION-TARGET-001 · v1.1 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-COMPILATION-TARGET-001 · v1.2 · Owner:** Compilation maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/compilation/src/target.rs`
 
@@ -12,6 +12,18 @@ Represent normalized target identity, ABI, enabled features and required output 
 
 Changing target invalidates prior plan, resource estimate, evidence applicability and cache key. Do not silently substitute the host platform or drop features. Require a qualified cross-target stage or explicit unsupported result. Record what was actually built rather than inferring target from file names.
 
+## Capability and artifact binding
+
+Normalize the declared target, ABI, required feature set and output kinds using the pinned adapter rules. Sort set-valued features canonically and reject unknown features, incompatible combinations and ambiguous aliases. Preserve host identity separately. Compare requested capabilities against the observed [toolchain](toolchain.md) component set and distinguish supported native, supported cross-target, unsupported and unavailable evidence. Unavailable evidence blocks dispatch pending qualified observations.
+
+Carry the normalized identity and rule edition into [build](build.md) planning and cache identity. Pass the required output profile to [artifacts](artifacts.md). Qualification uses adapter-defined observed artifact metadata or a qualified build receipt as required by the output rule. The host and filename extension alone cannot establish the target of the produced artifact.
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for canonical target rules and observed artifact metadata for supported targets and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-COMPILATION-TARGET-T01.** Change the target in a previously accepted plan. Verify recalculated admission and a different cache identity. Submit unsupported ABI and confirm no launch.
+
+**ZIP-COMPILATION-TARGET-T02.** Provide a qualified cross-target plan with an artifact carrying host ABI metadata. Verify the original plan is supported and the artifact still fails target qualification.

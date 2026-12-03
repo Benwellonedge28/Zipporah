@@ -1,6 +1,6 @@
 # Coverage measurement boundary
 
-**ZIP-TESTING-COVERAGE-001 · v1.1 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
+**ZIP-TESTING-COVERAGE-001 · v1.2 · Owner:** Testing maintainers. **Maturity:** D4 candidate for the scope below.
 
 **Planned source:** `crates/testing/src/coverage.rs`
 
@@ -12,6 +12,18 @@ Bind measurements to qualified instrumenter, exact candidate, target profile, ex
 
 Report incomplete when required reports, shards or mappings are unavailable. Combine compatible shard observations by stable unit identity without double counting. Coverage is an evidence dimension with separate acceptance thresholds and cannot replace correctness or security results.
 
+## Unit universe and aggregation
+
+Pin the instrumenter and mapping editions, metric unit kind, exact tree and binary, suite revision, required shard IDs and the qualified unit universe. Map each reported unit to the canonical identity in that universe. Merge compatible shard observations by set union for hit identities. Exact repeated receipts are idempotent. Conflicting data under one shard identity or an unmapped unit blocks completeness.
+
+Report covered and total counts with the named unit, coverage status and missing shard identifiers. An absent denominator or zero eligible units yields an unavailable ratio. A partial measurement may retain provisional counts with explicit scope. Apply any reviewed threshold only to complete comparable measurements. Preserve the correctness gate independently in [results](results.md).
+
+## Review evidence pending
+
+Before D5, the owning maintainers need implementation fixtures for instrumenter mapping and merge conformance across supported target profiles and independent review against a pinned revision. See [Specification validation](../../../../DOCUMENTATION_VALIDATION.md).
+
 ## Acceptance
 
 **ZIP-TESTING-COVERAGE-T01.** Report a run with a missing shard and duplicated unit in the visible shard. Verify observed units are counted once and completeness remains partial.
+
+**ZIP-TESTING-COVERAGE-T02.** Supply duplicate hits spanning two shards, then repeat with an incompatible mapping edition or empty eligible universe. Verify union counts for the first input and no qualifying ratio in the latter cases.
