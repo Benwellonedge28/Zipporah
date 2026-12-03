@@ -9,6 +9,8 @@ Resolve manifest and toolchain, build in approved sandbox with structured args, 
 First-party dependencies: [foundation](../foundation/DESIGN.md), [terminal](../terminal/DESIGN.md), [resources](../resources/DESIGN.md), [repository](../repository/DESIGN.md)
 
 - [Compilation](../../specifications/1800-compilation/compilation.md)
+- [Implementation interfaces](specifications/implementation-interfaces.md)
+- [Cross-module conformance](specifications/cross-module-conformance.md)
 
 ## API and data
 

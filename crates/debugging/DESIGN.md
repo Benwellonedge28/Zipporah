@@ -9,6 +9,8 @@ Group normalized diagnostics, reproduce in same toolchain and snapshot, vary one
 First-party dependencies: [foundation](../foundation/DESIGN.md), [terminal](../terminal/DESIGN.md), [source-analysis](../source-analysis/DESIGN.md), [verification](../verification/DESIGN.md)
 
 - [Debugging](../../specifications/2000-debugging/debugging.md)
+- [Implementation interfaces](specifications/implementation-interfaces.md)
+- [Cross-module conformance](specifications/cross-module-conformance.md)
 
 ## API and data
 
