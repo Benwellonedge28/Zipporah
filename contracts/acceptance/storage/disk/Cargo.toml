@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+[workspace.lints.rust]
+unsafe_code = "forbid"
+[package]
+name = "storage-rehearsal"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[lints]
+workspace = true
+[[bin]]
+name = "storage-rehearsal"
+path = "main.rs"
+[dependencies]
+redb = { version = "=5.0.1", default-features = false, features = ["std"] }

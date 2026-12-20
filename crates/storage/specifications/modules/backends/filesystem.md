@@ -20,4 +20,6 @@ Inject a corrupt winner between staging and promotion. Expect Corrupt, preserve 
 
 The [offline model](../../../../../contracts/acceptance/storage/model.rs) exercises `fix_002_duplicate` as a partial example. Run the full acceptance case against the owning implementation before claiming conformance.
 
+See the [disk test procedure](../../../../../contracts/acceptance/storage/disk/README.md) for the process interruption cases, exact observations and limits of the single-object fixture.
+
 Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
