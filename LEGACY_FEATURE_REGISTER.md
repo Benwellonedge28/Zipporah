@@ -14,6 +14,14 @@ The [inventory](contracts/legacy/inventory.json) records each file in the pinned
 
 The static map can cover one capability in a file while additional behaviors in that file remain open. A path absent from the map has inventory evidence only. Before closing the audit, record a reviewed disposition for every independent capability and a coverage decision for each source and design file. Check deployment wiring and runtime dependencies before upgrading a finding to Executed.
 
+## File coverage at f085e513
+
+The current map associates 196 inventory paths with candidate static findings. The [file boundaries](contracts/legacy/file-boundaries.json) identify another 45 directory markers and four empty Python package initializers. Each of those 49 blobs contains only comments and blank lines. Preserve their paths for layout and import compatibility review. No executable capability was attributed to them.
+
+Check that the two path sets are disjoint and cover the exact inventory. Verify marker and initializer content against the recorded blob before reusing a boundary decision. Any executable content reopens that path. For a static Python finding, a named call records syntax only. Its actual target, reachability, successful effect and surrounding behavior still need review.
+
+The legacy router can fall back from a local preference, the placeholder policy permits unknown names, and registry writes can overwrite existing entries. Enforce offline admission, deny unknown policy and require revision checks in successor fixtures. Treat the legacy license as a separate unresolved distribution decision.
+
 ## Review and use
 
 1. Match every source path, blob and revision to the inventory. Use the exact path even if two legacy files have the same basename.
