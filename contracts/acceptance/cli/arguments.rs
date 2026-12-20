@@ -124,6 +124,7 @@ pub fn parse<'a>(args: &[&'a str], budget: usize) -> Result<Invocation<'a>, Usag
                     "--revision" => once(&mut revision, v)?,
                     "--path" => once(&mut path, v)?,
                     "--file" => once(&mut file, v)?,
+                    "--scope" if v.trim().is_empty() => return Err(Invalid),
                     "--scope" => once(&mut scope, v)?,
                     _ => once(&mut output, v)?,
                 }

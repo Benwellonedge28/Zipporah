@@ -1,6 +1,6 @@
 # Strict CLI parsing
 
-**ZIP-CLI-ARGUMENTS-001 · v1.1 · Owner:** Cli maintainers. **Maturity:** D3 file contract draft.
+**ZIP-CLI-ARGUMENTS-001 · v1.1 · Owner:** Cli maintainers. **Maturity:** D4 candidate for the offline CLI adapter. Service integration and independent review remain open.
 
 **Planned source:** `applications/cli/src/arguments.rs`
 
@@ -18,6 +18,12 @@ Use the [compilable grammar](../../../../contracts/acceptance/cli/arguments.rs) 
 
 Keep repository `--revision` as an opaque selector so a commit ID never passes through the numeric record parser. Resolve the selector in the repository gateway before any read. Reject an extra family-specific option, repeated singleton or a missing required value. Preserve a path with spaces as one operand. An invalid argument yields exit 2 and no connection. Validate IDs, scope, expected revision applicability and current grant against the typed gateway before dispatch.
 
+## Typed adapter contract
+
+Use `parse(args, budget) -> Result<Invocation, Usage>` from the [gateway contract](../../specifications/gateway.md). The budget includes one byte per token separator. Reject whitespace-only scopes before handing control to the gateway. Unknown scope identifiers remain an authorization decision. Preserve all u64 values including zero until the service applies revision semantics.
+
+The shared contract defines lifetimes, admission, identity, exit mapping and cleanup. The [adapter test](../../../../contracts/acceptance/cli/adapters.rs) named `adapters::arguments` runs through invoke with a synthetic port. Run the gateway suite from the repository root as described in the shared contract. Keep the service checks below as integration requirements.
+
 ## Acceptance
 
 **ZIP-CLI-ARGUMENTS-T01.** Invalid scope and malformed numeric argument have deterministic usage diagnostics.
@@ -25,5 +31,3 @@ Keep repository `--revision` as an opaque selector so a commit ID never passes t
 Check 0 and 18446744073709551615, then reject the successor, duplicate flags with equal values and a missing value. Verify zero gateway calls.
 
 The [offline model](../../../../contracts/acceptance/cli/model.rs) exercises `arguments` as a partial example. Run the full acceptance case against the owning implementation before claiming conformance.
-
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.

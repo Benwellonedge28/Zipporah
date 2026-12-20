@@ -192,11 +192,11 @@ pub fn invoke(
     gateway: &mut dyn Gateway,
     streams: Streams<'_>,
 ) -> u8 {
+    let json = args.contains(&"--json");
     let result = prepare(args, budget, workspace, id).and_then(|request| {
         gateway.connect()?;
         gateway.submit(request)
     });
-    let json = args.contains(&"--json");
     let dst = if !json && result.is_err() {
         streams.err
     } else {
@@ -384,3 +384,6 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod adapters;
