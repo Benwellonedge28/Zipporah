@@ -1,12 +1,13 @@
 #!/bin/sh
-# Run from this directory with the downloaded crate path as argument.
+# Arguments are the UUID and stats_alloc crate archives.
 set -eu
+[ "$#" -eq 2 ] || { echo "usage: sh check.sh uuid.crate stats.crate" >&2; exit 2; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 printf '%s  %s\n' 3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64 "$1" | sha256sum -c -
 tar -xzf "$1" -C "$tmp"
 rustc -V
-rustfmt --edition 2021 --check consumer.rs races.rs reference/lib.rs
+rustfmt --edition 2021 --check consumer.rs races.rs boundary.rs allocation.rs reference/lib.rs
 rustc --edition 2021 --crate-name uuid --crate-type lib "$tmp/uuid-1.29.3/src/lib.rs" -o "$tmp/libuuid.rlib"
 compile() {
  rustc --edition 2021 -L "$tmp" --extern uuid="$tmp/libuuid.rlib" "$@"
@@ -15,7 +16,7 @@ compile --crate-name foundation --crate-type lib -Dwarnings reference/lib.rs -o 
 downstream(){
  compile --extern foundation="$tmp/libfoundation.rlib" "$@"
 }
-for case in consumer races; do
+for case in consumer races boundary; do
  downstream -Dwarnings --test "$case.rs" -o "$tmp/$case"
  timeout 30 "$tmp/$case" --test-threads=1
 done
@@ -34,3 +35,47 @@ negative bounds E0451 'use foundation::validation::constraints::U64Range;fn bad(
 negative units E0308 'use foundation::types::quantity::Quantity;struct Bytes;struct Tokens;fn bad(){let _=Quantity::<Bytes>::new(1).checked_add(Quantity::<Tokens>::new(2));}'
 negative lifetime E0515 'use foundation::{identity::namespace,prelude::Limit,contracts::component::ComponentDescriptor,types::version::Version};fn bad()->ComponentDescriptor<'"'"'static>{let n=namespace::parse("a",Limit::inclusive(1)).unwrap();ComponentDescriptor{id:&n,version:Version::parse("1.0.0").unwrap(),capabilities:&[]}}'
 negative unsafe 'usage of an `unsafe` block' 'fn bad(){unsafe{}}'
+
+# Counters run in a standalone process so unrelated test threads cannot charge them.
+printf '%s  %s\n' 5c0e04424e733e69714ca1bbb9204c1a57f09f5493439520f9f68c132ad25eec "$2" | sha256sum -c -
+tar -xzf "$2" -C "$tmp"
+rustc --edition 2015 --crate-name stats_alloc --crate-type lib "$tmp/stats_alloc-0.1.10/src/lib.rs" -o "$tmp/libstats_alloc.rlib"
+downstream -Dwarnings --extern stats_alloc="$tmp/libstats_alloc.rlib" allocation.rs -o "$tmp/allocation"
+timeout 30 "$tmp/allocation"
+
+# The negative member has no local forbid attribute. The workspace must supply it.
+cargo -V
+mkdir -p "$tmp/lints/member/src"
+cd "$tmp/lints"
+cat >Cargo.toml <<'TOML'
+[workspace]
+resolver = "2"
+members = ["member"]
+[workspace.lints.rust]
+unsafe_code = "forbid"
+TOML
+cat >member/Cargo.toml <<'TOML'
+[package]
+name = "lint-consumer"
+version = "0.0.0"
+edition = "2021"
+[lints]
+workspace = true
+TOML
+export CARGO_HOME="$tmp/cargo"
+export RUSTFLAGS="-L dependency=$tmp --extern foundation=$tmp/libfoundation.rlib"
+cat >member/src/lib.rs <<'RS'
+pub use foundation::{cancellation,contracts,error,identity,limits,prelude,provenance,result,types,validation};
+pub use foundation::prelude::{Digest,FoundationError,Identifier,IdKind,Limit,Result,Usage};
+pub use foundation::types::{bounded,digest,duration,quantity,timestamp,version};
+pub use foundation::identity::{generation,identifier,namespace};
+pub use foundation::contracts::{capability,compatibility,component,lifecycle};
+pub use foundation::validation::{constraints,invariant};
+RS
+cargo generate-lockfile --offline
+cargo check --frozen
+echo 'pub fn rejected() { unsafe {} }' >>member/src/lib.rs
+if cargo check --frozen 2>"$tmp/lint.err"; then exit 1; fi
+grep -F 'usage of an `unsafe` block' "$tmp/lint.err"
+grep -F -- '-F unsafe-code' "$tmp/lint.err"
+echo 'FND-ROOT-T01 inherited forbid verified'

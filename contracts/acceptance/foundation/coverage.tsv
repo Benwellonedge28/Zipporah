@@ -1,0 +1,40 @@
+FND-ROOT-T01	unsafe	FND-ROOT-T01
+FND-RESULT-T01	error_and_result
+FND-PRE-T01	token	uuid	FND-ROOT-T01
+FND-IDENT-T01	fields	FND-ROOT-T01
+FND-NS-T01	namespace_and_budget
+FND-GEN-T01	generation
+FND-TYP-T01	quantities	FND-ROOT-T01
+FND-TIME-T01	time	utc
+FND-DUR-T01	quantities	duration
+FND-VER-T01	versions
+FND-QTY-T01	quantities	units
+FND-BND-T01	namespace_and_budget	FND-BND-T01
+FND-PORTS-T01	capabilities	FND-ROOT-T01
+FND-CMP-T01	capabilities	lifetime
+FND-CAP-T01	capabilities
+FND-LIF-T01	capabilities
+FND-COMP-T01	versions	adapter
+FND-VAL-T01	bounds	validation	FND-ROOT-T01
+FND-RNG-T01	validation
+FND-INV-T01	error_and_result
+FND-PROV-T01	provenance	records
+FND-ERR-T01	error_and_result
+FND-ERR-T02	error_and_result
+FND-ERR-T03	error_and_result
+FND-ID-T01	identifiers
+FND-ID-T02	identifiers
+FND-ID-T03	identifiers
+FND-ID-T04	identifiers	corpus
+FND-DIG-T01	digest
+FND-DIG-T02	digest
+FND-DIG-T03	digest
+FND-DIG-T04	digest	FND-DIG-T04
+FND-LIM-T01	limits
+FND-LIM-T02	limits
+FND-LIM-T03	limits
+FND-CAN-T01	can_01
+FND-CAN-T02	can_02
+FND-CAN-T03	can_03
+FND-CAN-T04	can_04
+FND-CAN-T05	can_05
