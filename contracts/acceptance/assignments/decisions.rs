@@ -1,11 +1,13 @@
 //! Executable contracts for pure assignment decisions. No storage or authority is acquired here.
 #![forbid(unsafe_code)]
+pub mod boundaries;
 use foundation::prelude::{Digest, IdKind, Identifier};
 use std::num::NonZeroU64;
 // Only the variants needed by these examples are reproduced from the owner.
 #[derive(Debug, PartialEq, Eq)]
 pub enum AssignmentError {
     InvalidSpec,
+    ScopeDenied,
     RevisionConflict,
     LeaseLost,
     CorruptCheckpoint,
