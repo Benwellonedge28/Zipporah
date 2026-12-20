@@ -43,6 +43,42 @@ rustc --edition 2015 --crate-name stats_alloc --crate-type lib "$tmp/stats_alloc
 downstream -Dwarnings --extern stats_alloc="$tmp/libstats_alloc.rlib" allocation.rs -o "$tmp/allocation"
 timeout 30 "$tmp/allocation"
 
+mkdir -p "$tmp/vendor" "$tmp/cargo"
+mv "$tmp"/uuid-1.29.3 "$tmp"/stats_alloc-0.1.10 "$tmp/vendor/"
+export CARGO_HOME="$tmp/cargo" CARGO_TARGET_DIR="$tmp/target"
+cat >"$CARGO_HOME/config.toml" <<CONFIG
+[source.crates-io]
+replace-with = "local"
+[source.local]
+directory = "$tmp/vendor"
+CONFIG
+for package in "$tmp"/vendor/*; do
+ case "$package" in
+ */uuid-*) checksum=3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64 ;;
+ */stats_alloc-*) checksum=5c0e04424e733e69714ca1bbb9204c1a57f09f5493439520f9f68c132ad25eec ;;
+ esac
+ printf '{"files":{},"package":"%s"}\n' "$checksum" > "$package/.cargo-checksum.json"
+done
+
+timeout 60 cargo test --frozen --tests -- --test-threads=1
+cargo tree --frozen -e features
+cargo metadata --frozen --format-version 1 > "$tmp/graph.json"
+python3 - "$tmp/graph.json" <<'PYGRAPH'
+import json,sys
+with open(sys.argv[1]) as source:
+    graph=json.load(source)
+packages={p['id']: p['name'] for p in graph['packages']}
+assert sorted(packages.values())==['foundation','stats_alloc','uuid']
+for node in graph['resolve']['nodes']:
+    assert not node['features']
+    if packages[node['id']]=='foundation':
+        assert {(d['name'],k['kind']) for d in node['deps'] for k in d['dep_kinds']}=={('uuid',None),('stats_alloc','dev')}
+    else:
+        assert not node['deps']
+print('Resolved graph verified with no enabled features')
+PYGRAPH
+unset CARGO_TARGET_DIR
+
 # The negative member has no local forbid attribute. The workspace must supply it.
 cargo -V
 mkdir -p "$tmp/lints/member/src"
