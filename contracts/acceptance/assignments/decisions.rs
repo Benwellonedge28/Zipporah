@@ -477,3 +477,85 @@ mod tests {
         assert_eq!(reached(&["check"], &[g, g], 2, plan), Err(InvalidSpec))
     }
 }
+pub mod intake;
+#[cfg(test)]
+fn sha(data: &[u8]) -> Digest {
+    use std::{
+        io::Write,
+        process::{Command, Stdio},
+    };
+    let mut p = Command::new("sha256sum")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    p.stdin.take().unwrap().write_all(data).unwrap();
+    let output = p.wait_with_output().unwrap();
+    assert!(output.status.success());
+    let s = std::str::from_utf8(&output.stdout).unwrap();
+    Digest::from_sha256(std::array::from_fn(|i| {
+        u8::from_str_radix(&s[i * 2..i * 2 + 2], 16).unwrap()
+    }))
+}
+pub mod reservations;
+pub mod prelude {
+    pub use super::{
+        boundaries::{Summary, ValidatedSpec},
+        AssignmentError, AssignmentId, Progress,
+    };
+    use super::{Digest, Identifier};
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub enum AssignmentState {
+        Submitted,
+        Validated,
+        AwaitingApproval,
+        Authorized,
+        Planned,
+        Scheduled,
+        Executing,
+        Verifying,
+        Paused,
+        Blocked,
+        Recovering,
+        Completed,
+        Failed,
+        Cancelled,
+    }
+    pub struct TransitionCommand {
+        pub id: [u8; 16],
+        pub expected_revision: u64,
+        pub action: Action,
+    }
+
+    pub enum Action {
+        Validate,
+        Authorize { grant: Digest },
+        Plan { plan: Digest },
+        Queue,
+        Start,
+        Verify,
+        Accept,
+        Pause,
+        Resume,
+        Cancel,
+        Revoke,
+        Fail { evidence: Digest },
+        RequireReconciliation { evidence: Digest },
+        FinishRecovery { evidence: Digest },
+    }
+
+    pub struct TransitionReceipt {
+        pub id: [u8; 16],
+        pub previous: AssignmentState,
+        pub current: AssignmentState,
+        pub revision: u64,
+    }
+
+    pub trait AssignmentTransitions: Send + Sync {
+        fn transition(
+            &self,
+            assignment: Identifier,
+            command: TransitionCommand,
+        ) -> Result<TransitionReceipt, AssignmentError>;
+    }
+}

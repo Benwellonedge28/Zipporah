@@ -23,6 +23,24 @@ done
 rustfmt --edition 2021 --check ../assignments/decisions.rs
 downstream -Dwarnings --test ../assignments/decisions.rs -o "$tmp/assignments"
 timeout 30 "$tmp/assignments" --test-threads=1
+downstream -Dwarnings --crate-name assignment_reference --crate-type lib ../assignments/decisions.rs -o "$tmp/libassignment_reference.rlib"
+cat > "$tmp/customer.rs" <<'RS'
+#![forbid(unsafe_code)]
+use assignment_reference::prelude::*;
+pub fn consumer(port: &dyn AssignmentTransitions, id: AssignmentId, _: &ValidatedSpec<'_>, command: TransitionCommand) -> Result<TransitionReceipt, AssignmentError> {
+    port.transition(id.identifier(), command)
+}
+fn main() {
+    let _ = TransitionCommand { id: [1;16], expected_revision: 1, action: Action::Validate };
+    assert_ne!(AssignmentState::Submitted, AssignmentState::Validated);
+}
+RS
+downstream -Dwarnings --extern assignment_reference="$tmp/libassignment_reference.rlib" "$tmp/customer.rs" -o "$tmp/customer"
+timeout 5 "$tmp/customer"
+echo 'pub fn forge(s: ValidatedSpec) { let _ = s.input; }' >> "$tmp/customer.rs"
+if downstream --extern assignment_reference="$tmp/libassignment_reference.rlib" "$tmp/customer.rs" -o "$tmp/rejected" 2>"$tmp/private.err"; then exit 1; fi
+grep -F 'error[E0616]' "$tmp/private.err"
+echo 'ZIP-ASSIGNMENTS-LIB-T01 consumer and privacy checked'
 negative(){
  printf '%s\n' '#![forbid(unsafe_code)]' "$3" >"$tmp/reject.rs"
  if downstream --crate-type lib "$tmp/reject.rs" -o "$tmp/reject.rlib" 2>"$tmp/err";then

@@ -362,6 +362,22 @@ pub fn plan_bytes(
     {
         return Err(InvalidSpec);
     }
+    // Reuse the output prefix as a removed-node bitmap before emitting any bytes.
+    let mark = out.get_mut(..nodes.len()).ok_or(BudgetUnavailable)?;
+    mark.fill(0);
+    for _ in 0..nodes.len() {
+        let i = nodes
+            .iter()
+            .enumerate()
+            .position(|(i, n)| {
+                mark[i] == 0
+                    && edges
+                        .iter()
+                        .all(|(a, b)| b != n || mark[nodes.binary_search(a).unwrap()] == 1)
+            })
+            .ok_or(InvalidSpec)?;
+        mark[i] = 1;
+    }
     let mut w = Cursor::new(out);
     let mut emit = |b: &[u8]| w.write_all(b).map_err(|_| BudgetUnavailable);
     emit(b"ZIP-ASG-PLAN-v1")?;
@@ -406,6 +422,70 @@ pub fn plan_bytes(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn competing_children() {
+        use std::sync::Mutex;
+        let parent = TaskKey {
+            assignment: assignment(),
+            node: node(1),
+        };
+        let mut ledger =
+            reservations::Ledger::<2, 2>::new(parent, scope_data(), 0, 1, 7, 1, [4, 5]).unwrap();
+        assert_eq!(
+            ledger.reserve(7, 1, node(2), digest(2), [3, 6], operation()),
+            Err(BudgetUnavailable)
+        );
+        let shared = Mutex::new(ledger);
+        let results = std::thread::scope(|s| {
+            let run = |n| {
+                shared
+                    .lock()
+                    .unwrap()
+                    .reserve(7, 1, node(n), digest(3), [4, 5], operation())
+            };
+            let a = s.spawn(move || run(2));
+            let b = s.spawn(move || run(3));
+            [a.join().unwrap(), b.join().unwrap()]
+        });
+        assert_eq!(
+            results
+                .iter()
+                .filter(|r| **r == Err(RevisionConflict))
+                .count(),
+            1
+        );
+        let r = results.into_iter().find_map(Result::ok).unwrap();
+        let mut l = shared.into_inner().unwrap();
+        assert_eq!(
+            l.reserve(7, 1, r.child, r.request, r.demand, operation()),
+            Ok(r)
+        );
+        assert_eq!(
+            l.reserve(7, 2, r.child, digest(8), r.demand, operation()),
+            Err(RevisionConflict)
+        );
+        assert_eq!(
+            l.reserve(7, 2, node(4), digest(4), [1, 0], operation()),
+            Err(BudgetUnavailable)
+        );
+        assert_eq!(l.settle(6, 2, r.child, node(1).0), Err(LeaseLost));
+        l.settle(7, 2, r.child, node(1).0).unwrap();
+        l.settle(7, 2, r.child, node(1).0).unwrap();
+        assert_eq!(
+            l.reserve(7, 3, node(4), digest(4), [5, 5], operation()),
+            Err(BudgetUnavailable)
+        );
+        let next = l
+            .reserve(7, 3, node(4), digest(4), [4, 5], operation())
+            .unwrap();
+        assert_eq!(next.checkpoint, None);
+        assert_eq!(
+            l.reserve(7, 1, r.child, r.request, r.demand, operation())
+                .unwrap()
+                .checkpoint,
+            Some(node(1).0)
+        );
+    }
     use super::*;
     const UUID: &str = "f085e513-c740-416b-d33d-26758ead6d0c";
     fn id(kind: IdKind) -> Identifier {
@@ -698,8 +778,14 @@ mod tests {
         let n = plan_bytes(&draft, &mut [c, b, a], &mut [(b, c), (a, c)], &mut second).unwrap();
         assert_eq!(len, n);
         assert_eq!(first, second);
+        assert_eq!(sha(&first[..len]), sha(&second[..n]));
+        assert_eq!(
+            plan_bytes(&draft, &mut [a, b, c], &mut [(a, b), (b, a)], &mut [0; 512]),
+            Err(InvalidSpec)
+        );
         plan_bytes(&draft, &mut [a, b, c], &mut [(a, b), (b, c)], &mut second).unwrap();
         assert_ne!(first, second);
+        assert_ne!(sha(&first[..len]), sha(&second[..n]));
         assert_eq!(
             plan_bytes(&draft, &mut [a, b], &mut [(a, b)], &mut [0; 8]),
             Err(BudgetUnavailable)
