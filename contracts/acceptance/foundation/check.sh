@@ -20,6 +20,9 @@ for case in consumer races boundary; do
  downstream -Dwarnings --test "$case.rs" -o "$tmp/$case"
  timeout 30 "$tmp/$case" --test-threads=1
 done
+rustfmt --edition 2021 --check ../assignments/decisions.rs
+downstream -Dwarnings --test ../assignments/decisions.rs -o "$tmp/assignments"
+timeout 30 "$tmp/assignments" --test-threads=1
 negative(){
  printf '%s\n' '#![forbid(unsafe_code)]' "$3" >"$tmp/reject.rs"
  if downstream --crate-type lib "$tmp/reject.rs" -o "$tmp/reject.rlib" 2>"$tmp/err";then
