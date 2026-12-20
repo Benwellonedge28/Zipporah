@@ -10,6 +10,8 @@ Read a bounded amount of stdin, reject extra bytes before parsing, and route out
 
 App tests run offline with a fake gateway, compare human and JSON statuses, verify exact idempotency identity and confirm unknown outcomes remain reconcilable. Completion additionally needs per-file fixtures under the [source inventory](../../contracts/components/source-inventory.json).
 
+See the [gateway handover](specifications/gateway.md) for proposed precondition classes, typed interfaces, failure order and executable routing checks.
+
 ## Planned source-file contracts
 
 The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
