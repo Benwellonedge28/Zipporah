@@ -15,4 +15,4 @@ The operation accepts source generation, exact target version, approved migratio
 
 Check actual free space against both staging and recovery needs. Quiesce mutation and fence the writer during generation freeze and activation. Cancellation before activation keeps old selector. A crash during activation is reconciled by inspecting selector and journal, without creating a second active generation. Roll back only if the old binary/writer has a compatible generation and no irreversible post-activation effects require recovery; otherwise restore under reviewed authority.
 
-STO-MIG-T01 interrupts at each stage and verifies exactly one active generation. T02 exhausts storage before activation and checks old generation remains readable. T03 injects a bad checksum and denies activation. T04 proves downgrade refusal where the prior writer cannot read new data.
+STO-MIG-T01 interrupts at each stage and verifies exactly one active generation. STO-MIG-T02 exhausts storage before activation and checks old generation remains readable. STO-MIG-T03 injects a bad checksum and denies activation. STO-MIG-T04 proves downgrade refusal where the prior writer cannot read new data.

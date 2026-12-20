@@ -22,4 +22,4 @@ Backend capabilities declare format reader/writer ranges, key and record bounds,
 
 No backend may report a definite abort after a synchronization error unless it can prove that the operation did not commit. Return UnknownCommit and require the original identity. Commit may block only within admitted bounds and must classify interruption at its submission boundary. All external file-copy and verification work occurs outside metadata serialization. An object pin bridges the final verification and the database commit.
 
-**STO-BACK-T01–T04.** Compare competing writes, snapshot isolation, incompatible format rejection and sync ambiguity in memory and a qualified embedded adapter. Disk durability requires process and filesystem fault tests.
+Run each case in memory and against a qualified embedded adapter. STO-BACK-T01 compares competing writes. STO-BACK-T02 verifies snapshot isolation. STO-BACK-T03 checks incompatible format rejection. STO-BACK-T04 checks synchronization ambiguity. Disk durability requires process and filesystem fault tests.

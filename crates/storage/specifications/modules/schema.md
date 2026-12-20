@@ -24,4 +24,4 @@ Empty stores start with generation 0. The first sequence or record revision is 1
 
 Use `encode_key(key: &LogicalKey) -> Result<Vec<u8>, StorageError>` and `decode_key(table: TableId, bytes: &[u8]) -> Result<LogicalKey, StorageError>`. Charge the owned buffers. Opaque payloads use their owners' schemas. A format change requires an approved migration map with tagged type identifiers, canonical value codecs and any encryption metadata. Unsupported adapters and schemas remain closed to writes. Domain type tags and the selected backend's value codecs require review before D5.
 
-**STO-SCH-T01–T03.** Verify exact key vectors and ordering, stable logical backup keys and explicit denial for unsupported formats.
+STO-SCH-T01 verifies exact key vectors and ordering. STO-SCH-T02 checks stable logical backup keys. STO-SCH-T03 verifies explicit denial for unsupported formats.
