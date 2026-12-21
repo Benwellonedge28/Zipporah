@@ -1,5 +1,6 @@
 //! Closed-world Linux qualification fixture. All paths are under a new private test directory.
 #![forbid(unsafe_code)]
+mod recovery;
 use redb::{
     Database, Durability, ReadOnlyDatabase, ReadTransaction, ReadableDatabase, ReadableTable,
     TableDefinition,
@@ -259,6 +260,9 @@ fn main() -> Result<()> {
     let root = Path::new(&root);
     if let Some(at) = args.next() {
         let phase = at.to_str().ok_or("phase")?;
+        if let Some(stop) = phase.strip_prefix("journal-") {
+            return recovery::child(root, stop);
+        }
         stage_and_link(root, "staging", phase, None)?;
         point(phase, "after_promote")?;
         let db = open(root)?;
@@ -266,6 +270,7 @@ fn main() -> Result<()> {
         return Err("missed stop point".into());
     }
     fs::create_dir(root)?;
+    recovery::run(root)?;
     for at in [
         "before_promote",
         "after_promote",

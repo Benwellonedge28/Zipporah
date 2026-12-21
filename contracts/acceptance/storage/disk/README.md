@@ -18,3 +18,15 @@ The fixture uses a fixed object name for the known bytes, an integer intent fing
 The locked Linux build selects redb 5.0.1 with std and libc 0.2.192 with default and std. Both declare MIT OR Apache-2.0. Archives are from https://static.crates.io/crates/redb/redb-5.0.1.crate and https://static.crates.io/crates/libc/libc-0.2.192.crate. Cargo.lock and the script record their SHA-256 values. No other package is resolved. Both packages have build scripts. The redb script configures fuzzing and conditional macOS linking. The libc script inspects target and compiler settings. Both dependencies expose unsafe implementation or platform bindings. First-party fixture code forbids unsafe code.
 
 An exact package-name check of RustSec advisory-db revision c5d0516f42507460e57f18636b3dccc07e4344cb found no matching advisories for either name. Repeat with current advisories before adoption. Storage maintainers own backend compatibility and recovery testing. Platform maintainers must review native bindings on each supported target. Production dependency approval remains open.
+
+## Interrupted recovery across journals
+
+At base 717b302 the extended rehearsal in recovery.rs runs through the same check.sh command above. It starts with a scheduler recovery claim and eight held units. Four separate redb files represent trusted runtime observations, the resource ledger, scheduler state with outbox, and the consumer projection with marker and cursor. The parent kills a child immediately before and after each of the last three commits. It checks the exact durable prefix, runs recovery twice, injects changed content and a sequence gap, then reopens all stores and verifies final balances and counts.
+
+Before each kill scenario the test checks missing runtime storage, another attempt, stale cleanup epoch, live occupancy, missing usage settlement, stale claim and conflicting settlement receipt. Missing storage blocks startup. Inconsistent evidence cannot authorize release. The checkpoint comparisons cover the contracts in these files.
+
+- crates/resources/specifications/modules/allocation/lease.md
+- crates/scheduler/specifications/modules/persistence.md
+- crates/events/specifications/modules/deduplication.md
+
+The test fixes one consumer, stream, operation and fenced recovery owner. It assumes authenticated observations and uses a numeric token for an already verified digest. It exercises process loss on Linux. Concurrent claim changes, real adapter authentication, envelope encoding, retry policy and power loss remain untested. This is a reference fixture.
