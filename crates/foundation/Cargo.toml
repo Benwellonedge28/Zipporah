@@ -1,9 +1,3 @@
-[workspace]
-resolver = "2"
-members = ["."]
-[workspace.lints.rust]
-unsafe_code = "forbid"
-
 [package]
 name = "foundation"
 version = "0.0.0"
@@ -15,9 +9,6 @@ autobins = false
 [lints]
 workspace = true
 
-[lib]
-path = "reference/lib.rs"
-
 [dependencies]
 uuid = { version = "=1.29.3", default-features = false }
 
@@ -26,17 +17,17 @@ stats_alloc = { version = "=0.1.10", default-features = false }
 
 [[test]]
 name = "consumer"
-path = "consumer.rs"
+path = "../../contracts/acceptance/foundation/consumer.rs"
 
 [[test]]
 name = "boundary"
-path = "boundary.rs"
+path = "../../contracts/acceptance/foundation/boundary.rs"
 
 [[test]]
 name = "races"
-path = "races.rs"
+path = "../../contracts/acceptance/foundation/races.rs"
 
 [[test]]
 name = "allocation"
-path = "allocation.rs"
+path = "../../contracts/acceptance/foundation/allocation.rs"
 harness = false
