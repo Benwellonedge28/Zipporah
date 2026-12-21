@@ -40,3 +40,11 @@ A child dies on either side of the immediate retry commit. The parent checks the
 Two children wait on pipes and compete for one reservation intent under a shared advisory file lock and durable revision check. A third stale request must fail. The persisted charge stays at one because reservation precedes dispatch. This tests cooperating local processes only. Production clock attestation, multi-host coordination and external worker handoff remain open.
 
 A separate child inherits a hard and soft limit of 32 descriptors. It must reach Linux EMFILE, close one handle and open another. This tests one kernel resource limit. It provides no filesystem, network or process-tree isolation.
+
+## Distributed coordination at one owner
+
+The distributed.rs rehearsal extends base e7877f3. Run check.sh as above. It exercises selected rules in crates/distributed/specifications/modules/{task_lease,coordinator,partition,reconciliation}.md. An anonymous pipe carries a receipt. Closing the reply reader forces a broken pipe after commit. Reopen the database to replay the receipt, record a different verified observation, then reopen again to verify that conflict blocks further decisions.
+
+Two threads compete for each owner transaction. Across 64 acceptance versus fence races, either acceptance wins or the prior worker loses its lease. In 64 more races two fence requests must advance the epoch exactly once. Each race resets the synthetic row. A fence never assigns a replacement. Capacity remains held pending independent teardown evidence.
+
+This fixture assumes one trusted authority and fixed task, policy and membership. Times, connectivity flags, manifest and verified distinct result tokens are synthetic. It exercises real local persistence and pipe failure. It does not qualify remote authentication, artifact hashing, replication, network partition detection or multi-host failover.

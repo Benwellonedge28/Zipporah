@@ -1,5 +1,6 @@
 //! Closed-world Linux qualification fixture. All paths are under a new private test directory.
 #![forbid(unsafe_code)]
+mod distributed;
 mod recovery;
 mod retry;
 use redb::{
@@ -275,6 +276,7 @@ fn main() -> Result<()> {
     }
     fs::create_dir(root)?;
     recovery::run(root)?;
+    distributed::run(root)?;
     retry::run(root)?;
     for at in [
         "before_promote",
