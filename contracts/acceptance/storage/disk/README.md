@@ -4,6 +4,8 @@ This standalone Linux fixture exercises the [backend contract](../../../../crate
 
 ## Observations to require
 
+The single-operation fixture injects every nonempty proper subset of its six transaction keys in a separate committed setup transaction. Replay must reject each of the 62 states and preserve all six observed values. This models inconsistent input. It does not establish that redb produces partial writes after a crash. Checking current values against a receipt is specific to this immutable fixture. Multi-operation stores must account for subsequent revisions and receipt retention.
+
 - ZIP-STO-FIX-001 and ZIP-STORAGE-BACKENDS-REDB-T01. A child reports each requested boundary and waits. The parent kills it before promotion, after promotion, before metadata commit or after immediate commit. Reopen the private root after the child exits. Before promotion only staging may exist. After promotion the immutable object can exist without a reference. Record, link, generation, stream position, outbox and receipt must be absent until commit and present together afterward. Retry only after observing the original receipt state. An identical intent is idempotent and a conflicting one fails.
 - ZIP-STO-FIX-002 and ZIP-STORAGE-BACKENDS-FILESYSTEM-T01. Two producers synchronize after flushing independent temporary siblings. No-replace linking converges on a single target. Compare against the exact known three bytes of the fixture. Refuse to overwrite an existing damaged object.
 - STO-BACK-T01 through T03. Reject a second writer. Keep an older snapshot open through publication. Read an incompatible application schema through a read-only handle and verify that refusal leaves every database byte intact.

@@ -106,6 +106,12 @@ fn put(db: &Database, dir: &Path, intent: u64, at: &str) -> Result<bool> {
     {
         let mut table = tx.open_table(TABLE)?;
         let prior = table.get("receipt")?.map(|v| v.value());
+        // This single-operation fixture permits only empty or complete state.
+        for key in KEYS.into_iter().filter(|k| *k != "receipt") {
+            if table.get(key)?.map(|v| v.value()) != prior.map(|_| 1) {
+                return Err("inconsistent transaction".into());
+            }
+        }
         if let Some(d) = prior {
             if d != intent {
                 return Err("conflicting replay".into());
@@ -205,6 +211,48 @@ fn copy_root(src: &Path, dst: &Path) -> Result<()> {
     schema(&ro)?;
     check(&ro, dst, true)
 }
+fn partial_states(dir: &Path) -> Result<()> {
+    init(dir, 1)?;
+    promote(dir)?;
+    let db = open(dir)?;
+    let full = (1usize << KEYS.len()) - 1;
+    let mut failures = Vec::new();
+    for mask in 1..full {
+        let tx = db.begin_write()?;
+        let mut expected = Vec::new();
+        {
+            let mut table = tx.open_table(TABLE)?;
+            for (i, key) in KEYS.into_iter().enumerate() {
+                let value = if key == "receipt" { 42 } else { 1 };
+                if mask & (1 << i) != 0 {
+                    table.insert(key, value)?;
+                    expected.push(Some(value));
+                } else {
+                    table.remove(key)?;
+                    expected.push(None);
+                }
+            }
+        }
+        tx.commit()?;
+        let result = put(&db, dir, 42, "");
+        let snapshot = db.begin_read()?;
+        let observed = KEYS
+            .map(|key| read(&snapshot, key))
+            .into_iter()
+            .collect::<Result<Vec<_>>>()?;
+        if !matches!(result,Err(ref e) if e.to_string()=="inconsistent transaction")
+            || observed != expected
+        {
+            failures.push(mask);
+        }
+    }
+    assert!(failures.is_empty(), "failed masks: {failures:?}");
+    println!(
+        "{} partial transaction states rejected without metadata changes",
+        full - 1
+    );
+    Ok(())
+}
 fn main() -> Result<()> {
     let mut args = env::args_os().skip(1);
     let root = args.next().ok_or("missing root")?;
@@ -226,6 +274,7 @@ fn main() -> Result<()> {
     ] {
         crash(&root.join(at), at)?
     }
+    partial_states(&root.join("partial"))?;
     let dir = root.join("original");
     init(&dir, 1)?;
     let db = open(&dir)?;
