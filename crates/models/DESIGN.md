@@ -86,6 +86,16 @@ crates/models/src/
     └── performance.rs
 ```
 
+## Decision rules
+
+Storage owns atomic revision changes and Resources owns byte admission. Persist only Staged, Downloading, Verifying, Ready, Quarantined and Evicted as specified by model management. Discovered is transient. Staging maps to Staged or Downloading. Verified is a check inside Verifying. Commit Ready only with all checks. Draining fences new pins before Ready becomes Evicted. Removed projects Evicted. Failed either retains a recoverable stage or quarantines invalid content. A changed validator requires a fresh stage under a new generation.
+
+Each file proposes an internal stateless decision. Scalar inputs are copied from authenticated, revision-consistent observations. Counts and epochs are unsigned integers. Byte, token and millisecond quantities carry unit suffixes. Never accept caller-supplied approval flags as evidence. Missing mandatory observations deny admission. Resolve finite profile, policy and backend bounds before entry and take the tightest limit. Reject overflow before charging. Each function takes constant time and space with no external calls. Account for parsing and scans separately under caller limits.
+
+The caller owns handles and checks cancellation before work and before publication. Recheck authority and expected revision under the owner's serialization fence. Discard stale decisions and keep external calls outside locks. Precommit failures drop private scratch. Preserve any confirmed receipt and reconcile ambiguous effects before retry. These enums are internal and have no wire representation. Record only bounded reason codes and request references. Adapter qualification, persistent encoding and actual resource measurements remain separate review gates.
+
+Compile each module’s Rust block independently with `rustc --edition 2021 --test -Dwarnings decision.rs -o decision` and run `./decision` in a disposable directory. The assertions qualify only the proposed branch behavior. Exercise the integration scenarios below against the actual owner before release.
+
 ## Implementation and acceptance
 
 Implement value types and validation first. Wire the successful path through its typed interface and dependency ports. Add failure and cancellation handling before promoting the feature. Then verify this crate's contract with deterministic and negative fixtures.
@@ -94,7 +104,7 @@ Corrupt resume file, change ETag, verify only intact payload becomes Ready.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. They propose executable local decisions. Independent review and integration evidence remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

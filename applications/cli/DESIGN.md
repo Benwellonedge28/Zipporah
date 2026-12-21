@@ -1,6 +1,6 @@
 # CLI application design
 
-**ZIP-APP-CLI-001 · v1.0 · Owner:** CLI maintainers. **Maturity:** D3. The [command reference](../../documentation/cli/commands.md) owns public syntax and exit mappings.
+**ZIP-APP-CLI-001 · v1.0 · Owner:** CLI maintainers. **Maturity:** D4 candidate for offline translation and status output only. The [command reference](../../documentation/cli/commands.md) owns public syntax and exit mappings.
 
 `main.rs` validates launch context, loads a versioned transport configuration, then dispatches one request. `arguments.rs` owns strict argument decoding and deterministic error behavior. `output.rs` formats an owned typed reply. Files under `commands/` translate arguments into gateway requests for initialization, diagnostics, repositories, assignments, agents, models, workflows, memory, security, server and mesh. No command may bypass the same policy gate used by Studio or server.
 
@@ -10,9 +10,11 @@ Read a bounded amount of stdin, reject extra bytes before parsing, and route out
 
 App tests run offline with a fake gateway, compare human and JSON statuses, verify exact idempotency identity and confirm unknown outcomes remain reconcilable. Completion additionally needs per-file fixtures under the [source inventory](../../contracts/components/source-inventory.json).
 
+See the [gateway handover](specifications/gateway.md) for proposed precondition classes, typed interfaces, failure order and executable routing checks.
+
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. Each names an executable adapter check. Live service behavior and independent review remain open.
 
 - [`main.rs`](specifications/modules/main.md)
 - [`arguments.rs`](specifications/modules/arguments.md)

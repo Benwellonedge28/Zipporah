@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = ["."]
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[package]
+name = "foundation"
+version = "0.0.0"
+edition = "2021"
+publish = false
+autotests = false
+autobins = false
+
+[lints]
+workspace = true
+
+[lib]
+path = "reference/lib.rs"
+
+[dependencies]
+uuid = { version = "=1.29.3", default-features = false }
+
+[dev-dependencies]
+stats_alloc = { version = "=0.1.10", default-features = false }
+
+[[test]]
+name = "consumer"
+path = "consumer.rs"
+
+[[test]]
+name = "boundary"
+path = "boundary.rs"
+
+[[test]]
+name = "races"
+path = "races.rs"
+
+[[test]]
+name = "allocation"
+path = "allocation.rs"
+harness = false

@@ -21,6 +21,14 @@ First-party dependencies: [foundation](../foundation/DESIGN.md), [storage](../st
 
 Derive exact file count and operational bounds from the current grant and validated policy. Enforce the 30-file reference Vimbai agreement where applicable. Short batches await explicit owner revision. Resume revalidates authority, pinned sources, plan and evidence. Cancellation and pause fence the worker and settle existing operations before an outcome. Never report completion without matching receipts and verified evidence. See [typed errors](specifications/modules/error.md).
 
+## Decision fixtures
+
+The [decision library](../../contracts/acceptance/assignments/decisions.rs) and [service boundaries](../../contracts/acceptance/assignments/boundaries.rs) are isolated examples with Foundation as the only first-party dependency. Import AssignmentError from the owning error module in production. The subset mirrored in the example exists only to compile without the service. The proposed pure predicates accept already authenticated inputs. They cannot convert a caller assertion into proof.
+
+Use finite counts and byte budgets from the accepted configuration and workspace before calling a predicate. Validate the cost of linear scans and pairwise duplicate comparisons against the admitted workload. Reject unaffordable work before entry. Each pure predicate is synchronous, borrows immutable inputs or an exclusive scratch buffer and performs no I/O, allocation, locking, retention or publication. Observe cancellation on entry and before consuming a result. Discard all outputs if scope or policy changes. A new worker cannot reuse a prior worker's decision. The owner serializes versioned data and revalidates after read. These functions are independent of host byte order and process clocks. Record only redacted error codes and immutable reference IDs through the authorized caller.
+
+For verification, run the Foundation check script from its own directory. Confirm the assignment tests run separately from the Foundation case count. The bounded intake profile injects hashing. The reservation ledger retains fixed-size records under caller serialization. Only test adapters invoke sha256sum and use threads or locks. Persisted codec qualification, durable joint resource admission, remote transactions, service integration, platform evidence and independent review are separate gates.
+
 ## Source layout
 
 Keep the master specification's module ownership and move a module only with an approved boundary change.

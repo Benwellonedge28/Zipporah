@@ -1,0 +1,250 @@
+{
+  "source_commit": "f085e513c740416bd33d26758ead6d0ce89b3bbc",
+  "entries": [
+    {
+      "path": "features/.gitkeep",
+      "blob_sha": "236818eafaa69612d6d32e8c5632a5bd56a637dd",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "features/__init__.py",
+      "blob_sha": "4751ea8ebd7aab75c6418eb487c07130e48d80a6",
+      "reason": "Empty package initializer"
+    },
+    {
+      "path": "tariro/__init__.py",
+      "blob_sha": "4ac91ef104aedf5c71a0343f3c79cd57c2e080fd",
+      "reason": "Empty package initializer"
+    },
+    {
+      "path": "tariro/core/__init__.py",
+      "blob_sha": "8aae580377d2a35841364823d05d8cb544fed911",
+      "reason": "Empty package initializer"
+    },
+    {
+      "path": "tariro/runtime/__init__.py",
+      "blob_sha": "b9231cbaf057711e5f4de1ffa763a294f40aac4e",
+      "reason": "Empty package initializer"
+    },
+    {
+      "path": "workspace/advanced_multimodal_outputs/.gitkeep",
+      "blob_sha": "4d3305178bfaa6e0fce70ff7091ecb8af02d69bc",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/adversarial_ai_logs/.gitkeep",
+      "blob_sha": "cf4c62b817f7eca7b572f2f6a521d93143cb3459",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/agent_configs/.gitkeep",
+      "blob_sha": "0f35da4d63ec31260d355d6ef937fc66fcb41b18",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/agi_sandbox/.gitkeep",
+      "blob_sha": "11c492524e060d677c6ad0ec6105ca42ad79989e",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/agi_sandbox/execution_logs/.gitkeep",
+      "blob_sha": "a5674943726d4ac1be98eece63586b176063e21a",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/agi_sandbox/risk_reports/.gitkeep",
+      "blob_sha": "02f71e1ac0820cc4cd516df8e5e6bc1fcb3fe37b",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/alignment_logs/.gitkeep",
+      "blob_sha": "b0205b540f1fc92180c7c39f9a894aef884fb166",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/anomaly_detection_logs/.gitkeep",
+      "blob_sha": "359e83beab8c88a5621a618eb0ee41075700d3e2",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/automation_scripts/.gitkeep",
+      "blob_sha": "153cd4a962fad5fbace38be7e6dd5899858b01fe",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/autonomy_policies/ .gitkeep",
+      "blob_sha": "868f869ed5d01eb596c1c9dac8c0b7fa78eb0e1b",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/backlog_proposals/.gitkeep",
+      "blob_sha": "18223a7738e06bd0d4e5546f35e107a2c0f23a4c",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/causal_inference_logs/.gitkeep",
+      "blob_sha": "1782a888a21b542139f2b1dfc82cd42990ba3e5f",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/cognitive_allocation_logs/.gitkeep",
+      "blob_sha": "435f56ea1b4a54f05631e58c3feae3a775006b8a",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/contextual_memory_data/.gitkeep",
+      "blob_sha": "9522829b2acc140f0a638374acd3e645c9e733cc",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/data_integrity_logs/.gitkeep",
+      "blob_sha": "1aa4b3993b318e55998a5537e725f817ded3cca4",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/decision_path_logs/.gitkeep",
+      "blob_sha": "79e04b04779d430273bbc283a820fd0dc666d6e3",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/deployment_logs/.gitkeep",
+      "blob_sha": "924a2ba640a2eca862fab9f8b0bd141e819d0367",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/emergent_behavior_logs/.gitkeep",
+      "blob_sha": "9165b15d7123956e213f64516bf65a9b562dd409",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/entity_data/.gitkeep",
+      "blob_sha": "969b27e4bd1d709833852d6eb485a029f9ff777a",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/ethical_conflict_logs/.gitkeep",
+      "blob_sha": "f44d4a82dc1fa8cbd02bed8ec8718656514a74c0",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/goal_recalibration_logs/.gitkeep",
+      "blob_sha": "341cfc40c9f76f7f386420f894a1aebd07353074",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/meta_learning_logs/.gitkeep",
+      "blob_sha": "7254e177e3597db6b5176ec02ccde6ca9c8e277a",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/multimodal_outputs/.gitkeep",
+      "blob_sha": "bca9fcedbf2715caf64261377ec13dbc1efa87f5",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/network_healer_logs/.gitkeep",
+      "blob_sha": "ab61b765082f15686ab8918f6452e183c60ac851",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/optimization_logs/.gitkeep",
+      "blob_sha": "9ac3ab5db3347c0c05cf1e4d1c4405436f12dd18",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/policy_audit_logs/.gitkeep",
+      "blob_sha": "c4d08e5d1e4d3b2057b3cc9dd41defca253442d9",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/policy_enforcement_logs/.gitkeep",
+      "blob_sha": "43af53814e745c09f6fdff55f9f5a153b5d667a8",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/quantum_crypto_manager/ .gitkeep",
+      "blob_sha": "95b9115d5c4e77d46018cc300a0bf68a4254565b",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/resource_optimization_logs/.gitkeep",
+      "blob_sha": "0577a02362ceee8666241d80c419b3f80c1c74a7",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/sdk_outputs/.gitkeep",
+      "blob_sha": "bd167c7045f0f5606ed17c8115fd6a15e92633c7",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/security_audits/.gitkeep",
+      "blob_sha": "52d74c1360e9a23709132d9f962e8b7b075e0845",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/self_evolution/.gitkeep",
+      "blob_sha": "3bcb6354933de2eb41e69a8b33873ff2e5102c45",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/sensory_fusion_logs/.gitkeep",
+      "blob_sha": "fe9845b7cfb1187d5d6a726b04c88adf998bafbb",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/simulated_codebase/.gitkeep",
+      "blob_sha": "303dd34e5e21cbf1eccb9d009b2bd5c664602ec1",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/spatial_data/.gitkeep",
+      "blob_sha": "7264aa8fd451adf464d4ff30e1ee2b3c4ad65a8a",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/swarm_events/.gitkeep",
+      "blob_sha": "3476276a28f628e5388ba47d4ff76cbf2b3af22d",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/task_automation_logs/.gitkeep",
+      "blob_sha": "f485b8b3889b446e7b734a1d34c639263cefb2ac",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/threat_model_logs/.gitkeep",
+      "blob_sha": "42407a359a2c5ec2bd166cd0e36c43465449df31",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/tools/bin/.gitkeep",
+      "blob_sha": "8fcd67d5e92c8a031c2c6af40c0c517dece89678",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/tools/specs/.gitkeep",
+      "blob_sha": "6cfb862a0294f444c672fdf3cb6448a10642957a",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/ui_adaptation_logs/.gitkeep",
+      "blob_sha": "83e0278e50dd9e252e4ccaf67a304dd3ebfdc569",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/vulnerability_remediation_logs/.gitkeep",
+      "blob_sha": "fe4dbb39856fcde5308022d017c7ea7be44fd4ed",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/workflows/ .gitkeep",
+      "blob_sha": "680e3613f06389cf28f67d25054548159ce1b46b",
+      "reason": "Directory marker"
+    },
+    {
+      "path": "workspace/zero_trust_logs/.gitkeep",
+      "blob_sha": "ecc8144ff6be18f2e90de35470db2890a2ed94ab",
+      "reason": "Directory marker"
+    }
+  ]
+}

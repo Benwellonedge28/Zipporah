@@ -80,7 +80,107 @@ Reindex changed files, prove stale edges disappear and graph traversal cannot le
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. The file contracts propose crate-private decisions behind the public operations above. Independent review, provider integration, resource measurements and release approval remain open.
+
+## Shared decision types
+
+These Rust declarations belong in a private module called decision in lib.rs. Expose fields only to crate adapters. The public interface above owns conversion of its domain objects to these reduced inputs. Keys are opaque 32-byte scoped references resolved against a pinned, typed registry. They carry no permission. Validate kinds and reject unknown mandatory tags. Span offsets are zero-based UTF-8 byte offsets with an exclusive end. Milliseconds use trusted Unix time. In-memory layouts have no wire compatibility. Use the owning versioned storage codec for any durable references.
+
+```rust
+pub(crate) type Key = [u8; 32];
+pub(crate) type Span = std::ops::Range<u64>;
+pub(crate) enum Code {
+    Denied,
+    Invalid,
+    Stale,
+    Capacity,
+    Unavailable,
+    Failed,
+}
+pub(crate) enum Fault {
+    Invalid,
+    ScopeDenied,
+    Capacity,
+    CapacityExceeded,
+    RetentionConflict,
+    Incomplete,
+    Corrupt,
+    Unavailable,
+    Cancelled,
+    Stale,
+    Incompatible,
+    Unsupported,
+    MandatoryContextTooLarge,
+    TokenizerUnavailable,
+    InvalidRelation,
+    RevisionConflict,
+    QueryLimit,
+    StaleIndex,
+    UnsupportedQuery,
+    CursorExpired,
+    UnknownOutcome,
+}
+pub(crate) enum Domain {
+    Software,
+    Architecture,
+    Dependencies,
+    Documentation,
+    Organizational,
+    Opaque,
+}
+pub(crate) enum Status {
+    Observed,
+    Candidate,
+    Derived,
+    Disputed,
+}
+pub(crate) struct Node {
+    pub(crate) id: Key,
+    pub(crate) domain: Domain,
+    pub(crate) kind: Key,
+    pub(crate) source: Key,
+}
+pub(crate) struct Evidence {
+    pub(crate) source: Key,
+    pub(crate) revision: Key,
+    pub(crate) bytes: Span,
+    pub(crate) digest: Key,
+    pub(crate) rule: Key,
+    pub(crate) confidence_ppm: u32,
+}
+pub(crate) struct Edge {
+    pub(crate) from: Key,
+    pub(crate) to: Key,
+    pub(crate) kind: Key,
+    pub(crate) evidence: Vec<Evidence>,
+    pub(crate) status: Status,
+}
+pub(crate) struct Fact {
+    pub(crate) id: Key,
+    pub(crate) edge: Edge,
+    pub(crate) premises: Vec<Key>,
+}
+pub(crate) struct Snapshot {
+    pub(crate) generation: u64,
+    pub(crate) ontology: Key,
+    pub(crate) source: Key,
+    pub(crate) nodes: Vec<Node>,
+    pub(crate) facts: Vec<Fact>,
+}
+pub(crate) struct Page {
+    pub(crate) results: Vec<Key>,
+    pub(crate) cursor: Option<Key>,
+    pub(crate) partial: bool,
+}
+```
+
+Each planned module defines its own crate-private Decision trait. Methods borrow one exclusive adapter with the authenticated principal, policy epoch, purpose, lease, snapshot, clock and required service handles injected by composition. Bind an immutable snapshot and authorization decision per call. Use the first-party edges above exclusively. Return owned values. No borrowed input survives the call. Helpers operate on already authorized values. The adapter checks live scope before any presence test and again before release or commit.
+
+Reject denial first, then cancellation or deadline expiry, stale pins, invalid data and finally depleted work allowance. Check raw length before decoding. Use the minimum of approved profile, provider and operation limits. Charge input bytes, scratch, counts, iterations and returned allocations before use. Missing bounds disable the operation. Check arithmetic and refuse overflow as Capacity. No unbounded retry or implicit remote fallback. Log only safe class codes and authorized counts.
+
+Read decisions leave no durable state. Poll cancellation between batches. Discard scratch and release leases on all exits. Writers stage without holding locks across provider calls, then compare revision and authorization epoch under one scoped writer fence. Commit root and request receipt together. Cancellation before commitment releases provisional reservations. After commitment recover by the original identity and input digest. On uncertain status return UnknownOutcome and reconcile before replay. Never reuse a receipt for different input. Never restore expired or withdrawn visibility.
+
+Each module includes an isolated Rust test of a local decision. Copy its Rust fence to a temporary case.rs and run `rustc --edition 2021 --test -Dwarnings case.rs -o case && ./case`. The complete scenario still requires the owning implementation, including real storage and service fault injection where applicable.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

@@ -73,7 +73,7 @@ Concurrent requests cannot overspend. Test rounding and interrupted provider rec
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. Local decision examples are candidates. Service qualification and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
@@ -89,3 +89,13 @@ The entries below specify file ownership, required behavior and test cases. They
 - [`provider_comparison.rs`](specifications/modules/provider_comparison.md)
 - [`spending_limits.rs`](specifications/modules/spending_limits.md)
 - [`reporting.rs`](specifications/modules/reporting.md)
+
+## Local decision boundary
+
+Resolve one owner-approved rate snapshot and one finite set of workspace, assignment, period and provider ceilings. Store integer minor currency units. Charge quantities in the quote unit, preserving provider, model, tokenizer, period, currency, expiry and price revision. Never use floating-point arithmetic. Refuse payment execution. The settlement port records consumption only.
+
+Recheck the policy and quote under a revision comparison and reserve across all buckets in one storage transaction. A concurrent loser rereads every bucket. Keep one receipt per scoped provider effect and reconcile with the original identity after interrupted delivery. Hold funds on ambiguity and record verified excess as an unresolved liability even if it exceeds a cap. Release only the proven unused remainder. Map unknown rate to PriceUnknown, insufficient headroom to BudgetExceeded, conflicting receipts to ReceiptConflict and ambiguous charges to SettlementPending. Charge report rows and receipt lookups to the active resource profile.
+
+The v1 examples are internal Safe Rust decisions. Numeric identities stand for validated scoped handles and digest arrays contain SHA-256 bytes. Inputs come from the named owner ports and must be admitted before entry. A boolean prerequisite is an authenticated observation in the fixture. Never accept it directly from a requester. These synchronous decisions own no persistent state or external resources. An absent prerequisite blocks action. Recheck cancellation and version before consuming any positive result. Preserve confirmed effects if cancellation races with publication.
+
+Run each Local decision v1 Rust block in isolation with `rustc --edition 2021 --test -Dwarnings case.rs -o case` and `./case`. The expected values cover the local predicate. Execute the separate acceptance requirement against the integrated owner before claiming conformance.

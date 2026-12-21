@@ -23,6 +23,16 @@ First-party dependencies: [foundation](../foundation/DESIGN.md), [repository](..
 
 Limit observed bytes and check duration to authorized and admitted budgets. Evidence explicitly distinguishes executed failure, missing observations and stale observations. Verify human authority and independence at manual-only gates. Reconcile ambiguous attempts before interpreting a result. Preserve historical results and scoped evidence without synthesizing success.
 
+## Local decision rules
+
+Repository supplies pinned observations and Storage retains versioned evidence. Inject qualified runners and bound both elapsed time and output bytes before launch. Require independent authenticated approvers for manual gates. A checker finding can qualify as evidence of failure. Aggregate current mandatory failure before blocked before pass.
+
+Each local Facts record is constructed privately by the module from authenticated observations for one immutable revision. Expected and observed arrays are SHA-256 bindings of the same versioned canonical field including its type domain. Git object bindings include algorithm and exact object bytes. The fixture uses synthetic equal and unequal bindings. A boolean represents a measured predicate. Missing or unauthenticated data blocks construction, even for negative predicates. Never deserialize these flags from an untrusted caller.
+
+Check scope before collecting protected facts. Charge input bytes, collection sizes and elapsed time to the active profile before each read. The decision itself borrows fixed-size data synchronously without allocations, locks, persistence or side effects. Stop is a private rejection reason. Translate it through the owning failure or verdict contract while retaining detailed internal evidence. Local success admits only the next specified step. Revalidate authority and revision under the owning fence before acting. Cancellation before submission releases scratch and leases. After possible submission preserve the intent and reconcile before releasing effect ownership. Emit only redacted codes and scoped evidence references.
+
+Compile each decision block in an isolated Rust module under the test harness. Require the positive case and every single-field mutation to pass. These tests exercise individual guards and binding comparisons only. Collection algorithms, live adapters, recovery, resource measurements and independent review remain separate acceptance obligations.
+
 ## Source layout
 
 Keep the master specification's module ownership and move a module only with an approved boundary change.

@@ -42,3 +42,22 @@ Paths are relative to `/api/v1`. Collection reads use `limit` and opaque `cursor
 | /events | GET SSE with topic scope and resume cursor |
 
 A status response returns `{id, state, state_revision, checkpoint, outstanding_effects, updated_at}`. A progress event supplies `{stream_id, sequence, kind, occurred_at, payload}` with no credentials or prompt text. On a revision conflict return the current revision and require the client to re-read and replan. Approval submission binds request ID and immutable effect digest. Authorization happens again inside the effect boundary.
+
+## Recovery after a lost acknowledgement
+
+This proposed v1 extension requires the negotiated capability `operation_lookup_v1`. A peer without the capability leaves an uncertain submission unresolved. Never switch providers or invent a new key.
+
+| Path | Method | Request and result |
+| --- | --- | --- |
+| /operations/{id} | GET | Authorize the operation in the selected workspace. Return its current state and authorized receipt reference, if settled. This is the status URI returned on acceptance. |
+| /operations/lookup | POST | Read-only query using the original Idempotency-Key header and a JSON body with workspace_id, operation, target_id and request_digest. No dispatch or new operation record. |
+
+Use an authenticated session to derive the principal. Never accept a principal supplied by the request body. The operation is the original negotiated method and route template. The target is the immutable resource ID or null for collection creation. The digest is the tagged SHA-256 of the exact original request body bytes, including any expected revision. Preserve those bytes across a retry. Reject unknown fields, invalid encodings and oversized bodies before lookup. Do not log keys or bodies.
+
+Bind the original key to principal and workspace under the operation journal fence. Check live authority before revealing a record. Compare operation, target and digest to the stored binding. A changed binding returns 409 without disclosing the prior request. A match returns 200 with `{state, operation_id, status_uri, receipt_id}`. Use opaque string IDs, a same-origin relative status URI and null for an unavailable field. Pending carries the original operation ID. Settled carries a receipt ID for the terminal result, including failure. Unknown covers ambiguous side effects, gaps in retention and rewound history. Absent requires durable proof the original operation cannot still be accepted, including fencing any in-flight submission. An empty query alone never proves absence.
+
+Use lowercase states `pending`, `settled`, `unknown` and `absent`. Only an independently proven unsent command may be retried automatically with the same identity under the [SDK retry rule](../../crates/sdk/specifications/modules/assignments.md). Reconcile uncertain submissions before any further action. A revoked caller receives denial or concealment even on a matching replay. An unavailable lookup leaves the original outcome unknown. Assignment verification stays local to the typed gateway until a remote capability and route are specified.
+
+Test a lost 202, two matching queries, a changed digest, a revoked session and a restored journal missing the original receipt. Require one original dispatch, stable operation identity, conflict, denial and unknown respectively. Exclude secret fields and provider diagnostics from client output.
+
+The authorized receipt binds the original nonnil command UUID, operation ID, target, request digest, actor, workspace and any effect ID. A replay may have a fresh request correlation ID while retaining the original command and effect. Reject a malformed command UUID without converting numeric identifiers. Derive public messages from a reviewed code table and discard raw upstream text. Keep user-supplied data out of error summaries.

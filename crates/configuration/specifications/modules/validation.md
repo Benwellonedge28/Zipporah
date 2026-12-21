@@ -8,4 +8,4 @@ Validate schema major and key existence before type/range. Validate profile over
 
 Secrets are opaque identifiers; resolve them within adapters. Typed options missing required enforcement produce a disabled capability or fail the profile according to its requirement class. Existing snapshots remain immutable; revocation is checked separately before effects. See [configurations](../../../../configurations/README.md).
 
-CFG-VAL-T01 tests unknown key, duplicate input, invalid unit and failed reload. T02 tests explicit zero versus absence and lower/upper policy intersections. T03 races readers against activation and verifies they see a complete generation. T04 proves two valid profiles use one binary.
+CFG-VAL-T01 tests unknown key, duplicate input, invalid unit and failed reload. CFG-VAL-T02 tests explicit zero versus absence and lower/upper policy intersections. CFG-VAL-T03 races readers against activation and verifies they see a complete generation. CFG-VAL-T04 proves two valid profiles use one binary.

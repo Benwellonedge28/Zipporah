@@ -1,6 +1,6 @@
 # Mandatory plugin containment
 
-**ZIP-PLUGINS-SANDBOX-001 · v1.0 · Owner:** Plugins maintainers. **Maturity:** D3 file contract draft.
+**ZIP-PLUGINS-SANDBOX-001 · v1.0 · Owner:** Plugins maintainers. **Maturity:** D4 candidate for the decision port. Independent review and service integration remain open.
 
 **Planned source:** `crates/plugins/src/sandbox.rs`
 
@@ -12,4 +12,49 @@ Apply qualified filesystem, network, process, memory/fuel and host-import restri
 
 **ZIP-PLUGINS-SANDBOX-T01.** Missing required sandbox prevents plugin execution.
 
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+## Proposed decision port
+
+Require all filesystem, process, network, memory and host restrictions before startup. Return verified lease ID and reject partial enforcement.
+
+Apply the [component rules](../../DESIGN.md) for dependency ownership, type meanings, admission, effect fencing and recovery. The test isolates the sandbox predicate. Run the full scenario separately against the owning adapter.
+
+```rust
+#[allow(dead_code)]
+type Id = [u8; 16];
+#[allow(dead_code)]
+type Hash = [u8; 32];
+
+#[allow(dead_code)]
+pub(crate) enum Failure {
+    Invalid,
+    Denied,
+    Unsupported,
+    Limit,
+    Stale,
+    Conflict,
+    Cancelled,
+    Unknown,
+    InvalidSignature,
+    ImportDenied,
+    FuelExhausted,
+    PluginRevoked,
+    SandboxUnavailable,
+    RollbackFailed,
+}
+
+#[allow(dead_code)]
+pub(crate) trait Decision {
+    fn qualify(&mut self, required: u64, enforced: u64, lease: Id) -> Result<Id, Failure>;
+}
+
+#[test]
+fn sandbox_boundary() {
+    let check = |required: u64, enforced: u64| required & enforced == required;
+    assert!(check(1, 3));
+    assert!(!check(1, 2));
+}
+```
+
+## Service fixture
+
+Required mask 7 and enforced 3 gives SandboxUnavailable.

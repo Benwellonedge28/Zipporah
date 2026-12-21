@@ -14,4 +14,6 @@ Use the [fixture catalog](../../../contracts/acceptance/foundation/fixtures.json
 
 Use a qualified external allocation probe for allocation assertions. Keep it outside first-party code or use a dependency whose unsafe exposure was explicitly reviewed. Use deterministic barriers and safe waker fixtures for concurrency; a timeout indicates failure or incomplete observation, not success. Run property seeds under a finite reviewed test profile and record the seed and minimized counterexample.
 
-The catalog remains specified, with no Rust execution evidence attached. Review and implementation are still required. A successful static link or fixture-coverage check is evidence about the documentation and inventory only.
+The catalog describes planned product cases. The [reference harness](../../../contracts/acceptance/foundation/README.md) separately exercises an isolated implementation. Its [coverage table](../../../contracts/acceptance/foundation/coverage.tsv) associates each case with all required named probes. Require every token in a row to have a successful observation from the same run. Shared tests may support multiple cases. Counting a repeated compiler or Cargo run as another case is invalid.
+
+Before accepting a production result, rerun against the actual workspace under the approved target and dependency policy. Record the tested revision, runner, tool versions and failing schedules. A clean reference run leaves production implementation, independent review, target qualification and performance approval open.

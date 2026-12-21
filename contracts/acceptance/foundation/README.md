@@ -1,0 +1,31 @@
+# Foundation interface rehearsal
+
+The reference tree implements the signatures of the 26 [Foundation modules](../../../crates/foundation/DESIGN.md) in isolation. The [case catalog](fixtures.json) remains the acceptance authority. This tree has no production registration. Treat its source and results as design evidence. Production qualification still requires the actual workspace, approved dependencies and independent review.
+
+Run `sh check.sh /absolute/path/to/uuid.crate /absolute/path/to/stats.crate` from this directory with Cargo, rustc, rustfmt, GNU timeout, tar and sha256sum. The check compiles the dependency without features, then the reference library, downstream tests and isolated negative consumers. A negative case passes only when compilation fails with the expected diagnostic. The unsafe example is generated only in a temporary file and never runs. The cancellation executable has a 30 second harness timeout. Use the accompanying case report for coverage limits.
+
+## Reproducibility and boundaries
+
+- UUID 1.29.3 comes from https://static.crates.io/crates/uuid/uuid-1.29.3.crate under Apache-2.0 OR MIT. The script checks the crates.io index SHA-256 before extraction. The UUID build uses no optional features or build scripts. The upstream source includes unsafe code in fmt.rs, macros.rs and non_nil.rs. Review reachable code, advisories, supported platforms, licenses and the resolved Cargo graph before any production adoption.
+- The integer reference uses u128 arithmetic for 1,024 sets of 32 charges with seed 17. Digest representation uses seed 47 for 4,096 round trips. Identifier mutation visits all 256 byte values at each of 36 positions in one canonical example.
+- The cancellation suite uses directed schedules, 64 two-thread races, registration replacement, capacity recovery and reentrant wake and drop probes. It samples interleavings. It does not establish a latency bound or exhaust schedules.
+- The reference uses borrowed canonical namespace text for equality. No new public namespace trait is required. Shared values confer no authorization.
+- Cargo checks a disposable member with inherited workspace lints. The positive member imports each public module and prelude export. The negative member adds an unsafe block and must fail specifically under forbid. This check does not set the product workspace policy.
+- The allocation probe uses stats_alloc 0.1.10 (MIT) from https://static.crates.io/crates/stats_alloc/stats_alloc-0.1.10.crate with no dependencies. The pinned archive is checked before extraction. Review of src/lib.rs lines 233–282 found unsafe GlobalAlloc forwarding of the supplied pointer, sizes and layouts to the wrapped allocator. The probe uses System and sequentially consistent counters. Run it only in a dedicated single-threaded process. Its positive control and small fixed workloads keep deltas observable. It counts Rust allocator calls, including attempted allocation, within the measured regions. It cannot certify unrelated allocators or other targets.
+- Boundary tests use a repository-only provenance record with a fixed UUID, tagged digest and UTC instant. The example delimiter and record layout are local to this fixture. Duration uses a canonical quoted decimal. The receiver rejects noncanonical values. The provider example counts calls after minor version negotiation. The additional identifier corpus uses seed 0x5eed, four base strings and 4,096 mutations each. Approval of the corpus and independent review of the probe remain open.
+
+## Locked dependency check
+
+The isolated Cargo workspace uses the same reference sources as the direct compiler checks. Cargo reads the two locally extracted archives after SHA-256 verification. Their package checksums match Cargo.lock. Use a private temporary directory. Archive integrity is checked before unpacking and the temporary vendor tree is trusted for that run. The harness requires Python 3 to inspect Cargo metadata. The graph check rejects additional packages, unexpected dependency kinds and feature activation. Run with a clean Rust environment.
+
+On x86_64-unknown-linux-gnu, the normal graph contains only UUID and the allocation counter is a development dependency. Neither crate requires another enabled package in this graph. The reviewed archives contain no build.rs at package root. No third-party native build was required. The external allocator and UUID implementations remain subject to independent review.
+
+An exact package-name search under crates in RustSec advisory-db at c5d0516f42507460e57f18636b3dccc07e4344cb found no matching uuid or stats_alloc advisories. Repeat against an up-to-date database when proposing adoption. This check cannot establish absence of vulnerabilities. Foundation maintainers should review the representation dependency and verification maintainers the test probe. This assessment covers the fixture on Linux only. The product feature graph, platform matrix and maintainer acceptance remain open.
+
+## Consumer and regression checks
+
+The [signature consumer](surface.rs) binds the reference functions to explicit Rust function-pointer types, including the lifetime of the cancellation wait. It also checks marker-independent arithmetic, trait bounds and borrowed descriptor fields. Compile it through the check script. This probes the listed interfaces only. It does not compare every possible public export or establish wire compatibility.
+
+The generation fixture checks each of the eight identity kinds against two nonnil sources, a nil source and two distinct source failures. Each source is called exactly once. The limit, range, namespace and arithmetic fixtures cover interior points, invalid initial usage, byte-budget precedence, exact representable sums and overflow.
+
+The cancellation harness retains both deterministic first-poll schedules. It also runs 128 two-thread starts with alternating yields. After joining the canceller a pending first poll must have received exactly one wake. A first poll already returning success must have received none. The test also checks both terminal repolls and a repeat cancellation. The replacement case contributes to both FND-CAN-T04 and FND-CAN-T05. This samples scheduling behavior on the current host. It cannot guarantee that the scheduler chose both orders in the contended run.

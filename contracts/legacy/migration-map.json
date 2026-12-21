@@ -1319,6 +1319,1844 @@
       "target_spec": "specifications/1300-workflows/workflows.md",
       "acceptance_id": "ZIP-LEG-PIPELINE-MANAGER-T01",
       "successor_acceptance": "An attempt without an executor receipt cannot commit a completed stage."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-DOCKERIGNORE",
+      "source_path": ".dockerignore",
+      "source_blob_sha": "686806d87cd4dcd5bd7893d554733320c5a2fa95",
+      "source_lines": [
+        1,
+        51
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Excludes Git metadata and Python caches from the build context.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-DOCKERIGNORE-T01",
+      "successor_acceptance": "Inspect the packaged file list for repository internals and cache entries."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-ENV-EXAMPLE",
+      "source_path": ".env.example",
+      "source_blob_sha": "03a19407023534659afc506092f6271c0bc21a58",
+      "source_lines": [
+        1,
+        22
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Contains ten environment assignment examples. Values are deliberately omitted from this audit.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-ENV-EXAMPLE-T01",
+      "successor_acceptance": "Reject inline credentials and redact configuration diagnostics."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-BUILD-YML",
+      "source_path": ".github/workflows/build.yml",
+      "source_blob_sha": "40c60fbd35ffdd76ebf7f2a054fd3f358333a4f7",
+      "source_lines": [
+        1,
+        56
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares jobs for build-matrix and n1-nist-tests.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-BUILD-YML-T01",
+      "successor_acceptance": "Bind build outputs to the exact source commit and toolchain."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-CI-YML",
+      "source_path": ".github/workflows/ci.yml",
+      "source_blob_sha": "4f81900056ecc2e024c72c82f0201c02446d88b7",
+      "source_lines": [
+        1,
+        176
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares jobs for lint, typecheck, feature-integrity and test.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-CI-YML-T01",
+      "successor_acceptance": "Reject an intentionally inconsistent fixture and retain the failing diagnostic."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-DOCKER-YML",
+      "source_path": ".github/workflows/docker.yml",
+      "source_blob_sha": "ef6c6ecf398d6b6366d3ee24a5fd598c352b3273",
+      "source_lines": [
+        1,
+        82
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares jobs for build-and-push and docker-lint.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-DOCKER-YML-T01",
+      "successor_acceptance": "Exercise an unauthorized publication attempt and require zero registry writes."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-RELEASE-YML",
+      "source_path": ".github/workflows/release.yml",
+      "source_blob_sha": "a63d334bdacca1d98ce69ab278a87638e29e2b07",
+      "source_lines": [
+        1,
+        84
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares jobs for release and notify-release.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-RELEASE-YML-T01",
+      "successor_acceptance": "Require separate authorization for release and notification before external effects."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-SECURITY-YML",
+      "source_path": ".github/workflows/security.yml",
+      "source_blob_sha": "c8a9795a63cc9025e020fef8ea1d8b349778e51d",
+      "source_lines": [
+        1,
+        110
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares jobs for pip-audit, safety and Trivy.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-GITHUB-WORKFLOWS-SECURITY-YML-T01",
+      "successor_acceptance": "Record scanner versions and distinguish unavailable scans from clean results."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-DOCKERFILE",
+      "source_path": "Dockerfile",
+      "source_blob_sha": "f63a8f867d357ceb0579821f3b869162e7d1e018",
+      "source_lines": [
+        1,
+        137
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares build arguments and installs build tools and Node.js in an image.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-DOCKERFILE-T01",
+      "successor_acceptance": "Verify an offline installation without a required container runtime."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-ENTRYPOINT-SH",
+      "source_path": "ENTRYPOINT.sh",
+      "source_blob_sha": "85994d26b8fdefbb5b6f18e19f5a373f5e0ce4f2",
+      "source_lines": [
+        1,
+        17
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Conditionally starts Ollama and waits using a sleep call.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0500-inference/inference.md",
+      "acceptance_id": "ZIP-LEG-FILE-ENTRYPOINT-SH-T01",
+      "successor_acceptance": "Report unavailable inference until a bounded readiness probe succeeds."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-LICENSE",
+      "source_path": "LICENSE",
+      "source_blob_sha": "e47100631291ddbfa003ffe957c21cc5ce68cdab",
+      "source_lines": [
+        1,
+        75
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Business Source License 1.1 identifies Tariro-studio as the licensed work.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-LICENSE-T01",
+      "successor_acceptance": "Obtain owner review of reuse, notices and distribution terms before including legacy material in a release."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-README-MD",
+      "source_path": "README.md",
+      "source_blob_sha": "e8628458c490dc59b468486f3d7400be83c3b932",
+      "source_lines": [
+        1,
+        49
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Introduces Tariro Studio v3 and gives launch instructions. Its test claim has no execution evidence in this file.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1700-documentation/documentation.md",
+      "acceptance_id": "ZIP-LEG-FILE-README-MD-T01",
+      "successor_acceptance": "Verify installation steps against the selected release and link each supported platform claim to measured evidence."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-ZIPPORAH-STUDIO-DESIGN-MD",
+      "source_path": "ZIPPORAH-STUDIO-DESIGN.md",
+      "source_blob_sha": "18217379eb2688e8a06afc486b1f226756d8580a",
+      "source_lines": [
+        1,
+        3243
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Defines strategic objectives and a proposed architecture in numbered sections.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1700-documentation/documentation.md",
+      "acceptance_id": "ZIP-LEG-FILE-ZIPPORAH-STUDIO-DESIGN-MD-T01",
+      "successor_acceptance": "Trace each retained objective to a current specification and acceptance case before claiming delivery."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-ALLOWED-HASHES-JSON",
+      "source_path": "allowed_hashes.json",
+      "source_blob_sha": "633091e236be977c95fba7bc090b14da32edac08",
+      "source_lines": [
+        1,
+        71
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Stores a files mapping with tagged digest values.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-ALLOWED-HASHES-JSON-T01",
+      "successor_acceptance": "Reject an artifact with a mismatched approved digest and require an authenticated trust source."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-DOCKER-COMPOSE-YML",
+      "source_path": "docker-compose.yml",
+      "source_blob_sha": "e8085b567495c1f4a11c147d0edb813765427261",
+      "source_lines": [
+        1,
+        170
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Defines Studio alongside model, vector database, search and queue services.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-DOCKER-COMPOSE-YML-T01",
+      "successor_acceptance": "Start the local profile offline without requiring the legacy service stack."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-AUTONOMOUS-PRODUCT-LIFECYCLE-PY",
+      "source_path": "features/autonomous_product_lifecycle.py",
+      "source_blob_sha": "3bc5adde48ec1b65c4d3e132a119b3e8809aa5b1",
+      "source_lines": [
+        1,
+        107
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The manage_lifecycle body spans lines 77–94 and contains calls named print, _transition_phase, range, ideate_and_design, develop_and_test.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1300-workflows/workflows.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-AUTONOMOUS-PRODUCT-LIFECYCLE-PY-T01",
+      "successor_acceptance": "Replay a pinned workflow after an interrupted stage and verify that a completed operation is never submitted twice."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-CRUD-MANAGER-PY",
+      "source_path": "features/crud_manager.py",
+      "source_blob_sha": "bf3afef735ff6ec909cfd5ea752afebdeb2c395a",
+      "source_lines": [
+        1,
+        151
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The create_entity body spans lines 28–70 and contains calls named get, str, uuid4, isoformat, now.",
+      "classification": "Rewrite",
+      "review_status": "candidate",
+      "target_spec": "specifications/2500-storage/storage.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-CRUD-MANAGER-PY-T01",
+      "successor_acceptance": "Import a synthetic record into a private generation, interrupt activation and verify that the prior snapshot and revision remain readable."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-DIRECT-REALITY-INTERFACE-PY",
+      "source_path": "features/direct_reality_interface.py",
+      "source_blob_sha": "9c2003974216f3bada33d5f2024271bdd9ec7dd2",
+      "source_lines": [
+        1,
+        551
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The control_robotic_systems body spans lines 103–198 and contains calls named update_task_status, get, decompose_goal_into_plan, get_autonomy_level, send_notification.",
+      "classification": "Experimental",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-DIRECT-REALITY-INTERFACE-PY-T01",
+      "successor_acceptance": "Evaluate a bounded synthetic input through a disabled-by-default adapter. Require a repeatable measurement and zero external actions before considering activation."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-EVAS-ETHICAL-ALIGNMENT-PY",
+      "source_path": "features/evas_ethical_alignment.py",
+      "source_blob_sha": "012ec246890df5ca3c99afc3abc807cf326e9ef9",
+      "source_lines": [
+        1,
+        240
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The audit_content body spans lines 119–182 and contains calls named update_task_status, get_state, dumps, _call_llm_for_evas, get.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2400-governance/governance.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-EVAS-ETHICAL-ALIGNMENT-PY-T01",
+      "successor_acceptance": "Revoke a grant between plan and submit. Require a denial at submission and a redacted decision linked to the original request."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-EXTERNAL-AGENCY-PY",
+      "source_path": "features/external_agency.py",
+      "source_blob_sha": "efe9793da0df70759349b9bca8bd29099777940e",
+      "source_lines": [
+        1,
+        275
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The interact_with_external_api body spans lines 126–224 and contains calls named update_task_status, get, get_autonomy_level, send_notification, audit_content.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2400-governance/governance.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-EXTERNAL-AGENCY-PY-T01",
+      "successor_acceptance": "Keep external actions disabled pending named owner approval. A simulated recipient must receive no message without a current destination-specific grant."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-GLOBAL-REGULATORY-CHANGE-MONITORING-PY",
+      "source_path": "features/global_regulatory_change_monitoring.py",
+      "source_blob_sha": "5eaa4971eae0d571d0965da6896fc240186f1c18",
+      "source_lines": [
+        1,
+        94
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The analyze_impact body spans lines 39–64 and contains calls named print, choice, random, append.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-GLOBAL-REGULATORY-CHANGE-MONITORING-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-HYPER-DIMENSIONAL-DATA-FUSION-PY",
+      "source_path": "features/hyper_dimensional_data_fusion.py",
+      "source_blob_sha": "68f2af2df10414937a7a9029aa0ae01c6e204def",
+      "source_lines": [
+        1,
+        404
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The process_temporal_series body spans lines 171–247 and contains calls named update_task_status, query_environment, query, len, distribute_task_to_swarm.",
+      "classification": "Experimental",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-HYPER-DIMENSIONAL-DATA-FUSION-PY-T01",
+      "successor_acceptance": "Evaluate a bounded synthetic input through a disabled-by-default adapter. Require a repeatable measurement and zero external actions before considering activation."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-INTELLIGENT-STAKEHOLDER-ENGAGEMENT-PY",
+      "source_path": "features/intelligent_stakeholder_engagement.py",
+      "source_blob_sha": "3550fc0baf7680944267df09042ab8b9fd599686",
+      "source_lines": [
+        1,
+        133
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The engage_stakeholder body spans lines 60–92 and contains calls named print, _determine_message_tone_and_content, isoformat, now, append.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2400-governance/governance.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-INTELLIGENT-STAKEHOLDER-ENGAGEMENT-PY-T01",
+      "successor_acceptance": "Keep external actions disabled pending named owner approval. A simulated recipient must receive no message without a current destination-specific grant."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-LLM-COMPILER-PY",
+      "source_path": "features/llm_compiler.py",
+      "source_blob_sha": "98b6d9ba468db15ce2d05e412653504754783f64",
+      "source_lines": [
+        1,
+        291
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The compile_intent_to_code body spans lines 97–188 and contains calls named update_task_status, get_state, check_policy, get, dumps.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1800-compilation/compilation.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-LLM-COMPILER-PY-T01",
+      "successor_acceptance": "A generated proposal alone must leave compilation unverified. Require a pinned toolchain, successful bounded build and artifact receipt."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-MARKET-ENTRY-EXIT-STRATEGY-PY",
+      "source_path": "features/market_entry_exit_strategy.py",
+      "source_blob_sha": "020c5bdc084df12f7195e790e7634acfe829761b",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_entry_strategy body spans lines 6–9 and contains calls named print.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-MARKET-ENTRY-EXIT-STRATEGY-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-MARKETING-CAMPAIGN-GENERATION-PY",
+      "source_path": "features/marketing_campaign_generation.py",
+      "source_blob_sha": "976b090840e1b1befcb6e891e60ea0b5a7408ded",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_campaign body spans lines 6–9 and contains calls named print.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-MARKETING-CAMPAIGN-GENERATION-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-META-COGNITIVE-REFLECTION-PY",
+      "source_path": "features/meta_cognitive_reflection.py",
+      "source_blob_sha": "e89e3ae94268b21ef52265a9cb210365176e3111",
+      "source_lines": [
+        1,
+        326
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The reflect_on_decision body spans lines 99–161 and contains calls named update_task_status, get_logs_for_session, dumps, _call_llm_for_reflection, get.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-META-COGNITIVE-REFLECTION-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-META-EVOLUTION-PY",
+      "source_path": "features/meta_evolution.py",
+      "source_blob_sha": "c7176c663778b77aafca803140c195b7706a0648",
+      "source_lines": [
+        1,
+        310
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The propose_self_evolution_rewrite body spans lines 151–245 and contains calls named update_task_status, join, exists, open, read.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-META-EVOLUTION-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-META-LEARNER-PY",
+      "source_path": "features/meta_learner.py",
+      "source_blob_sha": "447fa31c4cd393a57c25288f95b012de2453d319",
+      "source_lines": [
+        1,
+        221
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The analyze_learning_patterns body spans lines 126–205 and contains calls named update_task_status, filter_entities, read_entity, reflect_on_decision, len.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-META-LEARNER-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-META-ORCHESTRATOR-PY",
+      "source_path": "features/meta_orchestrator.py",
+      "source_blob_sha": "e92f9e4f75be13a5da879e5716d49300837b114a",
+      "source_lines": [
+        1,
+        325
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The orchestrate_multi_agent_system body spans lines 101–196 and contains calls named update_task_status, synthesize_intent, get, check_policy, dumps.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1300-workflows/workflows.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-META-ORCHESTRATOR-PY-T01",
+      "successor_acceptance": "Replay a pinned workflow after an interrupted stage and verify that a completed operation is never submitted twice."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-MULTI-VARIATE-BUSINESS-PROCESS-OPTIMIZATION-PY",
+      "source_path": "features/multi_variate_business_process_optimization.py",
+      "source_blob_sha": "46c3ebb505e7eecf567f0e9422be62bf23d77e0d",
+      "source_lines": [
+        1,
+        131
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The run_optimization_cycle body spans lines 76–98 and contains calls named print, keys, _analyze_process_bottlenecks, _generate_optimization_variants, _evaluate_variants_and_recommend.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-MULTI-VARIATE-BUSINESS-PROCESS-OPTIMIZATION-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-MULTIMODAL-COLLABORATION-PY",
+      "source_path": "features/multimodal_collaboration.py",
+      "source_blob_sha": "648c1c6548d7d220aad4466182f9f46fc0ce669c",
+      "source_lines": [
+        1,
+        147
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_multimodal_asset body spans lines 85–147 and contains calls named print, log_event, _call_multimodal_model, get, lower.",
+      "classification": "Experimental",
+      "review_status": "candidate",
+      "target_spec": "specifications/0700-context/context.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-MULTIMODAL-COLLABORATION-PY-T01",
+      "successor_acceptance": "Compare text-only and mixed-input fixtures under identical context budgets. Reject unsupported media and prevent cross-workspace retrieval."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-NETWORK-HEALER-PY",
+      "source_path": "features/network_healer.py",
+      "source_blob_sha": "ff8aec3e6576f726e49287a3d01e506561c113e3",
+      "source_lines": [
+        1,
+        227
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The detect_adversarial_input body spans lines 78–156 and contains calls named print, log_event, get, query_memory_rag, random. The initializer names adversarial input defense. Network repair is unverified.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-NETWORK-HEALER-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OMNI-CHANNEL-CXO-PY",
+      "source_path": "features/omni_channel_cxo.py",
+      "source_blob_sha": "3284260742442f68876b8cbd6b0b20b0194039b8",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The optimize_customer_journey body spans lines 6–9 and contains calls named print.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OMNI-CHANNEL-CXO-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OMNI-PERCEPTUAL-FUSION-PY",
+      "source_path": "features/omni_perceptual_fusion.py",
+      "source_blob_sha": "9c890f59c869a4cd51fff6941b358a55b723b0b2",
+      "source_lines": [
+        1,
+        312
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The fuse_multi_modal_inputs body spans lines 209–264 and contains calls named update_task_status, get_state, dumps, _call_llm_for_fusion, get.",
+      "classification": "Experimental",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OMNI-PERCEPTUAL-FUSION-PY-T01",
+      "successor_acceptance": "Evaluate a bounded synthetic input through a disabled-by-default adapter. Require a repeatable measurement and zero external actions before considering activation."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OMNIVERSAL-QUANTUM-NANO-SIMULATION-PY",
+      "source_path": "features/omniversal_quantum_nano_simulation.py",
+      "source_blob_sha": "f458aa2600aa892e57d037506583e41542641567",
+      "source_lines": [
+        1,
+        478
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The interface_with_quantum_hardware body spans lines 376–478 and contains calls named update_task_status, get_autonomy_level, get, send_notification, interact_with_external_api.",
+      "classification": "Experimental",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OMNIVERSAL-QUANTUM-NANO-SIMULATION-PY-T01",
+      "successor_acceptance": "Evaluate a bounded synthetic input through a disabled-by-default adapter. Require a repeatable measurement and zero external actions before considering activation."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-ARCHITECTURE-DESIGN-PY",
+      "source_path": "features/os_dev_architecture_design.py",
+      "source_blob_sha": "a62e99cd94a3464e2953b489556de3f845e159ea",
+      "source_lines": [
+        1,
+        51
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The design_os_architecture body spans lines 7–51 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-ARCHITECTURE-DESIGN-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-BOOT-PROCESS-DESIGN-PY",
+      "source_path": "features/os_dev_boot_process_design.py",
+      "source_blob_sha": "7396af204c702f7fa86ead87ce15d9641e7351db",
+      "source_lines": [
+        1,
+        52
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The design_boot_process body spans lines 7–52 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-BOOT-PROCESS-DESIGN-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DEBUGGING-PROFILING-PY",
+      "source_path": "features/os_dev_debugging_profiling.py",
+      "source_blob_sha": "66a2ca2946336ada2da8cf9adf33eb6c8237abb6",
+      "source_lines": [
+        1,
+        54
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The build_debugging_profiling_infra body spans lines 7–54 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DEBUGGING-PROFILING-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DECOMMISSIONING-PY",
+      "source_path": "features/os_dev_decommissioning.py",
+      "source_blob_sha": "2ab5d749a150fa5a979d9761cb93bf67eb6362ca",
+      "source_lines": [
+        1,
+        56
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The decommission_os_version body spans lines 7–56 and contains calls named info, check_autonomy_level, warning, log_change, sleep. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DECOMMISSIONING-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DEVICE-DRIVER-FRAMEWORK-PY",
+      "source_path": "features/os_dev_device_driver_framework.py",
+      "source_blob_sha": "7a3dc850a919fa7d7dc78ba610cc78138e7a3a3d",
+      "source_lines": [
+        1,
+        53
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The implement_device_driver_framework body spans lines 7–53 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DEVICE-DRIVER-FRAMEWORK-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DOCUMENTATION-PY",
+      "source_path": "features/os_dev_documentation.py",
+      "source_blob_sha": "f7f187b770e95be238927c1034ac11bf7abd9a8f",
+      "source_lines": [
+        1,
+        57
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The create_os_documentation body spans lines 7–57 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-DOCUMENTATION-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-GOALS-REQUIREMENTS-PY",
+      "source_path": "features/os_dev_goals_requirements.py",
+      "source_blob_sha": "07ac723a1e0cabe4c3df265ec5f218a9221956aa",
+      "source_lines": [
+        1,
+        47
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The define_os_goals_requirements body spans lines 7–47 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-GOALS-REQUIREMENTS-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-IPC-SYSCALLS-PY",
+      "source_path": "features/os_dev_ipc_syscalls.py",
+      "source_blob_sha": "1a18c5055bd7dd344bf93f10a41ca481d2f1cb46",
+      "source_lines": [
+        1,
+        51
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The implement_ipc_syscalls body spans lines 7–51 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-IPC-SYSCALLS-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-KERNEL-CORE-IMPLEMENTATION-PY",
+      "source_path": "features/os_dev_kernel_core_implementation.py",
+      "source_blob_sha": "05933ce06c6f22d12ec5d8bb9490f2e8c4e5047f",
+      "source_lines": [
+        1,
+        52
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The implement_kernel_core body spans lines 7–52 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-KERNEL-CORE-IMPLEMENTATION-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-MAINTENANCE-UPDATES-PY",
+      "source_path": "features/os_dev_maintenance_updates.py",
+      "source_blob_sha": "ecbb93bf9533b6308a970c836be49b97de201043",
+      "source_lines": [
+        1,
+        53
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The manage_os_maintenance_updates body spans lines 7–53 and contains calls named info, get, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-MAINTENANCE-UPDATES-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-MEMORY-MANAGEMENT-PY",
+      "source_path": "features/os_dev_memory_management.py",
+      "source_blob_sha": "ce1b0b04c6ed41f82b1d37223630e41189a2fa26",
+      "source_lines": [
+        1,
+        54
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The implement_memory_management body spans lines 7–54 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-MEMORY-MANAGEMENT-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-NETWORKING-STACK-PY",
+      "source_path": "features/os_dev_networking_stack.py",
+      "source_blob_sha": "98cde81dd0e1a3ae68e5a3a905bb9197b5b72d1b",
+      "source_lines": [
+        1,
+        56
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The implement_networking_stack body spans lines 7–56 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-NETWORKING-STACK-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-OPTIMIZATION-PY",
+      "source_path": "features/os_dev_optimization.py",
+      "source_blob_sha": "31e5dff5e060886e31fe1ac15a60d7dd1ddf2a53",
+      "source_lines": [
+        1,
+        60
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The optimize_os body spans lines 7–60 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-OPTIMIZATION-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-PACKAGING-BUILD-SYSTEM-PY",
+      "source_path": "features/os_dev_packaging_build_system.py",
+      "source_blob_sha": "af0c6c23f7e693b83bb9bc52d9af809bb79151eb",
+      "source_lines": [
+        1,
+        50
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The create_packaging_build_system body spans lines 7–50 and contains calls named info, sleep, get, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-PACKAGING-BUILD-SYSTEM-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-PORTING-HARDWARE-ABSTRACTION-PY",
+      "source_path": "features/os_dev_porting_hardware_abstraction.py",
+      "source_blob_sha": "46c3e5f3ddfcbfd9191f37e1adcacf630b390c5b",
+      "source_lines": [
+        1,
+        52
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The manage_porting_hardware_abstraction body spans lines 7–52 and contains calls named info, sleep, get, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-PORTING-HARDWARE-ABSTRACTION-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-PROCESS-THREAD-MANAGEMENT-PY",
+      "source_path": "features/os_dev_process_thread_management.py",
+      "source_blob_sha": "c95cd1a92c2a54a1954d7d1dcecb55ec3f62f0af",
+      "source_lines": [
+        1,
+        56
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The implement_process_thread_management body spans lines 7–56 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-PROCESS-THREAD-MANAGEMENT-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-SECURITY-SUBSYSTEM-PY",
+      "source_path": "features/os_dev_security_subsystem.py",
+      "source_blob_sha": "6bdfdee70a48e5fc95b26a82d99dce067bf95c39",
+      "source_lines": [
+        1,
+        57
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The implement_security_subsystem body spans lines 7–57 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-SECURITY-SUBSYSTEM-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-TESTING-EMULATION-PY",
+      "source_path": "features/os_dev_testing_emulation.py",
+      "source_blob_sha": "73afc64efff9324d9d1e03d4d78d2d725e8f6045",
+      "source_lines": [
+        1,
+        61
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The conduct_testing_emulation body spans lines 7–61 and contains calls named info, sleep, get, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-TESTING-EMULATION-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-USER-SPACE-STDLIB-PY",
+      "source_path": "features/os_dev_user_space_stdlib.py",
+      "source_blob_sha": "83629baa87910f50de81938716c1a594967f891a",
+      "source_lines": [
+        1,
+        54
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The build_user_space_stdlib body spans lines 7–54 and contains calls named info, sleep, log_change. The source labels simulated work and contains a sleep call.",
+      "classification": "Simulated",
+      "review_status": "candidate",
+      "target_spec": "specifications/1600-engineering/engineering.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-OS-DEV-USER-SPACE-STDLIB-PY-T01",
+      "successor_acceptance": "Run the corresponding stage on a synthetic target. A simulated delay or status log must never satisfy an artifact or target verification gate."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PATENT-IP-MANAGEMENT-PY",
+      "source_path": "features/patent_ip_management.py",
+      "source_blob_sha": "89b38e7f89563504a8c339b168061b36a4f1ae42",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_patent_draft body spans lines 6–9 and contains calls named print.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PATENT-IP-MANAGEMENT-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-POLICY-AUDIT-TRAIL-PY",
+      "source_path": "features/policy_audit_trail.py",
+      "source_blob_sha": "a2fe3fda2277e07e0e6483603ebead4b9116bcb7",
+      "source_lines": [
+        1,
+        124
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The log_event body spans lines 31–87 and contains calls named str, uuid4, isoformat, now, join.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2400-governance/governance.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-POLICY-AUDIT-TRAIL-PY-T01",
+      "successor_acceptance": "Revoke a grant between plan and submit. Require a denial at submission and a redacted decision linked to the original request."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-POLYREPO-ORCHESTRATOR-PY",
+      "source_path": "features/polyrepo_orchestrator.py",
+      "source_blob_sha": "ac2068318ee006cd42bad42a8b049b03db7b948f",
+      "source_lines": [
+        1,
+        289
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The synchronize_repositories body spans lines 101–216 and contains calls named update_task_status, interact_with_external_api, get, check_policy, dumps.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1400-repositories/repositories.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-POLYREPO-ORCHESTRATOR-PY-T01",
+      "successor_acceptance": "Pin two repositories separately, move one branch and require a conflict without writing the other repository."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-CLTV-OPTIMIZATION-PY",
+      "source_path": "features/predictive_cltv_optimization.py",
+      "source_blob_sha": "2be4b978c5545862b60742a9fea68085573fcbef",
+      "source_lines": [
+        1,
+        112
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The optimize_marketing_strategy body spans lines 59–78 and contains calls named print, items, predict_cltv, sum, values.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-CLTV-OPTIMIZATION-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-CUSTOMER-CHURN-PY",
+      "source_path": "features/predictive_customer_churn.py",
+      "source_blob_sha": "061531895105ca170a5969c9955bad9ec682dcd0",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The predict_churn body spans lines 6–9 and contains calls named print, get.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-CUSTOMER-CHURN-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-FRAUD-DETECTION-PY",
+      "source_path": "features/predictive_fraud_detection.py",
+      "source_blob_sha": "9fc85407270e2696dc00ac5a0e65cc27857e854f",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The detect_fraud body spans lines 6–9 and contains calls named print.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-FRAUD-DETECTION-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-GEOPOLITICAL-RISK-PY",
+      "source_path": "features/predictive_geopolitical_risk.py",
+      "source_blob_sha": "744a5a260100b88d37fa280cab02b2a90fd24436",
+      "source_lines": [
+        1,
+        111
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The assess_risk body spans lines 31–68 and contains calls named _collect_and_process_data, print, append.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-GEOPOLITICAL-RISK-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-SELF-SCALING-PY",
+      "source_path": "features/predictive_self_scaling.py",
+      "source_blob_sha": "88a4073e30366989e72e50520d55d8f84dad6a2a",
+      "source_lines": [
+        1,
+        78
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The execute_scaling_action body spans lines 37–78 and contains calls named info, check_autonomy_level, warning, log_change, str.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0300-resources/resources.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-SELF-SCALING-PY-T01",
+      "successor_acceptance": "Deny a request over the active ceiling even with a favorable forecast. Release any partial reservation before the next admission."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-TAX-COMPLIANCE-PY",
+      "source_path": "features/predictive_tax_compliance.py",
+      "source_blob_sha": "a16b72268f241d325e2b6a813366725fedfda5ac",
+      "source_lines": [
+        1,
+        120
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_report body spans lines 51–73 and contains calls named print, today, append, isoformat.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PREDICTIVE-TAX-COMPLIANCE-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-PROACTIVE-HUMAN-AI-TEAMING-PY",
+      "source_path": "features/proactive_human_ai_teaming.py",
+      "source_blob_sha": "5a05af661b1f2c1ee6a466650b9b2194c13481e3",
+      "source_lines": [
+        1,
+        292
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The anticipate_user_needs body spans lines 97–153 and contains calls named update_task_status, get_state, query, synthesize_intent, get.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2400-governance/governance.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-PROACTIVE-HUMAN-AI-TEAMING-PY-T01",
+      "successor_acceptance": "Keep external actions disabled pending named owner approval. A simulated recipient must receive no message without a current destination-specific grant."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-QUANTUM-CRYPTO-MANAGER-PY",
+      "source_path": "features/quantum_crypto_manager.py",
+      "source_blob_sha": "de526cf5b55126902152f2afc54e2accf5c43a87",
+      "source_lines": [
+        1,
+        267
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The simulate_key_rotation body spans lines 201–267 and contains calls named print, log_event, get, query_memory_rag, _call_llm_for_quantum_crypto.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-QUANTUM-CRYPTO-MANAGER-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-QUANTUM-READINESS-DAEMON-PY",
+      "source_path": "features/quantum_readiness_daemon.py",
+      "source_blob_sha": "99aa32c3a0e54fdcc73516acc35d8e90e48c282f",
+      "source_lines": [
+        1,
+        72
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The auto_migrate_all_keys body spans lines 31–72 and contains calls named info, check_autonomy_level, warning, log_change, str.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-QUANTUM-READINESS-DAEMON-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-RBAC-MANAGER-PY",
+      "source_path": "features/rbac_manager.py",
+      "source_blob_sha": "2c0e14561f1e392fa5d4ae0e10c949c87e321746",
+      "source_lines": [
+        1,
+        147
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The add_admin body spans lines 70–133 and contains calls named get_user_role, log_event, open, load, get.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2400-governance/governance.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-RBAC-MANAGER-PY-T01",
+      "successor_acceptance": "Revoke a grant between plan and submit. Require a denial at submission and a redacted decision linked to the original request."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-REAL-TIME-MODEL-ADAPTATION-PY",
+      "source_path": "features/real_time_model_adaptation.py",
+      "source_blob_sha": "8d7143df83000aea96a02b9b012cd8fa0db16fe1",
+      "source_lines": [
+        1,
+        260
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The execute_adaptation_plan body spans lines 194–260 and contains calls named update_task_status, get, dumps, _call_llm_for_adaptation, log_event.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-REAL-TIME-MODEL-ADAPTATION-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-REDIS-TASK-QUEUE-PY",
+      "source_path": "features/redis_task_queue.py",
+      "source_blob_sha": "464bc5242071688807fbf2d512c71e2e225b138c",
+      "source_lines": [
+        1,
+        262
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The check_stalled_tasks body spans lines 152–262 and contains calls named print, log_event, scan_iter, get, loads.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0200-runtime/runtime.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-REDIS-TASK-QUEUE-PY-T01",
+      "successor_acceptance": "Lose an acknowledgement, expire the worker lease and reject the old worker after reassignment. Prove one durable result without requiring a hosted queue."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-RESOURCE-OPTIMIZER-PY",
+      "source_path": "features/resource_optimizer.py",
+      "source_blob_sha": "4c4f9936a9aa22f9cc0da4cc5570e8853202e540",
+      "source_lines": [
+        1,
+        170
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The analyze_task_resource_needs body spans lines 78–124 and contains calls named print, log_event, get, dumps, _call_llm_for_resource_optimization.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0300-resources/resources.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-RESOURCE-OPTIMIZER-PY-T01",
+      "successor_acceptance": "Deny a request over the active ceiling even with a favorable forecast. Release any partial reservation before the next admission."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-RESOURCE-PROVISIONER-PY",
+      "source_path": "features/resource_provisioner.py",
+      "source_blob_sha": "7be9fe1e5b53558c93b6305caa44bd41d8d11259",
+      "source_lines": [
+        1,
+        49
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The provision_resources body spans lines 18–37 and contains calls named log_event, sleep, random.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0300-resources/resources.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-RESOURCE-PROVISIONER-PY-T01",
+      "successor_acceptance": "Deny a request over the active ceiling even with a favorable forecast. Release any partial reservation before the next admission."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-RISK-ADJUSTED-PORTFOLIO-PY",
+      "source_path": "features/risk_adjusted_portfolio.py",
+      "source_blob_sha": "8bfd745f56dfb019fbd8a4c175f21b662f56811f",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The optimize_portfolio body spans lines 6–9 and contains calls named print.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-RISK-ADJUSTED-PORTFOLIO-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SDK-MANAGER-PY",
+      "source_path": "features/sdk_manager.py",
+      "source_blob_sha": "d70f3b8f4621df0f5ff82bb06ad615788301172e",
+      "source_lines": [
+        1,
+        166
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_sdk body spans lines 91–166 and contains calls named print, log_event, _get_exposed_capabilities, lower, dumps.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SDK-MANAGER-PY-T01",
+      "successor_acceptance": "Reject an unregistered extension before loading it. A registered extension must pass interface and permission checks before receiving a handle."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SECURE-COGNITIVE-DEFENSE-GRID-PY",
+      "source_path": "features/secure_cognitive_defense_grid.py",
+      "source_blob_sha": "559177ccb33af84e05446799c21c50400545d91c",
+      "source_lines": [
+        1,
+        167
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The filter_sensitive_data body spans lines 62–142 and contains calls named get, sub, upper, log_event, str.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SECURE-COGNITIVE-DEFENSE-GRID-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SECURITY-AUDITOR-PY",
+      "source_path": "features/security_auditor.py",
+      "source_blob_sha": "9db55fec7c4700ba5acf86f1da708fe16c2c2395",
+      "source_lines": [
+        1,
+        205
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The simulate_sast_scan body spans lines 77–119 and contains calls named print, log_event, get, _call_llm_for_security_analysis, join.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SECURITY-AUDITOR-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SELF-ARCHITECTING-ENGINE-PY",
+      "source_path": "features/self_architecting_engine.py",
+      "source_blob_sha": "259456c6daf47e8e5ea20556d6d8c368112694bc",
+      "source_lines": [
+        1,
+        348
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The refactor_architecture body spans lines 180–265 and contains calls named update_task_status, check_policy, get, dumps, _call_llm_for_architecture.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SELF-ARCHITECTING-ENGINE-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SELF-EVOLUTION-PY",
+      "source_path": "features/self_evolution.py",
+      "source_blob_sha": "02764d8462a0d0753a7b9769425fa6785826fff1",
+      "source_lines": [
+        1,
+        399
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The propose_code_improvement body spans lines 102–184 and contains calls named update_task_status, get_state, get_insights_on_model, check_policy, get.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SELF-EVOLUTION-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SELF-REPAIRING-AUTO-HEALING-PY",
+      "source_path": "features/self_repairing_auto_healing.py",
+      "source_blob_sha": "99a9540856e52c008654f392ca21e72b184ed29a",
+      "source_lines": [
+        1,
+        374
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The diagnose_and_plan_repair body spans lines 152–251 and contains calls named update_task_status, get_state, get, identify_knowledge_gaps, dumps.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SELF-REPAIRING-AUTO-HEALING-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SELF-REPLICATING-EXPANSION-PY",
+      "source_path": "features/self_replicating_expansion.py",
+      "source_blob_sha": "53eba33540ade23e5365b0760f33ea12edf36621",
+      "source_lines": [
+        1,
+        322
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The orchestrate_replication body spans lines 103–196 and contains calls named update_task_status, predict_future_states, develop_adaptive_strategy, get_state, check_policy.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/3500-evolution/evolution.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SELF-REPLICATING-EXPANSION-PY-T01",
+      "successor_acceptance": "Leave autonomous modification disabled. A proposed change must preserve the current version until independent evaluation, authorization and a rollback rehearsal succeed."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SENSORY-FUSION-PY",
+      "source_path": "features/sensory_fusion.py",
+      "source_blob_sha": "563c4663971286dfd14d56910f96897e5287d26a",
+      "source_lines": [
+        1,
+        116
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The fuse_sensory_data body spans lines 72–116 and contains calls named print, log_event, list, get, keys.",
+      "classification": "Experimental",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SENSORY-FUSION-PY-T01",
+      "successor_acceptance": "Evaluate a bounded synthetic input through a disabled-by-default adapter. Require a repeatable measurement and zero external actions before considering activation."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SPATIAL-INTELLIGENCE-PY",
+      "source_path": "features/spatial_intelligence.py",
+      "source_blob_sha": "270c0e84915fcfd989c42c751332745bdcae8b9f",
+      "source_lines": [
+        1,
+        172
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The analyze_image_spatially body spans lines 105–141 and contains calls named print, get, _call_spatial_llm, join, strftime.",
+      "classification": "Experimental",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SPATIAL-INTELLIGENCE-PY-T01",
+      "successor_acceptance": "Evaluate a bounded synthetic input through a disabled-by-default adapter. Require a repeatable measurement and zero external actions before considering activation."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-STRATEGIC-FORESIGHT-PY",
+      "source_path": "features/strategic_foresight.py",
+      "source_blob_sha": "6a8b4f00c0f76ed8338ab5347705430b141ee4c5",
+      "source_lines": [
+        1,
+        261
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The identify_opportunities_and_threats body spans lines 150–211 and contains calls named update_task_status, get_state, dumps, _call_llm_for_foresight, get.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-STRATEGIC-FORESIGHT-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SUPPLY-CHAIN-OPTIMIZATION-PY",
+      "source_path": "features/supply_chain_optimization.py",
+      "source_blob_sha": "4811c75d9b5f8713da6a6f98514001ad8f25a20c",
+      "source_lines": [
+        1,
+        19
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The optimize_supply_chain body spans lines 6–9 and contains calls named print.",
+      "classification": "Retire",
+      "review_status": "candidate",
+      "target_spec": null,
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SUPPLY-CHAIN-OPTIMIZATION-PY-T01",
+      "successor_acceptance": "Exclude this business function from core startup. Preserve the archived source and require an owner-approved export and retention decision for any discovered user data before removal.",
+      "exclusion": "optional-business-extension"
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-SWARM-VISUALIZER-PY",
+      "source_path": "features/swarm_visualizer.py",
+      "source_blob_sha": "d6479574db7ff3e63c868779ed64fb9aabcad8b5",
+      "source_lines": [
+        1,
+        99
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The log_event body spans lines 25–64 and contains calls named str, uuid4, isoformat, now, join.",
+      "classification": "Consolidate",
+      "review_status": "candidate",
+      "target_spec": "specifications/3100-observability/observability.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-SWARM-VISUALIZER-PY-T01",
+      "successor_acceptance": "Emit a synthetic event with a private sentinel. Require bounded, redacted observation in the owning workspace and no disclosure in a second workspace."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-TARIRO-CHATBOT-PY",
+      "source_path": "features/tariro_chatbot.py",
+      "source_blob_sha": "691e282ee0e86393c5982c48f38177ad30980ac8",
+      "source_lines": [
+        1,
+        51
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The chat_with_tariro body spans lines 19–51 and contains calls named create, log_event, str.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0400-intelligence/intelligence.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-TARIRO-CHATBOT-PY-T01",
+      "successor_acceptance": "Use a local-only profile with the preferred provider unavailable. Permit only an admitted local fallback and record the routing decision without raw prompts."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-TASK-AUTOMATION-PY",
+      "source_path": "features/task_automation.py",
+      "source_blob_sha": "f4ef74f0d193eea9f08da3039f6530dabbf00bbd",
+      "source_lines": [
+        1,
+        327
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_automation_script body spans lines 139–213 and contains calls named print, log_event, get, query_memory_rag, _call_llm_for_automation.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1300-workflows/workflows.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-TASK-AUTOMATION-PY-T01",
+      "successor_acceptance": "Replay a pinned workflow after an interrupted stage and verify that a completed operation is never submitted twice."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-THREAT-MODELER-PY",
+      "source_path": "features/threat_modeler.py",
+      "source_blob_sha": "e29352ba0e4fdb893d74cb3986fbe4f6d7826a7b",
+      "source_lines": [
+        1,
+        284
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The conduct_vulnerability_assessment body spans lines 153–218 and contains calls named update_task_status, get_state, dumps, _call_llm_for_threat_modeling, get.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-THREAT-MODELER-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-TOOL-FORGE-PY",
+      "source_path": "features/tool_forge.py",
+      "source_blob_sha": "d26ee1cbfd290fa99fe01f1b63a4d99ee9435898",
+      "source_lines": [
+        1,
+        346
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The design_new_tool body spans lines 103–206 and contains calls named update_task_status, get_state, identify_knowledge_gaps, get, dumps.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2200-tools/tools.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-TOOL-FORGE-PY-T01",
+      "successor_acceptance": "Treat generated tools as proposals until a reviewed manifest and explicit grant exist. Verify that unapproved registration cannot cause execution."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-UNIVERSAL-DEPLOYMENT-MANAGER-PY",
+      "source_path": "features/universal_deployment_manager.py",
+      "source_blob_sha": "468e3c3dab3a508946295a4e5885c38a396bf951",
+      "source_lines": [
+        1,
+        520
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The deploy_architecture body spans lines 101–194 and contains calls named update_task_status, check_policy, get, verify_design, dumps.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-UNIVERSAL-DEPLOYMENT-MANAGER-PY-T01",
+      "successor_acceptance": "Interrupt activation of a staged release and recover the last verified installation without repeating an external deployment."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-VULNERABILITY-REMEDIATION-PY",
+      "source_path": "features/vulnerability_remediation.py",
+      "source_blob_sha": "eb3b23eee8ead82217de3fe15780afced03bbd85",
+      "source_lines": [
+        1,
+        299
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The identify_vulnerabilities body spans lines 81–163 and contains calls named print, log_event, get, query_memory_rag, random.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-VULNERABILITY-REMEDIATION-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-WORKFLOW-OPTIMIZER-PY",
+      "source_path": "features/workflow_optimizer.py",
+      "source_blob_sha": "fabf80e167a293b08c93b3ad897eb85107b6cf1a",
+      "source_lines": [
+        1,
+        40
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The generate_workflow body spans lines 19–34 and contains calls named str, uuid4, open, join, dump.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/1300-workflows/workflows.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-WORKFLOW-OPTIMIZER-PY-T01",
+      "successor_acceptance": "Replay a pinned workflow after an interrupted stage and verify that a completed operation is never submitted twice."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-FEATURES-ZERO-TRUST-SEGMENTATION-PY",
+      "source_path": "features/zero_trust_segmentation.py",
+      "source_blob_sha": "29084096b71794637bf30359b00d6757a7d16ab5",
+      "source_lines": [
+        1,
+        276
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The deploy_segmentation_policy body spans lines 210–276 and contains calls named print, log_event, get, query_memory_rag, dumps.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-FEATURES-ZERO-TRUST-SEGMENTATION-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-LITELLM-CONFIG-YAML",
+      "source_path": "litellm_config.yaml",
+      "source_blob_sha": "94591e4a6e1ac328ba44c7951da7b0569272a6cd",
+      "source_lines": [
+        1,
+        37
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares model routing entries with provider and API base parameters.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0400-intelligence/intelligence.md",
+      "acceptance_id": "ZIP-LEG-FILE-LITELLM-CONFIG-YAML-T01",
+      "successor_acceptance": "Reject unapproved destinations before resolving or contacting a provider."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-REQUIREMENTS-TXT",
+      "source_path": "requirements.txt",
+      "source_blob_sha": "d3c710b5bfd23e985914ab7307c04ef7d62575f7",
+      "source_lines": [
+        1,
+        17
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Pins Python packages including Gradio, GitPython and Redis.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3300-deployment/deployment.md",
+      "acceptance_id": "ZIP-LEG-FILE-REQUIREMENTS-TXT-T01",
+      "successor_acceptance": "Generate a locked Rust dependency inventory and verify no hidden Python runtime requirement."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-SCRIPTS-SETUP-WORKSPACE-SH",
+      "source_path": "scripts/setup_workspace.sh",
+      "source_blob_sha": "0066a6147ce00862e3411104aaac3490316745c6",
+      "source_lines": [
+        1,
+        59
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Iterates over a list of directories and invokes mkdir under a selected base.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2500-storage/storage.md",
+      "acceptance_id": "ZIP-LEG-FILE-SCRIPTS-SETUP-WORKSPACE-SH-T01",
+      "successor_acceptance": "Reject an unauthorized root before creating directories and verify idempotent authorized setup."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-SCRIPTS-VERIFY-NO-NETWORK-PY",
+      "source_path": "scripts/verify_no_network.py",
+      "source_blob_sha": "e97d96ffd05fe7aa4ddfcb33eb282ef172776fe6",
+      "source_lines": [
+        1,
+        16
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The check_file body spans lines 2–12 and contains calls named endswith, open, parse, read, walk. Direct import inspection cannot establish runtime isolation.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2600-networking/networking.md",
+      "acceptance_id": "ZIP-LEG-FILE-SCRIPTS-VERIFY-NO-NETWORK-PY-T01",
+      "successor_acceptance": "Run an offline fixture with a denied network request. Require zero outbound traffic and a recorded denial independent of source text."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-SECCOMP-JSON",
+      "source_path": "seccomp.json",
+      "source_blob_sha": "d2f7540ad5a8ffb3f84b92bab4addde4d3673148",
+      "source_lines": [
+        1,
+        6
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Declares a default action and syscall entries.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-SECCOMP-JSON-T01",
+      "successor_acceptance": "Refuse a workload if the host cannot enforce every mandatory isolation rule."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-ADAPTIVE-MODEL-ROUTER-PY",
+      "source_path": "tariro/core/adaptive_model_router.py",
+      "source_blob_sha": "b834fad43bd1140cd0deddacd0f65e3080d85b29",
+      "source_lines": [
+        1,
+        78
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Local preference narrows the candidates only when local models exist. Ranking then uses failure and latency scores. An offline policy must explicitly exclude remote candidates.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0400-intelligence/intelligence.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-ADAPTIVE-MODEL-ROUTER-PY-T01",
+      "successor_acceptance": "Use a local-only profile with the preferred provider unavailable. Permit only an admitted local fallback and record the routing decision without raw prompts."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-AGENT-REGISTRY-PY",
+      "source_path": "tariro/core/agent_registry.py",
+      "source_blob_sha": "befe8d7081417b8e01408927b7dbbba2a3107fe6",
+      "source_lines": [
+        1,
+        27
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Registration overwrites an existing agent ID after logging a warning. A successor must require the expected revision before replacement.",
+      "classification": "Consolidate",
+      "review_status": "candidate",
+      "target_spec": "specifications/1000-agents/agents.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-AGENT-REGISTRY-PY-T01",
+      "successor_acceptance": "Register two agents in distinct scopes with the same local label and prevent cross-workspace lookup or role escalation."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-DISTRIBUTED-TASK-QUEUE-PY",
+      "source_path": "tariro/core/distributed_task_queue.py",
+      "source_blob_sha": "c504acef15ce5fa823f8e9cd67493e7ac99f91a3",
+      "source_lines": [
+        1,
+        137
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The dequeue body spans lines 79–106 and contains calls named blpop, wait_for, get, loads, DistributedTask. Redis use is conditional on host configuration and availability.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0200-runtime/runtime.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-DISTRIBUTED-TASK-QUEUE-PY-T01",
+      "successor_acceptance": "Lose an acknowledgement, expire the worker lease and reject the old worker after reassignment. Prove one durable result without requiring a hosted queue."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-EVENT-BUS-PY",
+      "source_path": "tariro/core/event_bus.py",
+      "source_blob_sha": "e2365c81e9067f82c91fc6f9511563a6dddf3d7e",
+      "source_lines": [
+        1,
+        36
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Publication schedules coroutine listeners as tasks and directly invokes other listeners. Dispatch here does not prove durable delivery.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0200-runtime/runtime.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-EVENT-BUS-PY-T01",
+      "successor_acceptance": "Interrupt a listener, replay by stream position and prove that a subscriber failure does not lose the committed event."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-ISOLATED-WORKER-PY",
+      "source_path": "tariro/core/isolated_worker.py",
+      "source_blob_sha": "d93f04fbda3b8be04711a1430d81032ecdb0c80c",
+      "source_lines": [
+        1,
+        83
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The limit method converts memory to bytes and sets address-space and CPU ceilings. It does not establish full isolation.",
+      "classification": "Rewrite",
+      "review_status": "candidate",
+      "target_spec": "specifications/0200-runtime/runtime.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-ISOLATED-WORKER-PY-T01",
+      "successor_acceptance": "Refuse startup when required isolation cannot be enforced. Interrupt an admitted worker and verify resource release and durable task state."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-MODEL-REGISTRY-PY",
+      "source_path": "tariro/core/model_registry.py",
+      "source_blob_sha": "2f414c2df3d368355f8125e0d9c7662e77d52e60",
+      "source_lines": [
+        1,
+        27
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Registration overwrites an existing model ID after logging a warning. A successor must distinguish updates from conflicting registrations.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0600-model-management/model-management.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-MODEL-REGISTRY-PY-T01",
+      "successor_acceptance": "Import a model manifest containing an inline credential. Reject it before persistence and accept only an authorized opaque credential reference."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-MODELS-PY",
+      "source_path": "tariro/core/models.py",
+      "source_blob_sha": "0e5b24e933d87d20153fbf7d6e65a364e5a09663",
+      "source_lines": [
+        1,
+        37
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "RegisteredModel declares an optional API key field alongside endpoint and capability metadata. Agent and pipeline records share the module.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/0600-model-management/model-management.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-MODELS-PY-T01",
+      "successor_acceptance": "Import a model manifest containing an inline credential. Reject it before persistence and accept only an authorized opaque credential reference."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-OPEN-TELEMETRY-PY",
+      "source_path": "tariro/core/open_telemetry.py",
+      "source_blob_sha": "709c51c60706ed18aaaee1c38008cf724958acf2",
+      "source_lines": [
+        1,
+        47
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The trace body spans lines 31–47 and contains calls named info, duration.",
+      "classification": "Consolidate",
+      "review_status": "candidate",
+      "target_spec": "specifications/3100-observability/observability.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-OPEN-TELEMETRY-PY-T01",
+      "successor_acceptance": "Emit a synthetic event with a private sentinel. Require bounded, redacted observation in the owning workspace and no disclosure in a second workspace."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-PERSISTENCE-PY",
+      "source_path": "tariro/core/persistence.py",
+      "source_blob_sha": "d50403818d5067b6bc76ebc8ad0f73dad19572a0",
+      "source_lines": [
+        1,
+        72
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The get_state body spans lines 40–54 and contains calls named get, debug, loads, exists, open. The local path uses JSON files with keys in their names.",
+      "classification": "Rewrite",
+      "review_status": "candidate",
+      "target_spec": "specifications/2500-storage/storage.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-PERSISTENCE-PY-T01",
+      "successor_acceptance": "Import a synthetic record into a private generation, interrupt activation and verify that the prior snapshot and revision remain readable."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-REGISTRY-PY",
+      "source_path": "tariro/core/registry.py",
+      "source_blob_sha": "278aaa6b0db4ad2d289001719767360c8dee3904",
+      "source_lines": [
+        1,
+        58
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The load_module_from_path body spans lines 28–58 and contains calls named join, exists, error, spec_from_file_location, module_from_spec. The module loader calls exec_module on a dynamically selected module.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2900-plugins/plugins.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-REGISTRY-PY-T01",
+      "successor_acceptance": "Reject an unregistered extension before loading it. A registered extension must pass interface and permission checks before receiving a handle."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-SECURITY-PY",
+      "source_path": "tariro/core/security.py",
+      "source_blob_sha": "d5e4b361fc9d300f762ce788846fc0fcb2c27637",
+      "source_lines": [
+        1,
+        31
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The placeholder policy logs context and permits unmatched policies. The successor must deny unknown policy names without logging the request body.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2300-security/security.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-SECURITY-PY-T01",
+      "successor_acceptance": "Keep automatic changes disabled until the security owner approves the boundary. Verify a synthetic advisory cannot trigger an unapproved state change or expose secret material."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-CORE-TELEMETRY-PY",
+      "source_path": "tariro/core/telemetry.py",
+      "source_blob_sha": "15844a8e655b4910d367fb629c15291ba77c3446",
+      "source_lines": [
+        1,
+        20
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The record_metric body spans lines 17–20 and contains calls named join, items, info.",
+      "classification": "Consolidate",
+      "review_status": "candidate",
+      "target_spec": "specifications/3100-observability/observability.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-CORE-TELEMETRY-PY-T01",
+      "successor_acceptance": "Emit a synthetic event with a private sentinel. Require bounded, redacted observation in the owning workspace and no disclosure in a second workspace."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-RUNTIME-AUTONOMY-RUNTIME-PY",
+      "source_path": "tariro/runtime/autonomy_runtime.py",
+      "source_blob_sha": "c9a399704e394f312bf8d7784537e7b0caa30960",
+      "source_lines": [
+        1,
+        294
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The boot body spans lines 125–143 and contains calls named info, _verify_environment, _initialize_models, _initialize_agents, _initialize_pipeline.",
+      "classification": "Rewrite",
+      "review_status": "candidate",
+      "target_spec": "specifications/0200-runtime/runtime.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-RUNTIME-AUTONOMY-RUNTIME-PY-T01",
+      "successor_acceptance": "Refuse startup when required isolation cannot be enforced. Interrupt an admitted worker and verify resource release and durable task state."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TARIRO-FEATURES-PY",
+      "source_path": "tariro_features.py",
+      "source_blob_sha": "78c6fe7d6a6ee70fcd87d8aee9d99c05fc1ede57",
+      "source_lines": [
+        1,
+        91
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The assess_agi_output body spans lines 35–43 and contains calls named print.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2200-tools/tools.md",
+      "acceptance_id": "ZIP-LEG-FILE-TARIRO-FEATURES-PY-T01",
+      "successor_acceptance": "Treat generated tools as proposals until a reviewed manifest and explicit grant exist. Verify that unapproved registration cannot cause execution."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-TOOL-FORGE-PY",
+      "source_path": "tool_forge.py",
+      "source_blob_sha": "e0ccacf2e8193baf5f5b3374913735fb54257023",
+      "source_lines": [
+        1,
+        268
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The n1_test_tool body spans lines 168–254 and contains calls named ValueError, open, load, items, get.",
+      "classification": "Blocked",
+      "review_status": "candidate",
+      "target_spec": "specifications/2200-tools/tools.md",
+      "acceptance_id": "ZIP-LEG-FILE-TOOL-FORGE-PY-T01",
+      "successor_acceptance": "Treat generated tools as proposals until a reviewed manifest and explicit grant exist. Verify that unapproved registration cannot cause execution."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-VISUALIZATION-SERVER-JS",
+      "source_path": "visualization_server.js",
+      "source_blob_sha": "697a17d2a27a453794f67bf65e94377cededcc35",
+      "source_lines": [
+        1,
+        47
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "Creates an HTTP server, accumulates request chunks and writes responses through the Node HTTP API.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/3100-observability/observability.md",
+      "acceptance_id": "ZIP-LEG-FILE-VISUALIZATION-SERVER-JS-T01",
+      "successor_acceptance": "Emit a synthetic event with a private sentinel. Require bounded, redacted observation in the owning workspace and no disclosure in a second workspace."
+    },
+    {
+      "feature_id": "ZIP-LEG-FILE-WORKSPACE-INIT-PY",
+      "source_path": "workspace/__init__.py",
+      "source_blob_sha": "b40eb0703ccf6bc6b01d44f724d3f8fc197a9474",
+      "source_lines": [
+        1,
+        90
+      ],
+      "evidence_kind": "static",
+      "observed_behavior": "The setup_workspace body spans lines 61–73 and contains calls named join, exists, makedirs, debug, info.",
+      "classification": "Redesign",
+      "review_status": "candidate",
+      "target_spec": "specifications/2500-storage/storage.md",
+      "acceptance_id": "ZIP-LEG-FILE-WORKSPACE-INIT-PY-T01",
+      "successor_acceptance": "Initialize a new private workspace twice and verify identical ownership. Reject a path outside its authorized root before creating files."
     }
   ]
 }
