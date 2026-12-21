@@ -20,7 +20,11 @@ pub(crate) fn bind(loopback: bool, auth: bool, remote_grant: bool, tls: bool) ->
 }
 #[test]
 fn example() {
-    assert_eq!(bind(true, true, false, false), true);
+    assert!(bind(true, true, false, false));
+    assert!(!bind(true, false, false, false));
+    assert!(!bind(false, false, true, true));
+    assert!(!bind(false, true, true, false));
+    assert!(bind(false, true, true, true));
     assert_eq!(bind(false, true, false, true), false);
 }
 ```

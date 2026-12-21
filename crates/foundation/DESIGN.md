@@ -37,8 +37,10 @@ Reject nil IDs where identity is required, unknown digest algorithms, negative o
 
 - `InvalidIdentifier`
 - `LimitExceeded`
-- `UnsupportedVersion`
+- `UnsupportedDigestAlgorithm`
 - `Cancelled`
+
+Version negotiation returns `None` for incompatible majors. The caller maps that result to its own `UnsupportedVersion` code as specified by the [compatibility contract](specifications/modules/contracts/compatibility.md).
 
 Report the specific limiting field or missing capability and preserve safe status/evidence. A transient failure is retryable only at a documented idempotent boundary. Revalidate permissions before retries and reconcile uncertain effects before repeating writes.
 

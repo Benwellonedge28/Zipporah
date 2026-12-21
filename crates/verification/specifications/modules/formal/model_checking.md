@@ -12,77 +12,60 @@ Run deterministic exploration or qualified checker under resource/state budget. 
 
 For exhaustive success visit successors in stable key order and deduplicate exact states. Retain witnesses on violation. A live frontier cannot establish validity.
 
-Apply the [component decision rules](../../../DESIGN.md) before constructing these private inputs. Evaluate guards in source order. The fixture changes one observation at a time and requires the indicated first failure.
+After checking the model digest and admission, use node zero as the initial state of this finite graph example. Require sorted, unique successor IDs in range and a total violation predicate. Visit the smallest pending ID, count distinct states and remove previously visited nodes from the frontier. A violation returns a witness state. The limit counts inspected states. At the exact limit a nonempty frontier is incomplete. Complete applies only to the supplied closed model. A missing transition relation or stale pin invalidates the input before exploration.
+
+The fixed 64-state example uses two bitsets and linear time in nodes and edges. The owner must enforce tighter configured bounds and cancellation before accepting evidence. Production evidence includes the pinned model and replayable path to a violation.
 
 ```rust
+#![forbid(unsafe_code)]
 #[derive(Debug, PartialEq, Eq)]
-enum Stop {
-    EvidenceStale,
-    BudgetExceeded,
-    EvidenceMissing,
-    FactUnverified,
+enum Verdict {
+    Complete,
+    Incomplete,
+    Violation(usize),
+    Unsupported,
 }
-struct Facts {
-    expected_model: [u8; 32],
-    observed_model: [u8; 32],
-    bounds_admitted: bool,
-    frontier_empty: bool,
-    transitions_complete: bool,
+fn explore(edges: &[&[usize]], bad: &[bool], limit: usize) -> Verdict {
+    if edges.is_empty()
+        || edges.len() > 64
+        || edges.len() != bad.len()
+        || edges.iter().any(|e| {
+            e.len() > 64
+                || e.windows(2).any(|w| w[0] >= w[1])
+                || e.iter().any(|&n| n >= edges.len())
+        })
+    {
+        return Verdict::Unsupported;
+    }
+    let mut pending = 1u64;
+    let mut seen = 0u64;
+    while pending != 0 {
+        if seen.count_ones() as usize >= limit {
+            return Verdict::Incomplete;
+        }
+        let n = pending.trailing_zeros() as usize;
+        seen |= 1u64 << n;
+        if bad[n] {
+            return Verdict::Violation(n);
+        }
+        for &target in edges[n] {
+            pending |= 1u64 << target;
+        }
+        pending &= !seen;
+    }
+    Verdict::Complete
 }
-fn check(x: &Facts) -> Result<(), Stop> {
-    if x.expected_model != x.observed_model {
-        return Err(Stop::EvidenceStale);
-    }
-    if !x.bounds_admitted {
-        return Err(Stop::BudgetExceeded);
-    }
-    if !x.frontier_empty {
-        return Err(Stop::EvidenceMissing);
-    }
-    if !x.transitions_complete {
-        return Err(Stop::FactUnverified);
-    }
-    Ok(())
-}
-
 #[test]
 fn verification_formal_model_checking() {
-    let ok = Facts {
-        expected_model: [1; 32],
-        observed_model: [1; 32],
-        bounds_admitted: true,
-        frontier_empty: true,
-        transitions_complete: true,
-    };
-    assert_eq!(check(&ok), Ok(()));
+    let graph: &[&[usize]] = &[&[1, 2], &[0, 2], &[2]];
+    assert_eq!(explore(graph, &[false; 3], 2), Verdict::Incomplete);
+    assert_eq!(explore(graph, &[false; 3], 3), Verdict::Complete);
     assert_eq!(
-        check(&Facts {
-            observed_model: [2; 32],
-            ..ok
-        }),
-        Err(Stop::EvidenceStale)
+        explore(graph, &[false, true, true], 2),
+        Verdict::Violation(1)
     );
-    assert_eq!(
-        check(&Facts {
-            bounds_admitted: false,
-            ..ok
-        }),
-        Err(Stop::BudgetExceeded)
-    );
-    assert_eq!(
-        check(&Facts {
-            frontier_empty: false,
-            ..ok
-        }),
-        Err(Stop::EvidenceMissing)
-    );
-    assert_eq!(
-        check(&Facts {
-            transitions_complete: false,
-            ..ok
-        }),
-        Err(Stop::FactUnverified)
-    );
+    assert_eq!(explore(&[&[1]], &[false], 2), Verdict::Unsupported);
+    assert_eq!(explore(&[&[]], &[false], 0), Verdict::Incomplete);
 }
 ```
 

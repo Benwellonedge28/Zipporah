@@ -19,3 +19,38 @@ Validate base defaults against their declared schema. For v1 input, stage a v2 c
 Apply a valid reload to a future shutdown operation when it first accepts. An accepted shutdown retains its sampled deadline and configuration provenance through replay and cleanup. Mandatory revocation continues to fence execution and effects under live policy. A reload never reopens intake or extends cleanup authority.
 
 **ZIP-CONFIGURATION-RESOURCES-T01.** Permute unordered inputs and verify the normalized snapshot digest is identical. Reject a workspace network enable under offline organization policy, and keep the previous complete snapshot after an invalid reload. A derived bound and an explicit zero retain distinct representations at the admission boundary. Verify v1 migration keeps original bytes and all old values, records the release origin, and denies a missing v2 key, an invalid v1 key and an unavailable verified baseline. Apply a tighter installed ceiling and reload during an active drain. Confirm only a future operation uses the new bound. See the [drain policy fixtures](../../../../contracts/acceptance/runtime/drain-policy-fixtures.json).
+
+## Typed reload decision
+
+Preserve TOML node types through validation. Numeric schema equality cannot prove integer provenance. After schema, registry and policy checks, revalidate the resolved inclusive page bounds together before swapping a snapshot. A failed reload must leave subsequent admissions on the last valid revision. The following decision isolates the page fields within a serialized installation. Production installation also checks the expected policy revision and replaces the complete configuration atomically.
+
+```rust
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Pages {
+    revision: u64,
+    default: u64,
+    maximum: u64,
+}
+fn install(active: &mut Pages, default: Option<i64>, maximum: Option<i64>) -> Option<()> {
+    // Only actual TOML integers supply Some. Reject floats before conversion.
+    let default = u64::try_from(default?).ok()?;
+    let maximum = u64::try_from(maximum?).ok()?;
+    if default == 0 || default > maximum {
+        return None;
+    }
+    let revision = active.revision.checked_add(1)?;
+    *active = Pages { revision, default, maximum };
+    Some(())
+}
+#[test]
+fn reload() {
+    let prior = Pages { revision: 7, default: 10, maximum: 100 };
+    let mut active = prior;
+    for value in [None, Some(-1), Some(0), Some(101)] {
+        assert_eq!(install(&mut active, value, Some(100)), None);
+        assert_eq!(active, prior);
+    }
+    install(&mut active, Some(20), Some(20)).unwrap();
+    assert_eq!(active, Pages { revision: 8, default: 20, maximum: 20 });
+}
+```
