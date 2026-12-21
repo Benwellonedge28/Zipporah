@@ -26,6 +26,10 @@ struct Request {
     offset: usize,
     class: u8,
     dest: u8,
+    tenant: u8,
+    locality: u8,
+    admitted: usize,
+    grant: u64,
 }
 const FIRST: Request = Request {
     node: 'A',
@@ -35,12 +39,16 @@ const FIRST: Request = Request {
     offset: 0,
     class: 1,
     dest: 1,
+    tenant: 1,
+    locality: 1,
+    admitted: 8,
+    grant: 7,
 };
 fn proof(r: Request) {
     fs::write(
         "proof",
         format!(
-            "fixture-v1|{}|{}|{}|{}|50|{}|{}|{}|8|{}",
+            "fixture-v2|{}|{}|{}|{}|50|{}|{}|{}|{}|{}|{}|{}|8|{}",
             r.node,
             r.channel,
             r.task,
@@ -48,6 +56,10 @@ fn proof(r: Request) {
             r.offset,
             r.class,
             r.dest,
+            r.tenant,
+            r.locality,
+            r.admitted,
+            r.grant,
             hash(DATA)
         ),
     )
@@ -109,17 +121,27 @@ fn authenticate(r: Request, channel: u8, task: u8, now: u64) -> bool {
 #[derive(Debug, PartialEq)]
 enum Outcome {
     Denied,
-    Identity,
+    MembershipDenied,
     Invalid,
+    RemoteResultInvalid,
     Prefix,
     Visible,
 }
 use Outcome::*;
+fn allowed(r: Request, current_grant: u64) -> bool {
+    r.node == 'A'
+        && r.class == 1
+        && r.dest == 1
+        && r.tenant == 1
+        && r.locality == 1
+        && r.grant == current_grant
+        && r.admitted >= DATA.len()
+}
 fn transfer(r: Request, bytes: &[u8], live: bool, sent: &mut usize) -> Outcome {
     if !authenticate(r, 1, 7, 49) {
-        return Identity;
+        return MembershipDenied;
     }
-    if r.node != 'A' || r.class != 1 || r.dest != 1 {
+    if !allowed(r, 7) {
         return Denied;
     }
     if !matches!(r.offset, 0 | 4) || bytes.len() != 4 || Path::new("visible").exists() {
@@ -133,17 +155,21 @@ fn transfer(r: Request, bytes: &[u8], live: bool, sent: &mut usize) -> Outcome {
     if staged.len() != r.offset || hash(&staged) != hash(&DATA[..r.offset]) {
         return Invalid;
     }
-    if !live {
+    // Inject a grant revision change immediately before handoff.
+    if !allowed(r, if live { 7 } else { 8 }) {
         return Denied;
     }
     *sent += bytes.len();
     if hash(bytes) != hash(&DATA[r.offset..r.offset + 4]) {
-        return Invalid;
+        return RemoteResultInvalid;
     }
     staged.extend_from_slice(bytes);
     let mut file = File::create_new("pending").unwrap();
     file.write_all(&staged).unwrap();
     file.sync_all().unwrap();
+    if staged.len() == 8 && std::env::args().nth(1).as_deref() == Some("resume") {
+        std::process::exit(42);
+    }
     finish(staged.len())
 }
 fn bounded(path: &str) -> std::io::Result<Vec<u8>> {
@@ -176,8 +202,22 @@ fn start() {
     assert!(!authenticate(FIRST, 1, 8, 49));
     assert!(!authenticate(FIRST, 1, 7, 50));
     assert!(!authenticate(Request { offset: 4, ..FIRST }, 1, 7, 49));
+    for altered in [
+        Request { tenant: 2, ..FIRST },
+        Request {
+            locality: 2,
+            ..FIRST
+        },
+        Request {
+            admitted: 9,
+            ..FIRST
+        },
+        Request { grant: 8, ..FIRST },
+    ] {
+        assert!(!authenticate(altered, 1, 7, 49));
+    }
     sign(FIRST, 'B');
-    assert_eq!(transfer(FIRST, b"abcd", true, &mut sent), Identity);
+    assert_eq!(transfer(FIRST, b"abcd", true, &mut sent), MembershipDenied);
     for (request, live) in [
         (
             Request {
@@ -204,6 +244,38 @@ fn start() {
             true,
         ),
         (Request { nonce: 5, ..FIRST }, false),
+        (
+            Request {
+                tenant: 2,
+                nonce: 20,
+                ..FIRST
+            },
+            true,
+        ),
+        (
+            Request {
+                locality: 2,
+                nonce: 21,
+                ..FIRST
+            },
+            true,
+        ),
+        (
+            Request {
+                admitted: 7,
+                nonce: 22,
+                ..FIRST
+            },
+            true,
+        ),
+        (
+            Request {
+                grant: 6,
+                nonce: 23,
+                ..FIRST
+            },
+            true,
+        ),
     ] {
         sign(request, request.node);
         assert_eq!(transfer(request, b"abcd", live, &mut sent), Denied);
@@ -218,18 +290,18 @@ fn start() {
 }
 fn resume() {
     let mut sent = 0;
-    assert_eq!(transfer(FIRST, b"abcd", true, &mut sent), Identity);
+    assert_eq!(transfer(FIRST, b"abcd", true, &mut sent), MembershipDenied);
     assert_eq!(fs::read("prefix").unwrap(), b"abcd");
     let tail = Request {
         offset: 4,
         nonce: 6,
         ..FIRST
     };
-    for (nonce, offset, bytes) in [
-        (6, 0, &b"abcd"[..]),
-        (7, 4, b"efghi"),
-        (8, 4, b"efg"),
-        (9, 4, b"efgx"),
+    for (nonce, offset, bytes, expected) in [
+        (6, 0, &b"abcd"[..], Invalid),
+        (7, 4, b"efghi", Invalid),
+        (8, 4, b"efg", Invalid),
+        (9, 4, b"efgx", RemoteResultInvalid),
     ] {
         let r = Request {
             nonce,
@@ -237,7 +309,7 @@ fn resume() {
             ..FIRST
         };
         sign(r, 'A');
-        assert_eq!(transfer(r, bytes, true, &mut sent), Invalid);
+        assert_eq!(transfer(r, bytes, true, &mut sent), expected);
         assert!(!Path::new("visible").exists());
         assert_eq!(fs::read("prefix").unwrap(), b"abcd");
     }
@@ -257,14 +329,46 @@ fn resume() {
     println!("full artifact digest mismatch blocked publication");
     let r = Request { nonce: 11, ..tail };
     sign(r, 'A');
-    assert_eq!(transfer(r, b"efgh", true, &mut sent), Visible);
+    transfer(r, b"efgh", true, &mut sent);
+    panic!("missed interruption");
+}
+fn recover() {
+    assert!(!Path::new("pending").exists());
+    assert_eq!(bounded("prefix").unwrap(), b"abcd");
+    assert!(!Path::new("visible").exists());
+    let mut sent = 0;
+    let r = Request {
+        offset: 4,
+        nonce: 11,
+        ..FIRST
+    };
+    assert_eq!(transfer(r, b"efgh", true, &mut sent), MembershipDenied);
+    assert_eq!(sent, 0);
+    assert!(!Path::new("visible").exists());
+    let fresh = Request { nonce: 12, ..r };
+    sign(fresh, 'A');
+    assert_eq!(transfer(fresh, b"efgh", true, &mut sent), Visible);
+    println!("interruption after sync, pending discard and fresh nonce recovery passed");
     assert_eq!(fs::read("visible").unwrap(), DATA);
-    assert_eq!(sent, 8);
+    assert_eq!(sent, 4);
     assert!(!Path::new("prefix").exists());
     println!("process restart, nonce replay, offset, length, corrupt prefix and tail, verified promotion passed");
 }
 fn main() {
-    match std::env::args().nth(1).as_deref() {
+    let lock = File::open(".").unwrap();
+    lock.try_lock().unwrap();
+    let phase = std::env::args().nth(1);
+    if phase.as_deref() == Some("recover") {
+        assert_eq!(bounded("pending").unwrap(), DATA);
+    }
+    // Only the lock holder can discard uncommitted staging bytes.
+    match fs::remove_file("pending") {
+        Ok(()) => File::open(".").unwrap().sync_all().unwrap(),
+        Err(e) if e.kind() == ErrorKind::NotFound => (),
+        Err(e) => panic!("{e}"),
+    }
+    match phase.as_deref() {
+        Some("recover") => recover(),
         Some("start") => start(),
         Some("resume") => resume(),
         _ => panic!("phase"),
