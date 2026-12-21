@@ -1,6 +1,6 @@
 # Ordered scoped delta
 
-**ZIP-SYNCHRONIZATION-CHANGE-SET-001 · v1.0 · Owner:** Synchronization maintainers. **Maturity:** D3 file contract draft.
+**ZIP-SYNCHRONIZATION-CHANGE-SET-001 · v1.0 · Owner:** Synchronization maintainers. **Maturity:** D4 candidate for the decision port. Independent review and service integration remain open.
 
 **Planned source:** `crates/synchronization/src/change_set.rs`
 
@@ -12,4 +12,53 @@ Normalize and validate unique operations, source base and evidence. Any denied p
 
 **ZIP-SYNCHRONIZATION-CHANGE-SET-T01.** Duplicate record ID with different payload conflicts.
 
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+## Proposed decision port
+
+Inspect every tuple of record, payload digest and delete flag. Reject unauthorized deletes or paths as one batch. Collapse exact repeats by record while preserving source order. Different payload or action under one ID conflicts. Return unique count.
+
+Apply the [component rules](../../DESIGN.md) for dependency ownership, type meanings, admission, effect fencing and recovery. The test isolates the changes predicate. Run the full scenario separately against the owning adapter.
+
+```rust
+#[allow(dead_code)]
+type Id = [u8; 16];
+#[allow(dead_code)]
+type Hash = [u8; 32];
+
+#[allow(dead_code)]
+pub(crate) enum Failure {
+    Invalid,
+    Denied,
+    Unsupported,
+    Limit,
+    Stale,
+    Conflict,
+    Cancelled,
+    Unknown,
+    ReplicaDenied,
+    IntegrityMismatch,
+    UnsupportedSchema,
+    Interrupted,
+    QueueFull,
+}
+
+#[allow(dead_code)]
+pub(crate) trait Decision {
+    fn normalize(
+        &mut self,
+        base: u64,
+        changes: &[(Id, Hash, bool)],
+        allow_delete: bool,
+    ) -> Result<u32, Failure>;
+}
+
+#[test]
+fn changes_boundary() {
+    let check = |same_id: bool, same_payload: bool| !same_id || same_payload;
+    assert!(check(false, true));
+    assert!(!check(true, false));
+}
+```
+
+## Service fixture
+
+Two entries with same key and different hashes give Conflict with no prefix applied. Repeating identical entries yields 1.

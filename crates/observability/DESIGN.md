@@ -69,7 +69,7 @@ Test disabled external export sends no network traffic and redaction canary stay
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. Local decision examples are candidates. Service qualification and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
@@ -84,3 +84,11 @@ The entries below specify file ownership, required behavior and test cases. They
 - [`redaction.rs`](specifications/modules/redaction.md)
 - [`exporters.rs`](specifications/modules/exporters.md)
 - [`retention.rs`](specifications/modules/retention.md)
+
+## Local decision boundary
+
+Resolve collector limits and export permission at the current workspace epoch. Count series, queue entries and encoded bytes before insertion under the collector lock. On overflow drop debug records and increment a bounded loss counter. Release the lock before transport. Revalidate destination and consent before sending a sanitized batch. Cancel queued work on revocation. Preserve independent audit receipts even on telemetry failure. Treat disabled or missing authorization as ExportDenied, invalid metadata as InvalidMetric and excess series as CardinalityLimit.
+
+The v1 examples are internal Safe Rust decisions. Numeric identities stand for validated scoped handles and digest arrays contain SHA-256 bytes. Inputs come from the named owner ports and must be admitted before entry. A boolean prerequisite is an authenticated observation in the fixture. Never accept it directly from a requester. These synchronous decisions own no persistent state or external resources. An absent prerequisite blocks action. Recheck cancellation and version before consuming any positive result. Preserve confirmed effects if cancellation races with publication.
+
+Run each Local decision v1 Rust block in isolation with `rustc --edition 2021 --test -Dwarnings case.rs -o case` and `./case`. The expected values cover the local predicate. Execute the separate acceptance requirement against the integrated owner before claiming conformance.

@@ -88,6 +88,16 @@ crates/inference/src/
 └── metrics.rs
 ```
 
+## Decision rules
+
+The engine validates a verified model pair from Models before reserving slots through Resources. Enforce `inference.max_loaded_generation_models` with one slot on personal and zero on minimal. Use fresh activation generations for each reload. Prepared becomes Running only after successful allocation, then Draining on cancellation, failure or end. Transition to Released only on verified cleanup. External transports are injected by composition and require separate policy approval.
+
+Each file proposes an internal stateless decision. Scalar inputs are copied from authenticated, revision-consistent observations. Counts and epochs are unsigned integers. Byte, token and millisecond quantities carry unit suffixes. Never accept caller-supplied approval flags as evidence. Missing mandatory observations deny admission. Resolve finite profile, policy and backend bounds before entry and take the tightest limit. Reject overflow before charging. Each function takes constant time and space with no external calls. Account for parsing and scans separately under caller limits.
+
+The caller owns handles and checks cancellation before work and before publication. Recheck authority and expected revision under the owner's serialization fence. Discard stale decisions and keep external calls outside locks. Precommit failures drop private scratch. Preserve any confirmed receipt and reconcile ambiguous effects before retry. These enums are internal and have no wire representation. Record only bounded reason codes and request references. Adapter qualification, persistent encoding and actual resource measurements remain separate review gates.
+
+Compile each module’s Rust block independently with `rustc --edition 2021 --test -Dwarnings decision.rs -o decision` and run `./decision` in a disposable directory. The assertions qualify only the proposed branch behavior. Exercise the integration scenarios below against the actual owner before release.
+
 ## Implementation and acceptance
 
 Implement value types and validation first. Wire the successful path through its typed interface and dependency ports. Add failure and cancellation handling before promoting the feature. Then verify this crate's contract with deterministic and negative fixtures.
@@ -96,7 +106,7 @@ Test mismatched tokenizer, bounded cancellation and controlled CPU fallback.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. They propose executable local decisions. Independent review and integration evidence remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

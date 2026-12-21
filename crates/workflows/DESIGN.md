@@ -18,6 +18,14 @@ First-party dependencies: [foundation](../foundation/DESIGN.md), [assignments](.
 
 Resolve `workflows.max_expanded_steps` and `workflows.max_nesting_depth` before expanding. Reject cycles and unbounded inputs. Guards are pure and their decisions durable. Reconcile unknown outcomes with their original identities. Compensation requires separate live authorization. See [typed errors](specifications/modules/error.md).
 
+## Executable decision scope
+
+The compiler binds observations to the immutable definition and its resolved adapter revisions. The executor combines that plan with one journal snapshot and the current authority epoch. Reject stale checkpoints before scheduling. Serialize conflicting jobs through Scheduler and compare the journal revision when appending. On cancellation before admission release local reservations. After admission preserve the original job identity, query outcome and block dependent jobs while unresolved. No compensating effect inherits the authority of the original job. Use elapsed milliseconds from the same monotonic clock domain for deadline checks. Never compare a persisted monotonic reading across boots.
+
+A file example using `Observation` defines a private, synchronous Rust predicate. Only the owning adapter may construct the record. Each field represents a checked observation, including any measured count or trusted policy decision. Missing evidence cannot be substituted with a permissive value. The first failed guard determines the local error. Production code imports the owning error type. The example has no wire representation, global state, locks or I/O. It uses constant stack space and bounded comparisons. Its caller charges input acquisition, evidence validation and any subsequent mutation separately. Recheck authority, cancellation and relevant versions before using a positive decision. Release borrowed inputs and unused reservations on all paths.
+
+To reproduce one decision, save its Rust fence as `decision.rs` in a fresh temporary directory and run `rustc --edition 2021 --test -Dwarnings decision.rs -o check` followed by `./check`. A passing assertion establishes only the stated local response to supplied observations. The acceptance scenario, service integration, platform measurements and independent design review remain separate obligations.
+
 ## Source layout
 
 Keep the master specification's module ownership and move a module only with an approved boundary change.

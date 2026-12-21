@@ -78,6 +78,16 @@ crates/providers/src/
 └── compute/
 ```
 
+## Decision rules
+
+Configuration supplies the ordered opt-in set. Security owns grants and credential resolution. Networking enforces the smaller of the caller deadline and `networking.request_deadline_ms` and rejects offline egress before DNS. Discovery yields descriptors only. Negotiation pins capability and version. Activation creates a scoped session. Revocation fences further sends. Settle or reconcile outstanding effects by original identity before closing.
+
+Each file proposes an internal stateless decision. Scalar inputs are copied from authenticated, revision-consistent observations. Counts and epochs are unsigned integers. Byte, token and millisecond quantities carry unit suffixes. Never accept caller-supplied approval flags as evidence. Missing mandatory observations deny admission. Resolve finite profile, policy and backend bounds before entry and take the tightest limit. Reject overflow before charging. Each function takes constant time and space with no external calls. Account for parsing and scans separately under caller limits.
+
+The caller owns handles and checks cancellation before work and before publication. Recheck authority and expected revision under the owner's serialization fence. Discard stale decisions and keep external calls outside locks. Precommit failures drop private scratch. Preserve any confirmed receipt and reconcile ambiguous effects before retry. These enums are internal and have no wire representation. Record only bounded reason codes and request references. Adapter qualification, persistent encoding and actual resource measurements remain separate review gates.
+
+Compile each module’s Rust block independently with `rustc --edition 2021 --test -Dwarnings decision.rs -o decision` and run `./decision` in a disposable directory. The assertions qualify only the proposed branch behavior. Exercise the integration scenarios below against the actual owner before release.
+
 ## Implementation and acceptance
 
 Implement value types and validation first. Wire the successful path through its typed interface and dependency ports. Add failure and cancellation handling before promoting the feature. Then verify this crate's contract with deterministic and negative fixtures.
@@ -86,7 +96,7 @@ Test unavailable provider, feature negotiation and token omission.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. They propose executable local decisions. Independent review and integration evidence remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)

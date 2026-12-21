@@ -69,7 +69,7 @@ Restore after interrupted update and verify artifact retention.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. Local decision examples are candidates. Service qualification and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
@@ -84,3 +84,13 @@ The entries below specify file ownership, required behavior and test cases. They
 - [`cleanup.rs`](specifications/modules/cleanup.md)
 - [`lifecycle.rs`](specifications/modules/lifecycle.md)
 - [`reporting.rs`](specifications/modules/reporting.md)
+
+## Local decision boundary
+
+The job owner pins an immutable target revision, manifest, approved operation list, bounded maintenance window, resource profile and policy epoch. Reject missing limits on scan entries, bytes, time or staging space. Pause during active migration or insufficient headroom. Retain backup roots and recovery objects until a verified restore and the end of retention. Never prune automatically on disk pressure.
+
+Serialize state updates by expected revision under the job lease. Record the approved intent and audit reference before mutation. Revalidate pins, reachability, grant and epoch at publication. An interrupted write requires inspection by intent ID before any retry. Hold uncertain data in quarantine and preserve the prior selector. Map invalid signatures to UpdateUntrusted, protected objects to ObjectPinned and failed restoration to RollbackFailed. Separate inconclusive observations from permission or capacity errors.
+
+The v1 examples are internal Safe Rust decisions. Numeric identities stand for validated scoped handles and digest arrays contain SHA-256 bytes. Inputs come from the named owner ports and must be admitted before entry. A boolean prerequisite is an authenticated observation in the fixture. Never accept it directly from a requester. These synchronous decisions own no persistent state or external resources. An absent prerequisite blocks action. Recheck cancellation and version before consuming any positive result. Preserve confirmed effects if cancellation races with publication.
+
+Run each Local decision v1 Rust block in isolation with `rustc --edition 2021 --test -Dwarnings case.rs -o case` and `./case`. The expected values cover the local predicate. Execute the separate acceptance requirement against the integrated owner before claiming conformance.

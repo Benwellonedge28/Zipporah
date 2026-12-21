@@ -73,7 +73,7 @@ Contract tests against previous supported versions and offline transport.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. Local decision examples are candidates. Service qualification and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
@@ -89,3 +89,11 @@ The entries below specify file ownership, required behavior and test cases. They
 - [`events.rs`](specifications/modules/events.md)
 - [`plugins.rs`](specifications/modules/plugins.md)
 - [`streaming.rs`](specifications/modules/streaming.md)
+
+## Local decision boundary
+
+Use the interoperability port for authenticated version negotiation. Pin endpoint, workspace, actor, request ID, expected revision and immutable payload digest. Before decoding reserve finite queue slots, body bytes and monotonic deadline from the selected profile. Drop request leases on completion or cancellation. Unsupported major versions map to UnsupportedServer, missing identity to AuthRequired and expired event history to CursorExpired. Separate TransportError before dispatch from an unknown mutation outcome. Reconcile submitted writes by original identity under current permission. Never invent a new key after disconnect.
+
+The v1 examples are internal Safe Rust decisions. Numeric identities stand for validated scoped handles and digest arrays contain SHA-256 bytes. Inputs come from the named owner ports and must be admitted before entry. A boolean prerequisite is an authenticated observation in the fixture. Never accept it directly from a requester. These synchronous decisions own no persistent state or external resources. An absent prerequisite blocks action. Recheck cancellation and version before consuming any positive result. Preserve confirmed effects if cancellation races with publication.
+
+Run each Local decision v1 Rust block in isolation with `rustc --edition 2021 --test -Dwarnings case.rs -o case` and `./case`. The expected values cover the local predicate. Execute the separate acceptance requirement against the integrated owner before claiming conformance.

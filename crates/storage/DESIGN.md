@@ -22,6 +22,14 @@ Promote verified immutable bytes before committing any metadata link. A staging 
 
 Resolve `storage.max_record_bytes` and `storage.max_transaction_operations` from typed configuration at composition. Intersect with backend ceilings and admitted byte and time budgets. Check available space before staging. Use [typed errors](specifications/modules/error.md) and reconcile ambiguous commit by its original transaction identity. Authorization, configuration and resource adapters remain injected. Foundation remains the only first-party dependency.
 
+## Executable decision scope
+
+The storage adapter derives each observation from a single authorized operation and a fenced backend generation. Do not combine facts from successive opens. Validate the caller before looking up existence. Keep secrets, raw keys and data out of errors. Take the writer fence before any object gate needed for the write, order multiple object gates by digest, and keep slow transfer outside metadata serialization. Use pins to bridge the gap. If a required lock cannot be acquired by the cutoff, release earlier reservations and report DeadlineExceeded before submission. Once submitted, retain the operation key and reconcile any uncertainty. Reopening or cancellation cannot convert a missing acknowledgement into an abort.
+
+A file example using `Observation` defines a private, synchronous Rust predicate. Only the owning adapter may construct the record. Each field represents a checked observation, including any measured count or trusted policy decision. Missing evidence cannot be substituted with a permissive value. The first failed guard determines the local error. Production code imports the owning error type. The example has no wire representation, global state, locks or I/O. It uses constant stack space and bounded comparisons. Its caller charges input acquisition, evidence validation and any subsequent mutation separately. Recheck authority, cancellation and relevant versions before using a positive decision. Release borrowed inputs and unused reservations on all paths.
+
+To reproduce one decision, save its Rust fence as `decision.rs` in a fresh temporary directory and run `rustc --edition 2021 --test -Dwarnings decision.rs -o check` followed by `./check`. A passing assertion establishes only the stated local response to supplied observations. The acceptance scenario, service integration, platform measurements and independent design review remain separate obligations.
+
 ## Source layout
 
 Keep the master specification's module ownership and move a module only with an approved boundary change.

@@ -71,7 +71,7 @@ Test attempted self-grant and proposal that weakens evidence gate.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. The internal decision interfaces are candidates for review.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
@@ -88,3 +88,18 @@ The entries below specify file ownership, required behavior and test cases. They
 - [`migration.rs`](specifications/modules/migration.md)
 - [`rollback.rs`](specifications/modules/rollback.md)
 - [`history.rs`](specifications/modules/history.md)
+
+## Internal decision interfaces
+
+Each crate-private method takes an immutable receiver bound by the caller to one authenticated principal, workspace, capability set, policy revision, record revision, monotonic deadline and cancellation signal. Keys are immutable SHA-256 content references to versioned scoped records or their canonical identifiers. A key carries no authority. Verified flags and observed counts come only from the declared dependency adapters under that snapshot. Never decode them as client assertions. Borrowed slices live only through the call. Returned values are owned.
+
+Resolve the active profile and tighter backend bounds before admission. Reject missing bounds, excessive bytes, count, depth or work as Limit. Validate scope before revealing state. Check cancellation and deadline at entry, each bounded iteration and before handoff. Never wrap counters. Charge scans including nested comparisons against remaining work. Reject malformed inputs as Invalid unless a more specific error is given. Use stable key order for ties. Hold no lock during external calls. Stage results privately and release temporary charges on all exits. The caller rechecks the epoch and original revision before publishing. Discard stale decisions and reconcile ambiguous submissions by pinned identity before retry. Record only the test ID, outcome and scoped evidence reference in ordinary diagnostics.
+
+These decisions have no independent persistence or wire format. Owning adapters enforce version checks and durable transitions. Tests use synthetic values and reduced key representations to exercise one predicate per file. Run the extracted Rust fence with `rustc --edition 2021 --test case.rs -o case-tests && ./case-tests`. Exercise the complete fixture in the integrated owner before acceptance. Independent review, adapter qualification and measured resource limits remain open.
+
+The following types live at the crate root. Each module imports the subset it uses.
+
+
+    pub type Key = [u8; 32];
+    pub enum Fault { Invalid, ScopeDenied, Stale, Conflict, Limit, Cancelled, Unsupported, GovernanceChangeDenied, BaselineUnavailable, ReviewRequired, RecoveryBlocked, EvaluationRegressed }
+    pub enum Gate { Passed, Failed, Skipped, Inconclusive }

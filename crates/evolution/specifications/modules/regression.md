@@ -1,6 +1,6 @@
 # Regression qualification rule
 
-**ZIP-EVOLUTION-REGRESSION-001 · v1.0 · Owner:** Evolution maintainers. **Maturity:** D3 file contract draft.
+**ZIP-EVOLUTION-REGRESSION-001 · v1.0 · Owner:** Evolution maintainers. **Maturity:** D4 candidate for the internal decision. Integration and independent review remain open.
 
 **Planned source:** `crates/evolution/src/regression.rs`
 
@@ -8,8 +8,26 @@
 
 Apply reviewed criteria to comparable observations and block mandatory regressions or missing evidence before review.
 
+## Internal decision
+
+Use the shared types, bounds, failure ordering and ownership rules in the [crate design](../../DESIGN.md). The proposed module interface is
+
+`pub(crate) trait RegressionDecision { fn check(&self, safety: Gate, slowdown_bps: u64, allowed_bps: u64) -> core::result::Result<bool, Fault>; }`
+
+Check mandatory safety before comparing basis-point slowdown against approved tolerance. Failed safety yields EvaluationRegressed. Missing safety yields ReviewRequired. Return true only within tolerance.
+
 ## Acceptance
 
 **ZIP-EVOLUTION-REGRESSION-T01.** Changed fallback behavior that weakens safety blocks candidate.
 
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+A weaker fallback safety gate marked Failed blocks even a zero slowdown with EvaluationRegressed.
+
+Isolated predicate example for this fixture
+
+```rust
+#[test]
+fn regression_case() {
+    let pass = |safe: bool, slow: u64| safe && slow <= 100;
+    assert!(!pass(false, 0));
+}
+```

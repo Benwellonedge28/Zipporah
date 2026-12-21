@@ -1,6 +1,6 @@
 # Reviewed evolution migration
 
-**ZIP-EVOLUTION-MIGRATION-001 · v1.0 · Owner:** Evolution maintainers. **Maturity:** D3 file contract draft.
+**ZIP-EVOLUTION-MIGRATION-001 · v1.0 · Owner:** Evolution maintainers. **Maturity:** D4 candidate for the internal decision. Integration and independent review remain open.
 
 **Planned source:** `crates/evolution/src/migration.rs`
 
@@ -8,8 +8,25 @@
 
 Stage validated compatible changes, verify state and qualified recovery under explicit scope; retain baseline until evidence permits transition.
 
+## Internal decision
+
+Use the shared types, bounds, failure ordering and ownership rules in the [crate design](../../DESIGN.md). The proposed module interface is
+
+`pub(crate) trait MigrationDecision { fn stage(&self, schema: Key, supported: &[Key], recovery: Key, verified: bool) -> core::result::Result<Key, Fault>; }`
+
+Check persisted schema membership before staging. Unknown schema yields Unsupported. Require a qualified recovery pin and verified staged state before returning the recovery key. Failed verification yields RecoveryBlocked. Keep the old generation.
+
 ## Acceptance
 
 **ZIP-EVOLUTION-MIGRATION-T01.** Unknown persisted schema blocks activation.
 
-Before D4, review this file against the component's owning API, error and resource contracts. Define any remaining concrete Rust types, dependencies and fixtures at their respective boundaries. Record independent design review and validation before D5.
+Present schema V3 when only V1 and V2 are readable. Expect Unsupported and no selector change.
+
+Isolated predicate example for this fixture
+
+```rust
+#[test]
+fn migration_case() {
+    assert!(![1, 2].contains(&3));
+}
+```

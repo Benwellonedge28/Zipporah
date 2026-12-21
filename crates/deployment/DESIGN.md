@@ -77,7 +77,7 @@ Test package substitution, partial rollout and failed health verification.
 
 ## Planned source-file contracts
 
-The entries below specify file ownership, required behavior and test cases. They are D3 drafts. Exact signature and test qualification is tracked until independent review.
+The entries below specify file ownership, required behavior and test cases. Local decision examples are candidates. Service qualification and independent review remain open.
 
 - [`lib.rs`](specifications/modules/lib.md)
 - [`error.rs`](specifications/modules/error.md)
@@ -98,3 +98,13 @@ The entries below specify file ownership, required behavior and test cases. They
 - [`providers/server.rs`](specifications/modules/providers/server.md)
 - [`providers/cloud.rs`](specifications/modules/providers/cloud.md)
 - [`reporting.rs`](specifications/modules/reporting.md)
+
+## Local decision boundary
+
+The release coordinator supplies a single authenticated plan snapshot keyed by release digest, target identity, environment, tenant, policy revision and stage. Read immutable bytes by verified digest. Admit the manifest, entry count, expanded byte total, probe deadline and stage fanout under the active target profile. Missing bounds deny staging. Use the named verification, governance, storage and networking ports above. A build result never supplies release authority.
+
+Before any external call, atomically compare the target revision and worker epoch, recheck the exact grant and persist one intent with a stable operation key. Release locks before calling a provider. Persist its observed receipt and health evidence before advancing. A timeout after submission freezes that stage for status reconciliation with the same identity. Do not infer failure from silence. Preserve the last compatible generation and any failed package evidence until retention permits removal. Map trust failures to SignatureInvalid, authorization or unsupported choices to ReleaseDenied, failing probes to HealthCheckFailed and unsafe rollback to RollbackBlocked. Preserve pending outcomes separately.
+
+The v1 examples are internal Safe Rust decisions. Numeric identities stand for validated scoped handles and digest arrays contain SHA-256 bytes. Inputs come from the named owner ports and must be admitted before entry. A boolean prerequisite is an authenticated observation in the fixture. Never accept it directly from a requester. These synchronous decisions own no persistent state or external resources. An absent prerequisite blocks action. Recheck cancellation and version before consuming any positive result. Preserve confirmed effects if cancellation races with publication.
+
+Run each Local decision v1 Rust block in isolation with `rustc --edition 2021 --test -Dwarnings case.rs -o case` and `./case`. The expected values cover the local predicate. Execute the separate acceptance requirement against the integrated owner before claiming conformance.
