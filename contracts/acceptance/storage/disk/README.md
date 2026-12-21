@@ -30,3 +30,13 @@ Before each kill scenario the test checks missing runtime storage, another attem
 - crates/events/specifications/modules/deduplication.md
 
 The test fixes one consumer, stream, operation and fenced recovery owner. It assumes authenticated observations and uses a numeric token for an already verified digest. It exercises process loss on Linux. Concurrent claim changes, real adapter authentication, envelope encoding, retry policy and power loss remain untested. This is a reference fixture.
+
+## Restarted scheduler and competing processes
+
+The retry.rs extension uses Rust 1.89 or newer for File::lock and Linux util-linux prlimit. Run the check.sh command above. The reference scenario draws on crates/scheduler/specifications/modules/{retry,deadline,persistence}.md and scheduler fixtures 001, 005 and 006 at b8e558f.
+
+A child dies on either side of the immediate retry commit. The parent checks the durable revision, jitter and wake before recovery. A fixed synthetic clock stays at tick 20 during restart. Replaying at 25 must preserve tick 38. Independent negative probes use missing or different clock evidence, early wake, deadline equality and revoked authority. They are alternative observations, not a sequence of clock readings.
+
+Two children wait on pipes and compete for one reservation intent under a shared advisory file lock and durable revision check. A third stale request must fail. The persisted charge stays at one because reservation precedes dispatch. This tests cooperating local processes only. Production clock attestation, multi-host coordination and external worker handoff remain open.
+
+A separate child inherits a hard and soft limit of 32 descriptors. It must reach Linux EMFILE, close one handle and open another. This tests one kernel resource limit. It provides no filesystem, network or process-tree isolation.
