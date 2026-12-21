@@ -1,0 +1,33 @@
+name: Locked dependency policy
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Locked dependency policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c .github/locked.sha256
+          for manifest in Cargo.toml contracts/acceptance/storage/disk/Cargo.toml; do
+            cargo metadata --format-version 1 --frozen --manifest-path "$manifest" |
+              jq -e 'all(.packages[]; .source == null or
+                (.source == "registry+https://github.com/rust-lang/crates.io-index" and
+                (.license == "MIT" or .license == "MIT OR Apache-2.0" or .license == "Apache-2.0 OR MIT")))'
+            cargo tree --workspace --all-features --frozen --manifest-path "$manifest" --prefix none -e normal,build,dev -f '{p} {f}' |
+              sed -E 's/ +$//;s/ \(\*\)$//;/^$/d;/\(\//d' | LC_ALL=C sort -u > "$RUNNER_TEMP/features"
+            if [[ "$manifest" == Cargo.toml ]]; then
+              diff -u .github/features.txt "$RUNNER_TEMP/features"
+            else
+              grep -E '^(libc|redb) ' .github/features.txt | diff -u - "$RUNNER_TEMP/features"
+            fi
+          done

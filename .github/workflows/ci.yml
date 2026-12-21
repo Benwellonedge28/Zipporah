@@ -1,0 +1,71 @@
+name: Zipporah CI
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  format:
+    uses: ./.github/workflows/format.yml
+  clippy:
+    uses: ./.github/workflows/clippy.yml
+  unit-tests:
+    uses: ./.github/workflows/unit-tests.yml
+  integration-tests:
+    uses: ./.github/workflows/integration-tests.yml
+  acceptance-tests:
+    uses: ./.github/workflows/acceptance-tests.yml
+  security-audit:
+    uses: ./.github/workflows/security-audit.yml
+  dependency-policy:
+    uses: ./.github/workflows/dependency-policy.yml
+  unsafe-code-policy:
+    uses: ./.github/workflows/unsafe-code-policy.yml
+  documentation:
+    uses: ./.github/workflows/documentation.yml
+  compatibility:
+    uses: ./.github/workflows/compatibility.yml
+  fuzzing:
+    uses: ./.github/workflows/fuzzing.yml
+  benchmarks:
+    uses: ./.github/workflows/benchmarks.yml
+  sbom:
+    uses: ./.github/workflows/sbom.yml
+  reproducibility:
+    uses: ./.github/workflows/reproducibility.yml
+  packaging:
+    uses: ./.github/workflows/packaging.yml
+  verified:
+    if: ${{ always() }}
+    needs:
+      - format
+      - clippy
+      - unit-tests
+      - integration-tests
+      - acceptance-tests
+      - security-audit
+      - dependency-policy
+      - unsafe-code-policy
+      - documentation
+      - compatibility
+      - fuzzing
+      - benchmarks
+      - sbom
+      - reproducibility
+      - packaging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'length == 15 and all(.[]; .result == "success")' <<< "$RESULTS"

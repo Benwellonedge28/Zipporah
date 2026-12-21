@@ -1,0 +1,22 @@
+name: Release and process tests
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Release and process tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --workspace --release --frozen
+          cargo build -p journal --example queue --release --frozen
+          python3 contracts/acceptance/journal/check_queue.py target/release/examples/queue

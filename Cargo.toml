@@ -5,3 +5,8 @@ exclude = ["contracts/acceptance/storage/disk"]
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"

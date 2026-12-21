@@ -1,0 +1,17 @@
+name: Verify stable Rust and fetch locked dependencies
+description: Compare the pinned compiler with the current stable release before building
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        rustup toolchain install stable --profile minimal --no-self-update
+        rustup show active-toolchain
+        rustc --version --verbose
+        test "$(rustc -V)" = "$(rustc +stable -V)" || {
+          echo "::error::Update rust-toolchain.toml to the current stable release"
+          exit 1
+        }
+        cargo fetch --locked
+        cargo fetch --locked --manifest-path contracts/acceptance/storage/disk/Cargo.toml
