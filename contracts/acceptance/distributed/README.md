@@ -30,4 +30,14 @@ Base 4c4cf9a. Selected requirements come from crates/identity/specifications/mod
 
 The signed transfer test exits the activation subprocess before rename and after directory sync. It verifies the old generation can finish the first chunk before activation. After activation, requests signed with the previous key receive zero bytes even when the TLS name still matches. The new key resumes the same artifact. Revocation after signing but before authorization prevents release. TLS trust validation and application authorization are separate steps. These tests do not invalidate the certificate at the CA.
 
-The eighth check races two local processes 32 times against a reset fixture. Exactly one update from generation 1 can commit. A losing revocation is stale and would require reconciliation by the caller. Tests assume pre-enrolled keys and a trusted local disk. Production provider recovery, credential provisioning, distributed revocation propagation, and revocation between authorization and network write remain unqualified.
+The competing activation check races two local processes 32 times against a reset fixture. Exactly one update from generation 1 can commit. A losing generation-specific revocation is stale. The caller now explicitly follows up with an authorized service-wide revocation. Tests assume pre-enrolled keys and a trusted local disk. Production provider recovery, credential provisioning, distributed revocation propagation, and revocation between authorization and network write remain unqualified.
+
+## Provider response loss
+
+At base 6752582 the additional ZIP-SECURITY-SECRETS-ROTATION-T01 scenario models a single trusted provider, service A and one transition. The provider is a separate process with its own private local directory. Its durable record stands for a verified status lookup. The process exits with code 45 after writing that record. Only public key digests and identifiers appear in the intent.
+
+While an intent is outstanding the fixture conservatively blocks both keys. Unknown status, conflicting evidence and direct activation cannot bypass that fence. Recovery compares the exact intent, handles process exits before and after local activation, and checks for intervening revocation. The tests compare provider record identity, content and modification time after replay. They do not qualify a live provider API, malicious storage, repeated rotation cycles or machine power loss.
+
+The 32 competing activation trials explicitly invoke service-wide revocation after the initial race. The test assumes continuing authority to revoke the entire service. Automatic delivery of a missed revocation across machines remains untested.
+
+Run sh check.sh for offline tests. Run ZIP_TEST_TCP=1 python3 tls_test.py for the nine checks with loopback transport enabled. Provider and activation tests use the filesystem in both modes.

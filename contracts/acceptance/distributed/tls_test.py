@@ -217,6 +217,68 @@ class Transport(unittest.TestCase):
                 winner = (owner/"active").read_text()
                 self.assertEqual(outcomes[winner], b"activated")
                 self.assertFalse((owner/"activation.tmp").exists())
+                # Reconcile a service-wide revocation after either CAS winner.
+                subprocess.run([BINARY, "revoke-service"], cwd=owner, timeout=4,
+                               check=True, capture_output=True)
+                self.assertEqual((owner/"active").read_text(), "revoked")
+
+    def test_lost_provider_reply(self):
+        for scenario in ("before", "after", "revoked"):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as tmp:
+                owner, provider = Path(tmp)/"owner", Path(tmp)/"provider"
+                owner.mkdir()
+                provider.mkdir()
+
+                def invoke(*args, code=0, cwd=owner):
+                    result = subprocess.run([BINARY, *args], cwd=cwd, timeout=4,
+                                            capture_output=True)
+                    self.assertEqual(result.returncode, code, result.stderr)
+                    return result.stdout.strip()
+
+                for name, ref in (("worker", "first.pub"), ("replacement", "next.pub")):
+                    (owner/ref).write_bytes(subprocess.check_output(
+                        ["openssl", "x509", "-in", name+".pem", "-pubkey", "-noout"],
+                        timeout=4))
+                active = owner/"active"
+                peer = owner/"A.pub"
+                active.write_text("1")
+                peer.write_bytes((owner/"first.pub").read_bytes())
+                self.assertEqual(invoke("permitted"), b"true")
+                self.assertEqual(invoke("prepare"), b"prepared")
+                intent = (owner/"intent").read_text()
+                self.assertEqual(invoke("permitted"), b"false")
+                self.assertEqual(invoke("activate", "1", "2", "none"), b"denied")
+                self.assertEqual(invoke("reconcile", "none"), b"blocked")
+                self.assertFalse((provider/"mutation").exists())
+                invoke("provider", intent, code=45, cwd=provider)
+                receipt = provider/"mutation"
+                original = receipt.stat()
+                self.assertEqual(invoke("prepare"), b"blocked")
+                # A mismatched status response cannot authorize this intent.
+                receipt.rename(provider/"saved")
+                receipt.write_text("another-service")
+                self.assertEqual(invoke("reconcile", "none"), b"blocked")
+                receipt.unlink()
+                (provider/"saved").rename(receipt)
+                self.assertEqual(active.read_text(), "1")
+                if scenario == "revoked":
+                    self.assertEqual(invoke("revoke-service"), b"activated")
+                    self.assertEqual(invoke("reconcile", "none"), b"revoked")
+                    self.assertEqual(active.read_text(), "revoked")
+                else:
+                    invoke("reconcile", scenario, code=43 if scenario == "before" else 44)
+                    self.assertEqual(active.read_text(), "1" if scenario == "before" else "2")
+                    self.assertEqual(invoke("permitted"), b"false")
+                    expected = b"activated" if scenario == "before" else b"confirmed"
+                    self.assertEqual(invoke("reconcile", "none"), expected)
+                    self.assertEqual(active.read_text(), "2")
+                self.assertEqual(invoke("reconcile", "none"), b"blocked")
+                self.assertEqual(invoke("permitted"), b"false")
+                peer.write_bytes((owner/"next.pub").read_bytes())
+                self.assertEqual(invoke("permitted"), b"false" if scenario == "revoked" else b"true")
+                self.assertEqual(receipt.read_text(), intent)
+                self.assertEqual(receipt.stat().st_ino, original.st_ino)
+                self.assertEqual(receipt.stat().st_mtime_ns, original.st_mtime_ns)
 
     def test_valid(self):
         self.exchange()

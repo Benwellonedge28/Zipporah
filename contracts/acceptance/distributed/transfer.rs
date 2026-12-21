@@ -401,6 +401,11 @@ fn main() {
     }
     match phase.as_deref() {
         Some(mode @ ("request" | "authorize" | "receive")) => bridge(mode),
+        Some("prepare") => generation::prepare(),
+        Some("provider") => generation::provider(),
+        Some("reconcile") => generation::reconcile(),
+        Some("revoke-service") => generation::revoke_service(),
+        Some("permitted") => println!("{}", generation::permits()),
         Some("activate") => generation::change(),
         Some("recover") => recover(),
         Some("start") => start(),

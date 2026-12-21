@@ -6,7 +6,14 @@ fn current() -> Option<String> {
     fs::read_to_string("active").ok()
 }
 
+fn pending() -> bool {
+    std::path::Path::new("intent").try_exists().unwrap_or(true)
+}
+
 pub fn permits() -> bool {
+    if pending() {
+        return false;
+    }
     let Some(generation) = current() else {
         return false;
     };
@@ -32,6 +39,10 @@ pub fn change() {
         println!("denied");
         return;
     }
+    if next == "2" && pending() {
+        println!("denied");
+        return;
+    }
     if next == "2" {
         let first = fs::read("first.pub").unwrap();
         let second = fs::read("next.pub").unwrap();
@@ -40,6 +51,9 @@ pub fn change() {
             return;
         }
     }
+    publish(&next, &interrupt);
+}
+fn publish(next: &str, interrupt: &str) {
     let mut f = File::create("activation.tmp").unwrap();
     f.write_all(next.as_bytes()).unwrap();
     f.sync_all().unwrap();
@@ -52,4 +66,77 @@ pub fn change() {
         std::process::exit(44)
     }
     println!("activated");
+}
+
+// One stable service with a single authorized generation change.
+fn intent() -> Option<String> {
+    let first = fs::read("first.pub").ok()?;
+    let next = fs::read("next.pub").ok()?;
+    if first.is_empty() || next.is_empty() || first == next {
+        return None;
+    }
+    Some(format!(
+        "provider-1/service-A/1/2/{}/{}",
+        super::hash(&first),
+        super::hash(&next)
+    ))
+}
+
+fn record(path: &str, bytes: &[u8]) {
+    let mut f = File::create_new(path).unwrap();
+    f.write_all(bytes).unwrap();
+    f.sync_all().unwrap();
+    File::open(".").unwrap().sync_all().unwrap();
+}
+
+pub fn prepare() {
+    if pending() || current().as_deref() != Some("1") {
+        println!("blocked");
+        return;
+    }
+    let Some(id) = intent() else {
+        println!("blocked");
+        return;
+    };
+    record("intent", id.as_bytes());
+    println!("prepared");
+}
+
+// Synthetic provider uses a separate directory and exits without a response.
+pub fn provider() {
+    let id = std::env::args().nth(2).unwrap();
+    record("mutation", id.as_bytes());
+    std::process::exit(45)
+}
+
+pub fn reconcile() {
+    let Some(id) = intent() else {
+        println!("blocked");
+        return;
+    };
+    let proven = fs::read_to_string("../provider/mutation").ok().as_ref() == Some(&id);
+    if !proven || fs::read_to_string("intent").ok().as_ref() != Some(&id) {
+        println!("blocked");
+        return;
+    }
+    match current().as_deref() {
+        Some("1") => publish("2", &std::env::args().nth(2).unwrap()),
+        Some("2") => println!("confirmed"),
+        Some("revoked") => println!("revoked"),
+        _ => {
+            println!("blocked");
+            return;
+        }
+    }
+    fs::remove_file("intent").unwrap();
+    File::open(".").unwrap().sync_all().unwrap();
+}
+
+// This command revokes the entire fixture service, including any replacement.
+pub fn revoke_service() {
+    match current().as_deref() {
+        Some("1" | "2") => publish("revoked", "none"),
+        Some("revoked") => println!("revoked"),
+        _ => println!("blocked"),
+    }
 }
