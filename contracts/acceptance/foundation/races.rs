@@ -132,3 +132,41 @@ fn can_05() {
     assert_eq!(x.load(SeqCst), 0);
     assert_eq!(y.load(SeqCst), 1);
 }
+
+// In addition to the directed schedules, let poll and cancel contend for the lock.
+// Whichever wins, a Pending first poll needs exactly one wake before the join.
+#[test]
+fn poll_against_cancel() {
+    for run in 0..128 {
+        let source = CancellationSource::new(1);
+        let token = source.token();
+        let mut waiter = token.cancelled();
+        let (waker, wakes, _) = probe(&token);
+        let b = Barrier::new(2);
+        thread::scope(|s| {
+            let canceller = s.spawn(|| {
+                b.wait();
+                if run % 2 == 0 {
+                    thread::yield_now()
+                }
+                source.cancel()
+            });
+            b.wait();
+            if run % 2 != 0 {
+                thread::yield_now()
+            }
+            let first = poll!(waiter, waker);
+            assert_eq!(canceller.join().unwrap(), Ok(true));
+            let expected = match first {
+                Poll::Pending => 1,
+                Poll::Ready(Ok(())) => 0,
+                Poll::Ready(Err(e)) => panic!("unexpected failure in iteration {run}: {e}"),
+            };
+            assert_eq!(wakes.load(SeqCst), expected, "iteration {run}");
+            assert_eq!(poll!(waiter, waker), Poll::Ready(Ok(())));
+            assert_eq!(poll!(waiter, waker), Poll::Ready(Ok(())));
+            assert_eq!(source.cancel(), Ok(false));
+            assert_eq!(wakes.load(SeqCst), expected);
+        });
+    }
+}

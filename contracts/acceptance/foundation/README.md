@@ -21,3 +21,11 @@ The isolated Cargo workspace uses the same reference sources as the direct compi
 On x86_64-unknown-linux-gnu, the normal graph contains only UUID and the allocation counter is a development dependency. Neither crate requires another enabled package in this graph. The reviewed archives contain no build.rs at package root. No third-party native build was required. The external allocator and UUID implementations remain subject to independent review.
 
 An exact package-name search under crates in RustSec advisory-db at c5d0516f42507460e57f18636b3dccc07e4344cb found no matching uuid or stats_alloc advisories. Repeat against an up-to-date database when proposing adoption. This check cannot establish absence of vulnerabilities. Foundation maintainers should review the representation dependency and verification maintainers the test probe. This assessment covers the fixture on Linux only. The product feature graph, platform matrix and maintainer acceptance remain open.
+
+## Consumer and regression checks
+
+The [signature consumer](surface.rs) binds the reference functions to explicit Rust function-pointer types, including the lifetime of the cancellation wait. It also checks marker-independent arithmetic, trait bounds and borrowed descriptor fields. Compile it through the check script. This probes the listed interfaces only. It does not compare every possible public export or establish wire compatibility.
+
+The generation fixture checks each of the eight identity kinds against two nonnil sources, a nil source and two distinct source failures. Each source is called exactly once. The limit, range, namespace and arithmetic fixtures cover interior points, invalid initial usage, byte-budget precedence, exact representable sums and overflow.
+
+The cancellation harness retains both deterministic first-poll schedules. It also runs 128 two-thread starts with alternating yields. After joining the canceller a pending first poll must have received exactly one wake. A first poll already returning success must have received none. The test also checks both terminal repolls and a repeat cancellation. The replacement case contributes to both FND-CAN-T04 and FND-CAN-T05. This samples scheduling behavior on the current host. It cannot guarantee that the scheduler chose both orders in the contended run.

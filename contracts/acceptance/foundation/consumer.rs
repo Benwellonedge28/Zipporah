@@ -61,6 +61,12 @@ fn namespace_and_budget() {
         ("A", 1, InvalidIdentifier),
         ("", 0, InvalidIdentifier),
         ("..", 1, LimitExceeded),
+        ("ab_c", 4, InvalidIdentifier),
+        ("9api", 4, InvalidIdentifier),
+        ("api.1v", 6, InvalidIdentifier),
+        ("api..v1", 7, InvalidIdentifier),
+        ("api.é", 5, LimitExceeded),
+        ("api.é", 6, InvalidIdentifier),
     ] {
         assert_eq!(namespace::parse(s, Limit::inclusive(n)).err(), Some(e))
     }
@@ -84,6 +90,14 @@ fn namespace_and_budget() {
 #[test]
 fn limits() {
     assert!(Limit::inclusive(0).check(0).is_ok());
+    for n in [0, 3, u64::MAX - 1] {
+        let bound = Limit::inclusive(n);
+        assert_eq!(Usage::new(bound, n + 1), Err(LimitExceeded));
+        let mut full = Usage::new(bound, n).unwrap();
+        assert_eq!(full.remaining(), 0);
+        assert_eq!(full.charge(0), Ok(()));
+        assert_eq!(full.remaining(), 0);
+    }
     for bound in [3, 4, u64::MAX] {
         let mut u = Usage::new(Limit::inclusive(bound), 0).unwrap();
         u.charge(bound.min(3)).unwrap();
@@ -129,7 +143,16 @@ fn limits() {
 }
 #[test]
 fn validation() {
-    assert!(U64Range::new(8, 7).is_err());
+    assert_eq!(U64Range::new(8, 7).err(), Some(LimitExceeded));
+    let interval = U64Range::new(3, 8).unwrap();
+    for n in 0..=10 {
+        let expected = if (3..=8).contains(&n) {
+            Ok(())
+        } else {
+            Err(LimitExceeded)
+        };
+        assert_eq!(interval.check(n), expected);
+    }
     let r = U64Range::new(7, 7).unwrap();
     for n in 6..=8 {
         assert_eq!(r.check(n).is_ok(), n == 7)
@@ -143,6 +166,22 @@ fn validation() {
 fn quantities() {
     struct Bytes;
     type Q = Quantity<Bytes>;
+    for (a, b) in [
+        (0, 0),
+        (3, 4),
+        (u64::MAX - 1, 1),
+        (1, u64::MAX - 1),
+        (0, u64::MAX),
+    ] {
+        let exact = a + b;
+        assert_eq!(Q::new(a).checked_add(Q::new(b)).map(|q| q.get()), Ok(exact));
+        assert_eq!(
+            DurationMillis::new(a)
+                .checked_add(DurationMillis::new(b))
+                .map(|d| d.get()),
+            Ok(exact)
+        );
+    }
     assert_eq!(Q::new(3).checked_add(Q::new(4)).unwrap().get(), 7);
     assert_eq!(
         Q::new(u64::MAX).checked_add(Q::new(1)).err(),
@@ -239,18 +278,30 @@ fn generation() {
             self.1
         }
     }
-    for v in [Ok(Uuid::from_u128(1)), Ok(Uuid::nil()), Err(Cancelled)] {
-        let mut s = Source(0, v);
-        let got = generate(&mut s, IdKind::Device);
-        assert_eq!(s.0, 1);
-        assert_eq!(
-            got,
-            v.and_then(|u| if u.is_nil() {
-                Err(NilIdentifier)
-            } else {
-                Identifier::from_uuid(IdKind::Device, u)
-            })
-        )
+    use IdKind::*;
+    for kind in [
+        Principal, Workspace, Repository, Assignment, Task, Event, Artifact, Device,
+    ] {
+        for value in [
+            Ok(Uuid::from_u128(1)),
+            Ok(Uuid::from_u128(u128::MAX)),
+            Ok(Uuid::nil()),
+            Err(Cancelled),
+            Err(SynchronizationFailed),
+        ] {
+            let mut src = Source(0, value);
+            let actual = generate(&mut src, kind);
+            assert_eq!(src.0, 1);
+            match value {
+                Err(e) => assert_eq!(actual, Err(e)),
+                Ok(id) if id.is_nil() => assert_eq!(actual, Err(NilIdentifier)),
+                Ok(id) => {
+                    let result = actual.unwrap();
+                    assert_eq!(result.kind(), kind);
+                    assert_eq!(result.as_uuid().as_bytes(), id.as_bytes());
+                }
+            }
+        }
     }
 }
 #[test]

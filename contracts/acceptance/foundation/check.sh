@@ -7,7 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 printf '%s  %s\n' 3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64 "$1" | sha256sum -c -
 tar -xzf "$1" -C "$tmp"
 rustc -V
-rustfmt --edition 2021 --check consumer.rs races.rs boundary.rs allocation.rs reference/lib.rs
+rustfmt --edition 2021 --check surface.rs consumer.rs races.rs boundary.rs allocation.rs reference/lib.rs
 rustc --edition 2021 --crate-name uuid --crate-type lib "$tmp/uuid-1.29.3/src/lib.rs" -o "$tmp/libuuid.rlib"
 compile() {
  rustc --edition 2021 -L "$tmp" --extern uuid="$tmp/libuuid.rlib" "$@"
@@ -16,6 +16,8 @@ compile --crate-name foundation --crate-type lib -Dwarnings reference/lib.rs -o 
 downstream(){
  compile --extern foundation="$tmp/libfoundation.rlib" "$@"
 }
+downstream -Dwarnings --crate-type lib surface.rs -o "$tmp/libsurface.rlib"
+echo "Foundation downstream signatures compiled"
 for case in consumer races boundary; do
  downstream -Dwarnings --test "$case.rs" -o "$tmp/$case"
  timeout 30 "$tmp/$case" --test-threads=1
@@ -86,6 +88,7 @@ cargo tree --frozen -e features
 cargo metadata --frozen --format-version 1 > "$tmp/graph.json"
 python3 - "$tmp/graph.json" <<'PYGRAPH'
 import json,sys
+if not __debug__: raise RuntimeError("Cargo graph checks require Python assertions")
 with open(sys.argv[1]) as source:
     graph=json.load(source)
 packages={p['id']: p['name'] for p in graph['packages']}

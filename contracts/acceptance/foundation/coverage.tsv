@@ -33,8 +33,8 @@ FND-DIG-T04	digest	FND-DIG-T04
 FND-LIM-T01	limits
 FND-LIM-T02	limits
 FND-LIM-T03	limits
-FND-CAN-T01	can_01
+FND-CAN-T01	can_01	poll_against_cancel
 FND-CAN-T02	can_02
 FND-CAN-T03	can_03
-FND-CAN-T04	can_04
+FND-CAN-T04	can_04	can_05
 FND-CAN-T05	can_05
