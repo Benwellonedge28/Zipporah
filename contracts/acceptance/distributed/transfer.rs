@@ -354,6 +354,37 @@ fn recover() {
     assert!(!Path::new("prefix").exists());
     println!("process restart, nonce replay, offset, length, corrupt prefix and tail, verified promotion passed");
 }
+// Fixed task and worker. The TLS harness supplies the verified peer key and
+// a fresh owner challenge. The wire reply carries offset and signature.
+fn bridge(mode: &str) {
+    let mut args = std::env::args().skip(2);
+    let nonce = args.next().unwrap().parse().unwrap();
+    let offset = args.next().unwrap().parse().unwrap();
+    let r = Request {
+        nonce,
+        offset,
+        ..FIRST
+    };
+    assert!(matches!(offset, 0 | 4));
+    match mode {
+        "request" => {
+            sign(r, 'A');
+        }
+        "authorize" => {
+            if authenticate(r, 1, 7, 49) && allowed(r, 7) {
+                std::io::stdout()
+                    .write_all(&DATA[offset..offset + 4])
+                    .unwrap();
+            }
+        }
+        "receive" => {
+            let mut sent = 0;
+            let bytes = bounded("chunk").unwrap();
+            println!("{:?}", transfer(r, &bytes, true, &mut sent));
+        }
+        _ => unreachable!(),
+    }
+}
 fn main() {
     let lock = File::open(".").unwrap();
     lock.try_lock().unwrap();
@@ -368,6 +399,7 @@ fn main() {
         Err(e) => panic!("{e}"),
     }
     match phase.as_deref() {
+        Some(mode @ ("request" | "authorize" | "receive")) => bridge(mode),
         Some("recover") => recover(),
         Some("start") => start(),
         Some("resume") => resume(),

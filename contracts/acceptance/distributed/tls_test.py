@@ -45,7 +45,9 @@ def endpoint(server, identity, protocol, trust, hostname):
 
 
 class Transport(unittest.TestCase):
-    def setUp(self):
+    def reconnect(self):
+        for sock in getattr(self, "wire", None) or ():
+            sock.close()
         self.wire = None
         if os.environ.get("ZIP_TEST_TCP") == "1":
             with socket.socket() as listener:
@@ -74,7 +76,8 @@ class Transport(unittest.TestCase):
         else:
             target.write(data)
 
-    def exchange(self, hostname="owner.test", worker="worker", protocol="zip/1", trust=True):
+    def exchange(self, hostname="owner.test", worker="worker", protocol="zip/1", trust=True, connect_only=False):
+        self.reconnect()
         self.sent = 0
         c, ci, co = endpoint(False, worker, protocol, trust, hostname)
         s, si, so = endpoint(True, "owner", "zip/1", True, None)
@@ -98,9 +101,66 @@ class Transport(unittest.TestCase):
                 raise PermissionError("protocol")
         if s.getpeercert()["subjectAltName"] != (("DNS", "worker.test"),):
             raise PermissionError("worker")
+        if connect_only:
+            return c, ci, co, s, si, so
         self.sent = s.write(b"abcdefgh")
         self.relay(so, ci, reverse=True)
         self.assertEqual(c.read(8), b"abcdefgh")
+
+
+    def test_signed_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            owner, worker = Path(tmp)/"owner", Path(tmp)/"worker"
+            owner.mkdir()
+            worker.mkdir()
+            (worker/"A.key").write_bytes(Path("worker.key").read_bytes())
+            def run(where, action, nonce, offset):
+                return subprocess.check_output(
+                    [BINARY, action, str(nonce), str(offset)], cwd=where, timeout=4)
+
+            def chunk(offset, fault=None):
+                c, ci, co, s, si, so = self.exchange(connect_only=True)
+                # Bind the verification key to the authenticated worker certificate.
+                public = subprocess.check_output(
+                    ["openssl", "x509", "-inform", "DER", "-pubkey", "-noout"],
+                    input=s.getpeercert(binary_form=True), timeout=4)
+                for directory in (owner, worker):
+                    (directory/"A.pub").write_bytes(public)
+                challenge = os.urandom(8)
+                s.write(challenge)
+                self.relay(so, ci, reverse=True)
+                nonce = int.from_bytes(c.read(8), "big")
+                run(worker, "request", nonce, offset)
+                signature = (worker/"sig").read_bytes()
+                if fault == "signature":
+                    signature = bytes([signature[0] ^ 1]) + signature[1:]
+                c.write(bytes([offset]) + signature)
+                self.relay(co, si)
+                frame = s.read(65)
+                self.assertEqual(len(frame), 65)
+                (owner/"sig").write_bytes(frame[1:])
+                issued = int.from_bytes(challenge, "big")
+                payload = run(owner, "authorize", issued, frame[0])
+                if fault == "signature":
+                    self.assertEqual(payload, b"")
+                    return
+                self.assertEqual(len(payload), 4)
+                self.assertEqual(run(owner, "authorize", issued, frame[0]), b"")
+                if fault == "tail":
+                    payload = payload[:-1] + b"x"
+                s.write(payload)
+                self.relay(so, ci, reverse=True)
+                (worker/"chunk").write_bytes(c.read(4))
+                return run(worker, "receive", nonce, offset).strip()
+
+            chunk(0, "signature")
+            self.assertFalse((worker/"prefix").exists())
+            self.assertEqual(chunk(0), b"Prefix")
+            self.assertEqual(chunk(4, "tail"), b"RemoteResultInvalid")
+            self.assertFalse((worker/"visible").exists())
+            self.assertEqual((worker/"prefix").read_bytes(), b"abcd")
+            self.assertEqual(chunk(4), b"Visible")
+            self.assertEqual((worker/"visible").read_bytes(), b"abcdefgh")
 
     def test_valid(self):
         self.exchange()
@@ -136,6 +196,9 @@ class Transport(unittest.TestCase):
 
 if __name__ == "__main__":
     os.umask(0o077)
+    source = Path(__file__).resolve().with_name("transfer.rs")
     with tempfile.TemporaryDirectory() as directory, contextlib.chdir(directory):
+        BINARY = Path.cwd() / "bridge"
+        subprocess.run(["rustc", "--edition=2021", "-Dwarnings", source, "-o", BINARY], check=True)
         provision()
         unittest.main(verbosity=2)
