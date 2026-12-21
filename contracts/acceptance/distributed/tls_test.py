@@ -18,11 +18,12 @@ def provision():
             "-subj", "/CN=Test CA", "-days", "1", "-keyout", "ca.key",
             "-addext", "basicConstraints=critical,CA:TRUE", "-out", "ca.pem")
     for name, purpose in [("owner", "serverAuth"), ("worker", "clientAuth"),
-                          ("other", "clientAuth")]:
+                          ("replacement", "clientAuth"), ("user", "clientAuth"), ("other", "clientAuth")]:
+        label = "worker" if name in ("replacement", "user") else name
         openssl("req", "-new", "-newkey", "ed25519", "-nodes", "-subj",
-                f"/CN={name}.test", "-keyout", name+".key", "-out", "request")
+                f"/CN={label}.test", "-keyout", name+".key", "-out", "request")
         Path("extensions").write_text(
-            f"subjectAltName=DNS:{name}.test\nextendedKeyUsage={purpose}\n"
+            f"subjectAltName=DNS:{label}.test\nextendedKeyUsage={purpose}\n"
             "basicConstraints=critical,CA:FALSE\n")
         openssl("x509", "-req", "-in", "request", "-CA", "ca.pem", "-CAkey",
                 "ca.key", "-CAcreateserial", "-extfile", "extensions",
@@ -108,18 +109,30 @@ class Transport(unittest.TestCase):
         self.assertEqual(c.read(8), b"abcdefgh")
 
 
-    def test_signed_resume(self):
+    def test_signed_resume_rotation_and_revocation(self):
         with tempfile.TemporaryDirectory() as tmp:
             owner, worker = Path(tmp)/"owner", Path(tmp)/"worker"
             owner.mkdir()
             worker.mkdir()
-            (worker/"A.key").write_bytes(Path("worker.key").read_bytes())
+            for credential, ref in [("worker","first.pub"), ("replacement","next.pub")]:
+                (owner/ref).write_bytes(subprocess.check_output(
+                    ["openssl", "x509", "-in", credential+".pem", "-pubkey", "-noout"],
+                    timeout=4))
+            (owner/"active").write_text("1")
+
+            def activate(old, new, fault="none"):
+                result = subprocess.run([BINARY, "activate", old, new, fault],
+                                        cwd=owner, capture_output=True, timeout=4)
+                self.assertEqual(result.returncode, {"before":43,"after":44}.get(fault, 0))
+                return result.stdout.strip()
+
             def run(where, action, nonce, offset):
                 return subprocess.check_output(
                     [BINARY, action, str(nonce), str(offset)], cwd=where, timeout=4)
 
-            def chunk(offset, fault=None):
-                c, ci, co, s, si, so = self.exchange(connect_only=True)
+            def chunk(offset, fault=None, credential="worker"):
+                (worker/"A.key").write_bytes(Path(credential+".key").read_bytes())
+                c, ci, co, s, si, so = self.exchange(worker=credential, connect_only=True)
                 # Bind the verification key to the authenticated worker certificate.
                 public = subprocess.check_output(
                     ["openssl", "x509", "-inform", "DER", "-pubkey", "-noout"],
@@ -140,8 +153,12 @@ class Transport(unittest.TestCase):
                 self.assertEqual(len(frame), 65)
                 (owner/"sig").write_bytes(frame[1:])
                 issued = int.from_bytes(challenge, "big")
+                if fault == "rotate":
+                    activate("1", "2", "after")
+                if fault == "revoke":
+                    self.assertEqual(activate("2", "revoked"), b"activated")
                 payload = run(owner, "authorize", issued, frame[0])
-                if fault == "signature":
+                if fault in ("signature", "rotate", "revoke", "inactive"):
                     self.assertEqual(payload, b"")
                     return
                 self.assertEqual(len(payload), 4)
@@ -153,14 +170,53 @@ class Transport(unittest.TestCase):
                 (worker/"chunk").write_bytes(c.read(4))
                 return run(worker, "receive", nonce, offset).strip()
 
+            chunk(0, "inactive", "user")
+            chunk(0, "inactive", "replacement")
             chunk(0, "signature")
+            activate("1", "2", "before")
+            self.assertEqual((owner/"active").read_text(), "1")
             self.assertFalse((worker/"prefix").exists())
             self.assertEqual(chunk(0), b"Prefix")
-            self.assertEqual(chunk(4, "tail"), b"RemoteResultInvalid")
+            chunk(4, "rotate")
+            self.assertEqual((owner/"active").read_text(), "2")
+            self.assertEqual(activate("1", "2"), b"denied")
+            self.assertEqual(activate("2", "1"), b"denied")
+            chunk(4, "inactive")
+            chunk(4, "inactive", "user")
+            self.assertEqual(chunk(4, "tail", "replacement"), b"RemoteResultInvalid")
             self.assertFalse((worker/"visible").exists())
             self.assertEqual((worker/"prefix").read_bytes(), b"abcd")
-            self.assertEqual(chunk(4), b"Visible")
+            self.assertEqual(chunk(4, credential="replacement"), b"Visible")
+            chunk(0, "revoke", "replacement")
+            chunk(0, "inactive", "replacement")
+            self.assertEqual((owner/"active").read_text(), "revoked")
             self.assertEqual((worker/"visible").read_bytes(), b"abcdefgh")
+
+    def test_competing_activation(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+
+        with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(2) as pool:
+            owner = Path(tmp)
+            for name, reference in (("worker", "first.pub"), ("replacement", "next.pub")):
+                (owner/reference).write_bytes(subprocess.check_output(
+                    ["openssl", "x509", "-in", name+".pem", "-pubkey", "-noout"],
+                    timeout=4))
+            gate = Barrier(2)
+
+            def compete(target):
+                gate.wait(timeout=3)
+                reply = subprocess.check_output(
+                    [BINARY, "activate", "1", target, "none"], cwd=owner, timeout=4)
+                return target, reply.strip()
+
+            for _ in range(32):
+                (owner/"active").write_text("1")
+                outcomes = dict(pool.map(compete, ("2", "revoked")))
+                self.assertCountEqual(outcomes.values(), [b"denied", b"activated"])
+                winner = (owner/"active").read_text()
+                self.assertEqual(outcomes[winner], b"activated")
+                self.assertFalse((owner/"activation.tmp").exists())
 
     def test_valid(self):
         self.exchange()

@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+mod generation;
 use std::{
     fs::{self, File},
     io::{ErrorKind, Read, Write},
@@ -371,7 +372,7 @@ fn bridge(mode: &str) {
             sign(r, 'A');
         }
         "authorize" => {
-            if authenticate(r, 1, 7, 49) && allowed(r, 7) {
+            if generation::permits() && authenticate(r, 1, 7, 49) && allowed(r, 7) {
                 std::io::stdout()
                     .write_all(&DATA[offset..offset + 4])
                     .unwrap();
@@ -387,7 +388,7 @@ fn bridge(mode: &str) {
 }
 fn main() {
     let lock = File::open(".").unwrap();
-    lock.try_lock().unwrap();
+    lock.lock().unwrap();
     let phase = std::env::args().nth(1);
     if phase.as_deref() == Some("recover") {
         assert_eq!(bounded("pending").unwrap(), DATA);
@@ -400,6 +401,7 @@ fn main() {
     }
     match phase.as_deref() {
         Some(mode @ ("request" | "authorize" | "receive")) => bridge(mode),
+        Some("activate") => generation::change(),
         Some("recover") => recover(),
         Some("start") => start(),
         Some("resume") => resume(),
