@@ -40,4 +40,8 @@ While an intent is outstanding the fixture conservatively blocks both keys. Unkn
 
 The 32 competing activation trials explicitly invoke service-wide revocation after the initial race. The test assumes continuing authority to revoke the entire service. Automatic delivery of a missed revocation across machines remains untested.
 
-Run sh check.sh for offline tests. Run ZIP_TEST_TCP=1 python3 tls_test.py for the nine checks with loopback transport enabled. Provider and activation tests use the filesystem in both modes.
+Run sh check.sh for offline tests. Run ZIP_TEST_TCP=1 python3 tls_test.py for the ten checks with loopback transport enabled. Provider and activation tests use the filesystem in both modes.
+
+## Final authorization at TLS handoff
+
+Review of 806bfb4 found that a successful authorization could outlive the worker generation before the TLS record was written. The Linux test harness now acquires the same directory lock as the Rust roster, checks the active peer key and absence of a pending rotation, and holds that lock through the in-memory TLS write. Network delivery runs outside the lock. The test injects rotation and revocation after authorization and requires zero queued ciphertext for the rejected payload. It also checks that the verified prefix remains available for the replacement key. This models one local authority with a fixed grant. A production transport must enforce the same ordering against its live authority.

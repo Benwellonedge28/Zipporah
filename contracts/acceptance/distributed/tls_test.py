@@ -1,5 +1,6 @@
 """Mutual TLS adapter checks using ephemeral credentials and in-memory records."""
 import contextlib
+import fcntl
 import os
 from pathlib import Path
 import ssl
@@ -110,6 +111,12 @@ class Transport(unittest.TestCase):
 
 
     def test_signed_resume_rotation_and_revocation(self):
+        self.signed_resume("rotate", "revoke")
+
+    def test_credential_changes_after_authorization(self):
+        self.signed_resume("late_rotate", "late_revoke")
+
+    def signed_resume(self, rotate, revoke):
         with tempfile.TemporaryDirectory() as tmp:
             owner, worker = Path(tmp)/"owner", Path(tmp)/"worker"
             owner.mkdir()
@@ -129,6 +136,24 @@ class Transport(unittest.TestCase):
             def run(where, action, nonce, offset):
                 return subprocess.check_output(
                     [BINARY, action, str(nonce), str(offset)], cwd=where, timeout=4)
+
+            def send_if_current(session, peer, payload):
+                # Linux flock shares the directory lock used by Rust File::lock.
+                # Keep it through the bounded TLS write, never across network I/O.
+                directory = os.open(owner, os.O_RDONLY | os.O_DIRECTORY)
+                try:
+                    fcntl.flock(directory, fcntl.LOCK_EX)
+                    active = (owner/"active").read_text()
+                    pin = {"1": "first.pub", "2": "next.pub"}.get(active)
+                    if pin is None or (owner/pin).read_bytes() != peer:
+                        return 0
+                    try:
+                        (owner/"intent").lstat()
+                    except FileNotFoundError:
+                        return session.write(payload)
+                    return 0
+                finally:
+                    os.close(directory)
 
             def chunk(offset, fault=None, credential="worker"):
                 (worker/"A.key").write_bytes(Path(credential+".key").read_bytes())
@@ -165,7 +190,16 @@ class Transport(unittest.TestCase):
                 self.assertEqual(run(owner, "authorize", issued, frame[0]), b"")
                 if fault == "tail":
                     payload = payload[:-1] + b"x"
-                s.write(payload)
+                if fault == "late_rotate":
+                    self.assertEqual(activate("1", "2"), b"activated")
+                if fault == "late_revoke":
+                    self.assertEqual(activate("2", "revoked"), b"activated")
+                count = send_if_current(s, public, payload)
+                if fault in ("late_rotate", "late_revoke"):
+                    self.assertEqual(count, 0)
+                    self.assertEqual(so.pending, 0)
+                    return
+                self.assertEqual(count, len(payload))
                 self.relay(so, ci, reverse=True)
                 (worker/"chunk").write_bytes(c.read(4))
                 return run(worker, "receive", nonce, offset).strip()
@@ -177,7 +211,9 @@ class Transport(unittest.TestCase):
             self.assertEqual((owner/"active").read_text(), "1")
             self.assertFalse((worker/"prefix").exists())
             self.assertEqual(chunk(0), b"Prefix")
-            chunk(4, "rotate")
+            chunk(4, rotate)
+            self.assertEqual((worker/"prefix").read_bytes(), b"abcd")
+            self.assertFalse((worker/"visible").exists())
             self.assertEqual((owner/"active").read_text(), "2")
             self.assertEqual(activate("1", "2"), b"denied")
             self.assertEqual(activate("2", "1"), b"denied")
@@ -187,7 +223,7 @@ class Transport(unittest.TestCase):
             self.assertFalse((worker/"visible").exists())
             self.assertEqual((worker/"prefix").read_bytes(), b"abcd")
             self.assertEqual(chunk(4, credential="replacement"), b"Visible")
-            chunk(0, "revoke", "replacement")
+            chunk(0, revoke, "replacement")
             chunk(0, "inactive", "replacement")
             self.assertEqual((owner/"active").read_text(), "revoked")
             self.assertEqual((worker/"visible").read_bytes(), b"abcdefgh")
