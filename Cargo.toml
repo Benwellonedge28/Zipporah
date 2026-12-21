@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["crates/foundation", "crates/configuration", "crates/storage", "crates/events", "contracts/acceptance/journal", "crates/resources", "crates/runtime", "crates/scheduler"]
+exclude = ["contracts/acceptance/storage/disk"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

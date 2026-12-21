@@ -1,0 +1,17 @@
+[package]
+name = "journal"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+storage = { path = "../../../crates/storage" }
+configuration = { path = "../../../crates/configuration" }
+events = { path = "../../../crates/events" }
+foundation = { path = "../../../crates/foundation" }
+resources = { path = "../../../crates/resources" }
+runtime = { path = "../../../crates/runtime" }
+scheduler = { path = "../../../crates/scheduler" }
