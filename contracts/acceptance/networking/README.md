@@ -1,0 +1,9 @@
+# Offline boundary review
+
+Base 7e0e627. DATA_SOVEREIGNTY.md requires default-deny egress and independent opt-ins for external telemetry and cloud sync. configurations/profiles/*.toml sets local_only in six profiles, policy_selected in enterprise and approved_nodes in distributed. These are preferences. They do not grant permission. No product crate source files were present under crates/*/src at this revision.
+
+The previous example in crates/networking/specifications/modules/offline.md omitted local permission. The revised example checks it independently. Run sh contracts/acceptance/networking/check.sh from the extracted root with rustc and rustfmt. The runner compiles that exact Markdown example with boundary.rs. The probe uses a documentation-only address, one allowed origin and simulated adapter counters. It covers offline cache hits, default denial, local authorization, policy changes, redirects, address validation, peer mismatch and truncated bodies. It does not implement an HTTP client.
+
+For the broader Linux check run sh contracts/acceptance/networking/trace.sh with permission to trace child processes, Rust 1.89+, rustfmt, Python 3.11+, OpenSSL 3, GNU coreutils and strace. The first output line identifies the log directory. No live service or TCP option is required.
+
+In this run the four suites and child processes reported only socketpair and recvfrom under strace -f -qq -c -e trace=%network. There were eight calls of each type and zero socket, connect or send calls. See evidence/*.stats and *.log in the archive. Counts include build tools. The trace does not inspect payloads, inherited descriptors, other processes or untraced I/O mechanisms. It cannot establish production offline operation. Live networking adapters, installed-model availability and a full product build remain unverified.

@@ -25,6 +25,7 @@ type Id = [u8; 16];
 type Hash = [u8; 32];
 
 #[allow(dead_code)]
+#[derive(Debug, PartialEq, Eq)]
 pub(crate) enum Failure {
     Invalid,
     Denied,
@@ -54,11 +55,36 @@ pub(crate) trait Decision {
     ) -> Result<(), Failure>;
 }
 
+struct OfflineGate;
+
+impl Decision for OfflineGate {
+    fn preflight(
+        &mut self,
+        offline: bool,
+        external: bool,
+        local_permit: bool,
+    ) -> Result<(), Failure> {
+        if offline && external {
+            return Err(Failure::Offline);
+        }
+        if !external && !local_permit {
+            return Err(Failure::NetworkDenied);
+        }
+        // Passing this gate still requires independent egress authorization.
+        Ok(())
+    }
+}
+
 #[test]
 fn dns_boundary() {
-    let check = |offline: bool, external: bool| !(offline && external);
-    assert!(check(true, false));
-    assert!(!check(true, true));
+    for offline in [false, true] {
+        assert_eq!(OfflineGate.preflight(offline, false, false), Err(Failure::NetworkDenied));
+        assert_eq!(OfflineGate.preflight(offline, false, true), Ok(()));
+    }
+    for permit in [false, true] {
+        assert_eq!(OfflineGate.preflight(true, true, permit), Err(Failure::Offline));
+        assert_eq!(OfflineGate.preflight(false, true, permit), Ok(()));
+    }
 }
 ```
 
