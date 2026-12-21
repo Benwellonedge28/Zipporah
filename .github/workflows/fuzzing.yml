@@ -1,0 +1,22 @@
+name: Seeded boundary fuzzing
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Seeded boundary fuzzing
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 1 421 18446744073709551615 "$GITHUB_RUN_ID"; do
+            cargo run --frozen --release -p journal --example probe -- fuzz "$seed"
+          done

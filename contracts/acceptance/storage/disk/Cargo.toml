@@ -14,3 +14,8 @@ name = "storage-rehearsal"
 path = "main.rs"
 [dependencies]
 redb = { version = "=5.0.1", default-features = false, features = ["std"] }
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"

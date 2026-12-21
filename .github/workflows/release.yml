@@ -1,0 +1,58 @@
+name: Stage reviewed source candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: candidate-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  branch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the protected source branch
+        run: test "$GITHUB_REF" = refs/heads/main
+  verification:
+    needs: branch
+    uses: ./.github/workflows/ci.yml
+  stage:
+    needs: verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release-candidate
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: source-candidate
+          path: evidence
+      - name: Verify candidate identity and files
+        working-directory: evidence
+        run: |
+          set -euo pipefail
+          test "$(cat revision.txt)" = "$GITHUB_SHA"
+          sha256sum -c --strict SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: evidence/*
+      - name: Stage a draft only and refuse duplicate candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="candidate-$GITHUB_SHA"
+          tags=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then
+            echo "::error::Reconcile the existing candidate before retrying"
+            exit 1
+          fi
+          gh release create "$tag" --draft --prerelease --target "$GITHUB_SHA" \
+            --title "Zipporah source candidate $GITHUB_SHA" \
+            --notes "Source and build evidence only. G01–G16 and independent production authorization remain required. $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID" \
+            evidence/*

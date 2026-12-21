@@ -1,0 +1,24 @@
+name: Generate CycloneDX
+description: Inventory the locked workspace and standalone disk rehearsal with dependency edges
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p evidence
+        cargo metadata --frozen --format-version 1 > "$RUNNER_TEMP/root.json"
+        cargo metadata --frozen --format-version 1 --manifest-path contracts/acceptance/storage/disk/Cargo.toml > "$RUNNER_TEMP/disk.json"
+        jq -s '
+          def ref: if .source then "pkg:cargo/\(.name)@\(.version)" else "zipporah:\(.name)@\(.version)" end;
+          (map(.packages[]) | map({key:.id,value:ref}) | from_entries) as $refs |
+          {bomFormat:"CycloneDX",specVersion:"1.5",version:1,
+           components: (map(.packages[]) | unique_by(ref) | map(
+             {type:"library","bom-ref":ref,name,version}
+             + (if .source then {purl:ref} else {} end)
+             + (if .license then {licenses:[{expression:.license}]} else {} end))),
+           dependencies: (map(.resolve.nodes[]) | group_by(.id) | map(
+             {ref:$refs[.[0].id],dependsOn:([.[].dependencies[] | $refs[.]] | unique)}))}
+        ' "$RUNNER_TEMP/root.json" "$RUNNER_TEMP/disk.json" > evidence/sbom.cdx.json
+        jq -e '(.components | map(."bom-ref")) as $ids |
+          ($ids|length)>0 and (([.dependencies[]|.ref,.dependsOn[]] - $ids)|length)==0' evidence/sbom.cdx.json

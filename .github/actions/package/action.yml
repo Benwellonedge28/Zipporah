@@ -1,0 +1,26 @@
+name: Package a source candidate
+description: Check extraction and rebuild the example from the exact source archive
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/sbom
+    - shell: bash
+      run: |
+        set -euo pipefail
+        git archive --prefix=zipporah/ --format=tar HEAD | gzip -n > evidence/zipporah-source.tar.gz
+        dest=$(mktemp -d)
+        tar -xzf evidence/zipporah-source.tar.gz -C "$dest"
+        (
+          cd "$dest/zipporah"
+          sha256sum -c .github/locked.sha256
+          export CARGO_TARGET_DIR="$dest/target"
+          cargo build --release --frozen -p journal --example queue
+          python3 contracts/acceptance/journal/check_queue.py "$CARGO_TARGET_DIR/release/examples/queue"
+        )
+        git rev-parse HEAD > evidence/revision.txt
+        rustc -Vv > evidence/compiler.txt
+        cp Cargo.lock evidence/
+        cp contracts/acceptance/storage/disk/Cargo.lock evidence/disk.lock
+        cd evidence
+        sha256sum zipporah-source.tar.gz sbom.cdx.json revision.txt compiler.txt Cargo.lock disk.lock > SHA256SUMS
+        sha256sum -c SHA256SUMS

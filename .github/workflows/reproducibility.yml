@@ -1,0 +1,25 @@
+name: Independent release builds
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Independent release builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=$(mktemp -d)
+          for pass in first second; do
+            CARGO_TARGET_DIR="$root/$pass" cargo build --release --frozen -p journal --example queue
+          done
+          cmp "$root/first/release/examples/queue" "$root/second/release/examples/queue"
+          sha256sum "$root/first/release/examples/queue"

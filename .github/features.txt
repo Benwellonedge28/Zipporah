@@ -1,0 +1,4 @@
+libc v0.2.192 default,std
+redb v5.0.1 std
+stats_alloc v0.1.10
+uuid v1.29.3
