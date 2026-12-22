@@ -30,3 +30,10 @@ jobs:
           tar -xzf actionlint.tar.gz actionlint
           cd "$GITHUB_WORKSPACE"
           "$RUNNER_TEMP/actionlint" .github/workflows/*.yml
+      - name: Exercise release safeguards without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustfmt --edition 2021 --check .github/release_tests.rs
+          rustc --edition 2021 --test -Funsafe-code -Dwarnings .github/release_tests.rs -o "$RUNNER_TEMP/release-tests"
+          "$RUNNER_TEMP/release-tests"

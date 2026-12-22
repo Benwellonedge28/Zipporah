@@ -15,3 +15,10 @@ The release workflow refuses an unprotected ref and any rerun. It checks the run
 From main, dispatch **Stage reviewed source candidate**. This repeats verification at the selected commit. After environment approval the isolated staging job checks the source revision and checksums, attests the files and creates a draft prerelease keyed by commit. It runs no candidate code with write credentials. Verify downloaded evidence with `sha256sum -c SHA256SUMS` and `gh attestation verify zipporah-source.tar.gz --repo Benwellonedge28/Zipporah`.
 
 If staging is interrupted, inspect the draft, uploaded files and attestations for that commit before retrying. Reconcile partial uploads manually. The workflow rejects an existing draft and never overwrites releases. No public release, registry upload or production deployment is automated. Production promotion requires independent G01–G16 evidence and authorization under RELEASE_STANDARD.md. There is no production service target in this workspace.
+
+The format job also compiles `.github/release_tests.rs` with stable Rust and executes the literal release checks using synthetic GitHub responses in a cleared environment. The tests cover job-only reruns, approval identity, protected branch drift, duplicate drafts and artifact integrity. They never need live repository credentials. Run locally on Linux with Bash, jq and GNU coreutils.
+
+```sh
+rustc --edition 2021 --test -Funsafe-code -Dwarnings .github/release_tests.rs -o /tmp/zipporah-release-tests
+/tmp/zipporah-release-tests
+```

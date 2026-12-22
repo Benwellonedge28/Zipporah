@@ -40,6 +40,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_REF_PROTECTED" = true
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" |
+            jq -e --arg sha "$GITHUB_SHA" '.protected == true and .commit.sha == $sha'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
             jq -e --arg actor "$GITHUB_ACTOR_ID" '
               [ .[] | select(any(.environments[]; .name == "release-candidate")) ] |
