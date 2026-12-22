@@ -56,10 +56,14 @@ jobs:
           name: source-candidate
           path: evidence
       - name: Verify candidate identity and files
+        env:
+          MANIFEST_SHA256: ${{ needs.verification.outputs.manifest_sha256 }}
         working-directory: evidence
         run: |
           set -euo pipefail
           test -z "$(find . -mindepth 1 ! -type f -print -quit)"
+          [[ "$MANIFEST_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  SHA256SUMS\n' "$MANIFEST_SHA256" | sha256sum -c --strict -
           test "$(cat revision.txt)" = "$GITHUB_SHA"
           files=(Cargo.lock compiler.txt disk.lock revision.txt sbom.cdx.json zipporah-source.tar.gz)
           sha256sum "${files[@]}" | LC_ALL=C sort > "$RUNNER_TEMP/actual"

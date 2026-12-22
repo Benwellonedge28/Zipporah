@@ -8,6 +8,10 @@ on:
     - cron: '17 4 * * 1'
   workflow_dispatch:
   workflow_call:
+    outputs:
+      manifest_sha256:
+        description: SHA-256 of the verified candidate checksum manifest
+        value: ${{ jobs.packaging.outputs.manifest_sha256 }}
 permissions:
   contents: read
 concurrency:
@@ -68,4 +72,9 @@ jobs:
       - name: Require every job to succeed
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: jq -e 'length == 15 and all(.[]; .result == "success")' <<< "$RESULTS"
+          MANIFEST_SHA256: ${{ needs.packaging.outputs.manifest_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          jq -e 'length == 15 and all(.[]; .result == "success")' <<< "$RESULTS"

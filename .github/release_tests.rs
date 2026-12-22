@@ -122,21 +122,36 @@ fn exact_evidence_set() {
     for f in files {
         fs::write(dir.join(f), "abc\n").unwrap()
     }
-    let hashes = Command::new("sha256sum")
+    let write_manifest = || {
+        let hashes = Command::new("sha256sum")
+            .current_dir(&dir)
+            .args(files)
+            .output()
+            .unwrap();
+        assert!(hashes.status.success());
+        fs::write(dir.join("SHA256SUMS"), hashes.stdout).unwrap();
+    };
+    write_manifest();
+    let output = Command::new("sha256sum")
         .current_dir(&dir)
-        .args(files)
+        .arg("SHA256SUMS")
         .output()
         .unwrap();
-    assert!(hashes.status.success());
-    fs::write(dir.join("SHA256SUMS"), hashes.stdout).unwrap();
-    assert!(run(&dir, gate, &[]));
-    assert!(!run(&dir, gate, &[("GITHUB_SHA", "def")]));
-    fs::write(dir.join("extra"), "").unwrap();
+    assert!(output.status.success());
+    let digest = String::from_utf8(output.stdout).unwrap();
+    let expected = ("MANIFEST_SHA256", &digest[..64]);
+    assert!(run(&dir, gate, &[expected]));
     assert!(!run(&dir, gate, &[]));
+    assert!(!run(&dir, gate, &[("MANIFEST_SHA256", "malformed")]));
+    assert!(!run(&dir, gate, &[expected, ("GITHUB_SHA", "def")]));
+    fs::write(dir.join("extra"), "").unwrap();
+    assert!(!run(&dir, gate, &[expected]));
     fs::remove_file(dir.join("extra")).unwrap();
     fs::write(dir.join("Cargo.lock"), "tampered").unwrap();
-    assert!(!run(&dir, gate, &[]));
+    assert!(!run(&dir, gate, &[expected]));
+    write_manifest();
+    assert!(!run(&dir, gate, &[expected]));
     fs::remove_file(dir.join("Cargo.lock")).unwrap();
-    assert!(!run(&dir, gate, &[]));
+    assert!(!run(&dir, gate, &[expected]));
     fs::remove_dir_all(dir.parent().unwrap()).unwrap();
 }

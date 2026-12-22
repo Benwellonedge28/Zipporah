@@ -22,3 +22,5 @@ The format job also compiles `.github/release_tests.rs` with stable Rust and exe
 rustc --edition 2021 --test -Funsafe-code -Dwarnings .github/release_tests.rs -o /tmp/zipporah-release-tests
 /tmp/zipporah-release-tests
 ```
+
+The packaging job records the SHA-256 of `SHA256SUMS` in the run summary and passes it to staging as a reusable workflow output. Reviewers can compare that value with `sha256sum SHA256SUMS` on the downloaded candidate. The CI gate requires a well-formed digest. Staging verifies it before trusting any file checksums. This detects replacement of both the files and their manifest after packaging. It assumes the packaging job and GitHub job outputs are trusted.
