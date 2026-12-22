@@ -1,0 +1,35 @@
+name: Safe Rust enforcement
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Safe Rust enforcement
+        shell: bash
+        run: |
+          set -euo pipefail
+          for manifest in Cargo.toml contracts/acceptance/storage/disk/Cargo.toml; do
+            grep -Fx 'unsafe_code = "forbid"' "$manifest"
+            cargo metadata --no-deps --frozen --format-version 1 --manifest-path "$manifest" |
+              jq -r '.packages[].manifest_path' > "$RUNNER_TEMP/members"
+            while IFS= read -r member; do
+              grep -A1 -Fx '[lints]' "$member" | grep -Fx 'workspace = true'
+            done < "$RUNNER_TEMP/members"
+            cargo clippy --frozen --manifest-path "$manifest" --workspace --all-targets --all-features --no-deps -- -Funsafe-code
+          done
+          for root in crates/*/src/lib.rs contracts/acceptance/journal/src/lib.rs contracts/acceptance/storage/disk/main.rs; do
+            grep -Fx '#![forbid(unsafe_code)]' "$root"
+          done
+          if git grep -n -w unsafe -- '*.rs'; then
+            echo "::error::Unsafe Rust token in first-party source"
+            exit 1
+          fi

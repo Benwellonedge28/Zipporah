@@ -7,12 +7,12 @@ trap 'rm -rf "$tmp"' EXIT
 printf '%s  %s\n' 3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64 "$1" | sha256sum -c -
 tar -xzf "$1" -C "$tmp"
 rustc -V
-rustfmt --edition 2021 --check surface.rs consumer.rs races.rs boundary.rs allocation.rs reference/lib.rs
+rustfmt --edition 2021 --check surface.rs consumer.rs races.rs boundary.rs allocation.rs ../../../crates/foundation/src/lib.rs
 rustc --edition 2021 --crate-name uuid --crate-type lib "$tmp/uuid-1.29.3/src/lib.rs" -o "$tmp/libuuid.rlib"
 compile() {
  rustc --edition 2021 -L "$tmp" --extern uuid="$tmp/libuuid.rlib" "$@"
 }
-compile --crate-name foundation --crate-type lib -Dwarnings reference/lib.rs -o "$tmp/libfoundation.rlib"
+compile --crate-name foundation --crate-type lib -Dwarnings ../../../crates/foundation/src/lib.rs -o "$tmp/libfoundation.rlib"
 downstream(){
  compile --extern foundation="$tmp/libfoundation.rlib" "$@"
 }
@@ -83,8 +83,16 @@ for package in "$tmp"/vendor/*; do
  printf '{"files":{},"package":"%s"}\n' "$checksum" > "$package/.cargo-checksum.json"
 done
 
-timeout 60 cargo test --frozen --tests -- --test-threads=1
-cargo tree --frozen -e features
+archives=$(dirname "$1")
+unpack() {
+    printf '%s  %s\n' "$2" "$1" | sha256sum -c -
+    tar -xzf "$1" -C "$tmp/vendor"
+    printf '{"files":{},"package":"%s"}\n' "$2" >"$tmp/vendor/$3/.cargo-checksum.json"
+}
+unpack "$archives/redb-5.0.1.crate" ef6032b210f6fbd634cb44e40f960d25b7b48f93f7e6a7d4b4e30692f5c7717c redb-5.0.1
+unpack "$archives/libc-0.2.192.crate" 8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308 libc-0.2.192
+timeout 120 cargo test --workspace --frozen -- --test-threads=1
+cargo tree --frozen -p foundation -e features
 cargo metadata --frozen --format-version 1 > "$tmp/graph.json"
 python3 - "$tmp/graph.json" <<'PYGRAPH'
 import json,sys
@@ -92,14 +100,23 @@ if not __debug__: raise RuntimeError("Cargo graph checks require Python assertio
 with open(sys.argv[1]) as source:
     graph=json.load(source)
 packages={p['id']: p['name'] for p in graph['packages']}
-assert sorted(packages.values())==['foundation','stats_alloc','uuid']
+expected={
+    'foundation': {'uuid','stats_alloc'}, 'configuration': {'foundation'},
+    'storage': {'redb','foundation'}, 'events': {'storage','foundation'},
+    'journal': {'storage','events','configuration','foundation','scheduler','runtime','resources'},
+    'resources': {'foundation'}, 'runtime': {'foundation','storage','resources'},
+    'scheduler': {'foundation','storage','resources'},
+    'redb': {'libc'}, 'libc': set(), 'uuid': set(), 'stats_alloc': set(),
+}
+assert sorted(packages.values()) == sorted(expected)
 for node in graph['resolve']['nodes']:
-    assert not node['features']
-    if packages[node['id']]=='foundation':
-        assert {(d['name'],k['kind']) for d in node['deps'] for k in d['dep_kinds']}=={('uuid',None),('stats_alloc','dev')}
-    else:
-        assert not node['deps']
-print('Resolved graph verified with no enabled features')
+    name=packages[node['id']]
+    assert set(node['features']) == {'redb':{'std'},'libc':{'default','std'}}.get(name,set())
+    assert {d['name'] for d in node['deps']} == expected[name]
+    for dep in node['deps']:
+        dev = name=='journal' or dep['name']=='stats_alloc'
+        assert {kind['kind'] for kind in dep['dep_kinds']} == {'dev' if dev else None}
+print('Workspace dependencies and feature sets verified')
 PYGRAPH
 unset CARGO_TARGET_DIR
 

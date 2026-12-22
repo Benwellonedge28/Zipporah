@@ -55,7 +55,7 @@ impl Digest {
     pub fn write_tagged(&self, out: &mut [u8; 71]) {
         let h = b"0123456789abcdef";
         out[..7].copy_from_slice(b"sha256:");
-        for (chunk, b) in out[7..].chunks_exact_mut(2).zip(self.bytes) {
+        for (chunk, b) in out[7..].as_chunks_mut::<2>().0.iter_mut().zip(self.bytes) {
             chunk[0] = h[(b >> 4) as usize];
             chunk[1] = h[(b & 15) as usize]
         }

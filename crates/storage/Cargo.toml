@@ -1,0 +1,12 @@
+[package]
+name = "storage"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+foundation = { path = "../foundation" }
+redb = { version = "=5.0.1", default-features = false, features = ["std"] }
