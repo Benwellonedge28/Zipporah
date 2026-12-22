@@ -1,11 +1,17 @@
 name: Source candidate and rebuild
 on:
   workflow_call:
+    outputs:
+      manifest_sha256:
+        description: SHA-256 of the verified candidate checksum manifest
+        value: ${{ jobs.check.outputs.manifest_sha256 }}
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
+    outputs:
+      manifest_sha256: ${{ steps.manifest.outputs.digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -14,6 +20,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/package
+      - name: Record manifest digest outside the candidate
+        id: manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest=$(sha256sum evidence/SHA256SUMS | cut -d ' ' -f1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "Candidate manifest SHA-256 for $GITHUB_SHA is $digest" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: source-candidate
